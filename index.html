@@ -2940,7 +2940,7 @@ async function recordJourney(a, pos){ try{ const t = await sjCall("sj_journey", 
 
 /* ---------- places that open on zoom: one image per environment, mapped to the existing place ids ---------- */
 (function(){
-  const IMG = {}; "play test learn choose bridge g1 g2 g3 g4 notpicked injury money geo burnout academy scholar pro released trials recruit divisions walkon clubintra transfer degree draft pickup futsal semipro masters coachkid coaching referee analysis scouting media clubops agency medical league owner hobby markets training hiring backing sunday".split(" ").forEach(id => IMG[id] = "env/p/" + id + ".webp");
+  const IMG = {}; "play test learn choose bridge g1 g2 g3 g4 notpicked injury money geo burnout academy scholar pro released trials recruit divisions walkon clubintra transfer degree draft pickup futsal semipro masters coachkid coaching referee analysis scouting media clubops agency medical league owner hobby markets training hiring backing sunday medicine building finance law teaching".split(" ").forEach(id => IMG[id] = "env/p/" + id + ".webp");
   const EYE = {};
   const el = $("#place"); if(!el) return;
   Object.keys(IMG).forEach(id => { const d = $("#n_"+id); if(d){ d.classList.add("opens"); d.style.setProperty("--thumb", `url(env/t/${id}.webp)`); } });
