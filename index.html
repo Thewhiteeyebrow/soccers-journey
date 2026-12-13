@@ -813,7 +813,7 @@ body.paper #card .earn b{color:#15192b}
 #dec .dh{font-family:var(--head);font-weight:600;font-size:30px;line-height:1.1;margin:10px 0 6px}
 #dec .dm{font-size:13px;color:var(--muted);line-height:1.5;margin:0}
 #dec .dlab{font:600 10.5px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
-#dec .dpre{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#dec .dpre{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 #dec .dpre .ppb{text-align:left;text-transform:none;letter-spacing:0;font-size:13px;padding:10px 14px;border-color:rgba(226,185,79,.5)}
 #dec .dpre .ppb small{display:block;color:var(--muted);font-weight:500;margin-top:4px;font-size:11.5px;text-transform:none}
 #dec .dform{display:flex;flex-wrap:wrap;gap:12px}
@@ -843,7 +843,7 @@ body.paper #card .earn b{color:#15192b}
 #dec .dcond{width:100%}
 #dec .dfine{font-size:11.5px;color:var(--muted);margin:14px 0 0;line-height:1.5}
 #dec .dact .ppb.ghost{opacity:.8}
-@media (max-width:760px){#dec .dpanel{width:100vw;margin:0;border-radius:0;min-height:100vh;padding:18px 16px 40px}#dec .dgrid{grid-template-columns:1fr}#dec .dh{font-size:24px}#dec .dtitle{font-size:21px}}
+@media (max-width:760px){#dec .dpre{grid-template-columns:1fr}#dec .dpanel{width:100vw;margin:0;border-radius:0;min-height:100vh;padding:18px 16px 40px}#dec .dgrid{grid-template-columns:1fr}#dec .dh{font-size:24px}#dec .dtitle{font-size:21px}}
 body.paper #dec .dpanel{background:#fbfaf6;color:#15192b;--muted:#5b6278;--line:rgba(0,0,0,.12)}
 body.paper #dec select,body.paper #dec input,body.paper #dec .dcond{background:#fff;color:#15192b;border-color:rgba(0,0,0,.2)}
 body.paper #dec .dwarn,body.paper #dec .dchip{background:#fff;color:#15192b}body.paper #dec .dwarn{color:#9c3a46}
@@ -862,6 +862,19 @@ body.paper #dec .dwarn,body.paper #dec .dchip{background:#fff;color:#15192b}body
   #dec .lvl{border:1px solid #000;color:#000;background:#fff}
 }
 
+
+/* puck thumbnails: the place shows its own world */
+.node.opens .puck{background-image:radial-gradient(circle at 50% 50%, rgba(9,12,26,.05) 40%, rgba(9,12,26,.6) 100%),var(--thumb);background-size:cover;background-position:center;overflow:visible}
+.node.fn.opens .puck,.node.bridge.opens .puck{background-image:linear-gradient(rgba(9,12,26,.58),rgba(9,12,26,.58)),var(--thumb);color:#fff}
+.node.fn.opens .puck,.node.bridge.opens .puck{text-shadow:0 1px 10px rgba(0,0,0,.9)}
+.node.fn.opens .puck small,.node.bridge.opens .puck small{position:relative}
+.node.opens .puck > svg{position:absolute;right:-8%;bottom:-8%;width:44%;height:44%;padding:9%;background:#141b3a;border-radius:50%;box-shadow:0 0 0 2px var(--c);stroke-width:2.2;z-index:1}
+/* lighter top band on open worlds: let the sky show */
+#place .ptop{background:linear-gradient(180deg,rgba(9,12,26,.55),rgba(9,12,26,0) 70%);padding-bottom:40px}
+#place .ptitle,#place .pshort{text-shadow:0 2px 24px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.8)}
+#askFork{display:none}#askFork.on{display:block;margin-bottom:4px}
+#askFork .afk{display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:6px 10px;border-radius:999px;background:rgba(226,185,79,.12);border:1px solid rgba(226,185,79,.5);color:#ffe49a;font-size:12px}
+#askFork .afk b{font-weight:700}#askFork .afk button{border:0;background:transparent;color:#ffe49a;font-size:16px;cursor:pointer;line-height:1;padding:0 2px}
 </style>
 </head>
 <body class="no-select">
@@ -2573,7 +2586,7 @@ async function recordJourney(a, pos){ try{ const t = await sjCall("sj_journey", 
     AI.busy = true; thinkingCard(q); lastQ = q;
     try{
       const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 12000);
-      const r = await fetch(AI.url, { method:"POST", headers:{ "content-type":"application/json" }, body: JSON.stringify({ q, pos: dotPos() }), signal: ctl.signal }); clearTimeout(t);
+      const r = await fetch(AI.url, { method:"POST", headers:{ "content-type":"application/json" }, body: JSON.stringify({ q, pos: dotPos(), dec: window.sjAskFork || undefined }), signal: ctl.signal }); clearTimeout(t);
       const j = await r.json(); if(!r.ok || j.error) throw new Error(j.error || r.status);
       renderAI(q, j); refreshChips();
     }catch(e){ const why = String(e && e.message || e); parserAnswer(q, why.includes("abort") ? "The smart answer didn't come back in time, so this is the word match. Try again in a moment." : "The smart answer isn't available right now, so this is the word match."); if(typeof track==="function") track("ask_fallback", { q: q.slice(0,80), why: why.slice(0,40) }); }
@@ -2582,6 +2595,15 @@ async function recordJourney(a, pos){ try{ const t = await sjCall("sj_journey", 
   $("#askForm").addEventListener("submit", e => { e.preventDefault(); answer($("#askIn").value); });
   AI.on = true;
   { const c = document.createElement("div"); c.id = "askCtx"; $("#ask").appendChild(c); }
+  /* a saved fork rides along with the question, as three place ids and nothing else */
+  window.sjAskFork = null;
+  { const f = document.createElement("div"); f.id = "askFork"; $("#ask").insertBefore(f, $("#askChips")); }
+  window.sjAskAbout = function(d){ const c = $("#askFork"); if(!d){ window.sjAskFork = null; c.innerHTML = ""; c.classList.remove("on"); return; }
+    window.sjAskFork = { cur: d.currentNodeId, a: d.roadA.targetNodeId, b: d.roadB.targetNodeId };
+    const A = byId[d.roadA.targetNodeId], B = byId[d.roadB.targetNodeId];
+    c.innerHTML = `<span class="afk"><b>Asking about your fork</b> ${(d.roadA.customLabel || (A && A.t) || "").replace(/</g,"&lt;")} vs ${(d.roadB.customLabel || (B && B.t) || "").replace(/</g,"&lt;")} <button type="button" aria-label="Stop asking about this fork">×</button></span>`;
+    c.classList.add("on"); c.querySelector("button").onclick = () => sjAskAbout(null);
+    const i = $("#askIn"); i.placeholder = "Ask about this fork: what breaks first on each road?"; i.focus(); };
   /* the suggestions sit over the Field: show them briefly, then only while the box has focus */
   (function(){ let t = 0; const quiet = () => document.body.classList.add("askquiet"); const wake = (ms) => { document.body.classList.remove("askquiet"); clearTimeout(t); if(ms) t = setTimeout(quiet, ms); };
     const inp = $("#askIn"); inp.addEventListener("focus", () => wake(0)); inp.addEventListener("blur", () => { clearTimeout(t); t = setTimeout(quiet, 1200); });
@@ -2921,7 +2943,7 @@ async function recordJourney(a, pos){ try{ const t = await sjCall("sj_journey", 
   const IMG = {}; "play test learn choose bridge g1 g2 g3 g4 notpicked injury money geo burnout academy scholar pro released trials recruit divisions walkon clubintra transfer degree draft pickup futsal semipro masters coachkid coaching referee analysis scouting media clubops agency medical league owner hobby markets training hiring backing sunday".split(" ").forEach(id => IMG[id] = "env/p/" + id + ".webp");
   const EYE = {};
   const el = $("#place"); if(!el) return;
-  Object.keys(IMG).forEach(id => { const d = $("#n_"+id); if(d) d.classList.add("opens"); });
+  Object.keys(IMG).forEach(id => { const d = $("#n_"+id); if(d){ d.classList.add("opens"); d.style.setProperty("--thumb", `url(env/t/${id}.webp)`); } });
   let openId = null;
   function figFor(id){ for(const k in EV){ const [a,b] = k.split("|"); if(a === id || b === id){ const e = EV[k]; const o = byId[a === id ? b : a]; const v = e.rate != null ? fmtRate(e.rate) : e.range ? `${fmtRate(e.range[0])} to ${fmtRate(e.range[1])}` : e.men != null ? `${fmtRate(e.men)} / ${fmtRate(e.women)}` : null; if(v){ const src = String(e.src || "").split(",").filter(x => !/^https?:/.test(x.trim())).map(x => x.trim()).filter(Boolean).slice(0,2).join(" · "); return `<b>${v} of 100</b>${e.pop} take the road ${a === id ? "to" : "from"} ${o ? o.t : "here"}.${src ? " " + src + "." : ""} <span style="color:#9aa3c4">Level ${e.lvl || "D"} · ${e.period || ""}</span>`; } } } return ""; }
   function render(n){
@@ -3156,7 +3178,16 @@ async function recordJourney(a, pos){ try{ const t = await sjCall("sj_journey", 
   let decs = load(); let cur = null;
   const el = $("#dec"); if(!el) return;
   const FIELD_FN = { play:"PLAY", test:"TEST", learn:"LEARN", choose:"CHOOSE" };
-  const PRESETS = [{ id:"pay-next-level", title:"Pay for the next level?", cur:"g2", a:{ target:"learn", label:"The paid club offer" }, b:{ target:"play", label:"Stay local / multi-sport" } }];
+  const PRESETS = [
+    { id:"pay-next-level", title:"Pay for the next level?", cur:"g2", a:{ target:"learn", label:"The paid club offer" }, b:{ target:"test", label:"Stay where we are" } },
+    { id:"try-out", title:"Try out or not?", cur:"g3", a:{ target:"choose", label:"Go to the tryout" }, b:{ target:"learn", label:"Keep training, try next year" } },
+    { id:"travel-rec", title:"Travel or rec?", cur:"g1", a:{ target:"test", label:"The travel team" }, b:{ target:"play", label:"The rec league" } },
+    { id:"move-clubs", title:"Move clubs?", cur:"learn", a:{ target:"g3", label:"Try out at the new club" }, b:{ target:"g2", label:"Stay and ask the question again" } },
+    { id:"academy-scholar", title:"Academy or scholarship?", cur:"bridge", a:{ target:"academy", label:"The academy offer" }, b:{ target:"scholar", label:"The college road" } },
+    { id:"quit-keep", title:"Quit or keep going?", cur:"burnout", a:{ target:"g4", label:"Come back on our terms" }, b:{ target:"pickup", label:"Keep it free and unorganized" } },
+    { id:"money", title:"The money is running out?", cur:"money", a:{ target:"scholar", label:"Chase the scholarship" }, b:{ target:"play", label:"Play where it is free" } },
+    { id:"after-release", title:"After a release?", cur:"released", a:{ target:"trials", label:"Go on trial" }, b:{ target:"recruit", label:"The college route" } }
+  ];
   const CHIPS = ["Still looking forward to training?", "Getting real minutes and real feedback?", "Still affordable in money and in family time?"];
   const pickable = NODES.filter(n => !/^a_/.test(n.id) && n.id !== "yours");
   const roadsFrom = id => { const out = []; ROADS.forEach(([a,b,f]) => { const o = a===id ? b : b===id ? a : null; if(o && byId[o] && !/^a_/.test(o) && !out.some(r => r.to===o)) out.push({ to:o, gold: f==="gold" }); }); return out; };
@@ -3196,8 +3227,8 @@ async function recordJourney(a, pos){ try{ const t = await sjCall("sj_journey", 
     el.querySelector(".dbody").innerHTML = `
       <div class="deye">Weigh a decision</div>
       <h2 class="dh">Which fork are you standing at?</h2>
-      <p class="dm">Pick the place you are now and the two roads you are choosing between. Nothing here is a verdict. It is terrain.</p>
-      <div class="dpre">${PRESETS.map(p => `<button class="ppb" data-preset="${p.id}">${esc(p.title)} <small>${esc(byId[p.cur].t)} · ${esc(byId[p.a.target].t)} vs ${esc(byId[p.b.target].t)}</small></button>`).join("")}</div>
+      <p class="dm">Start from a common fork, or build your own from any place on the map. Nothing here is a verdict. It is terrain.</p>
+      <div class="dlab" style="margin-top:18px">Eight forks families face</div><div class="dpre">${PRESETS.map(p => `<button class="ppb" data-preset="${p.id}">${esc(p.title)} <small>${esc(byId[p.cur].t)} · ${esc(byId[p.a.target].t)} vs ${esc(byId[p.b.target].t)}</small></button>`).join("")}</div>
       <div class="dlab">Or build your own</div>
       <div class="dform">
         <label>Where you are now ${sel("dcur", pickable.map(n => ({ v:n.id, t:n.t })), curId)}</label>
@@ -3246,7 +3277,7 @@ async function recordJourney(a, pos){ try{ const t = await sjCall("sj_journey", 
         <div class="dchips">${CHIPS.map(c => `<button class="dchip${cur.checkInCondition===c?" on":""}" data-chip="${esc(c)}">${esc(c)}</button>`).join("")}</div>
         <input id="dcond" class="dcond" value="${esc(cur.checkInCondition)}" placeholder="Or write your own one-line condition">
       </div>
-      <div class="drow dact"><button class="ppb" id="dsave">Save to passport</button><button class="ppb" id="dics">Add check-in to calendar</button><button class="ppb" id="dprint">Print / save as PDF</button><button class="ppb ghost" id="dback">Change the fork</button>${decs.some(d => d.id === cur.id) ? `<button class="ppb ghost" id="ddel">Remove</button>` : ""}<button class="ppb ghost" data-close>Close</button></div>
+      <div class="drow dact"><button class="ppb" id="dsave">Save to passport</button><button class="ppb" id="dics">Add check-in to calendar</button><button class="ppb" id="dprint">Print / save as PDF</button><button class="ppb" id="dask">Ask the map about this fork</button><button class="ppb ghost" id="dback">Change the fork</button>${decs.some(d => d.id === cur.id) ? `<button class="ppb ghost" id="ddel">Remove</button>` : ""}<button class="ppb ghost" data-close>Close</button></div>
       <p class="dfine">Nothing here is a verdict. It is terrain. Traffic figures carry their evidence level; where the map has none, it says so. Your numbers stay on this device.</p>`;
     const bind = (q, fn) => el.querySelectorAll(q).forEach(fn);
     bind(".dlabel", i => i.oninput = () => { cur[i.dataset.k].customLabel = i.value; });
@@ -3259,6 +3290,7 @@ async function recordJourney(a, pos){ try{ const t = await sjCall("sj_journey", 
     $("#dsave").onclick = () => { persist(); $("#dsave").textContent = "Saved ✓"; };
     $("#dics").onclick = () => { persist(); ics(cur); };
     $("#dprint").onclick = () => { persist(); window.print(); };
+    $("#dask").onclick = () => { persist(); close(); if(window.sjAskAbout) sjAskAbout(cur); };
     $("#dback").onclick = picker;
     const del = $("#ddel"); if(del) del.onclick = () => { decs = decs.filter(d => d.id !== cur.id); save(); close(); window.renderMine && renderMine(); };
   }
