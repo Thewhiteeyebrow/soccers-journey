@@ -775,6 +775,93 @@ body.paper .slides .btn{background:#fff;color:#15192b;border-color:rgba(0,0,0,.2
 body.paper .slides,body.paper .slides label,body.paper .slides button{color:#15192b}body.paper .slides .muted,body.paper .slides small{color:#5b6278}
 body.paper .slide .art{background:#ece9df}
 body.paper #card .earn b{color:#15192b}
+
+/* ---------- places that open: a photograph blooms out of the puck ---------- */
+#place{position:fixed;inset:0;z-index:28;display:none}
+#place.on{display:block}
+#place .pdim{position:absolute;inset:0;background:rgba(9,12,26,.55);opacity:0;transition:opacity .45s}
+#place.in .pdim{opacity:1}
+#place .pframe{position:absolute;left:50%;top:50%;width:min(1180px,82vw);height:min(720px,80vh);transform:translate(-50%,-50%) scale(.06);transform-origin:center;border-radius:18px;overflow:hidden;background:#0d1120;box-shadow:0 40px 120px rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.18);transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .3s;opacity:0}
+#place.in .pframe{transform:translate(-50%,-50%) scale(1);opacity:1}
+#place .pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#place .ptop{position:absolute;left:0;right:0;top:0;padding:26px 30px 60px;background:linear-gradient(180deg,rgba(9,12,26,.85),rgba(9,12,26,0))}
+#place .peye{font:600 10.5px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:#e2b94f}
+#place .ptitle{font-family:var(--head);font-weight:600;font-variation-settings:"SOFT" 50,"WONK" 0;font-size:40px;line-height:1.05;color:#fff;margin-top:8px;text-shadow:0 2px 20px rgba(0,0,0,.6)}
+#place .pshort{font-family:var(--head);font-style:italic;font-size:17px;color:#f3f5fb;max-width:620px;margin-top:8px;line-height:1.4;text-shadow:0 1px 12px rgba(0,0,0,.7)}
+#place .pfig{position:absolute;right:30px;top:30px;max-width:260px;background:rgba(9,12,26,.8);border:1px solid rgba(226,185,79,.5);border-radius:8px;padding:10px 12px;font-size:12.5px;line-height:1.45;color:#dfe5ff}
+#place .pfig b{display:block;font-family:var(--head);font-size:22px;color:#e2b94f;line-height:1.1;margin-bottom:3px}
+#place .pfig:empty{display:none}
+#place .pclose{position:absolute;right:16px;top:16px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(9,12,26,.7);color:#fff;font-size:20px;cursor:pointer;display:none}
+#place .pbottom{position:absolute;left:0;right:0;bottom:0;padding:70px 30px 22px;background:linear-gradient(0deg,rgba(9,12,26,.92),rgba(9,12,26,0));display:flex;flex-direction:column;gap:12px}
+#place .plbtns{display:flex;gap:6px;flex-wrap:wrap}
+#place .plbtns button{border:1px solid rgba(255,255,255,.25);background:rgba(9,12,26,.7);color:#dfe5ff;border-radius:6px;padding:7px 10px;font:600 11px/1 var(--font);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+#place .plbtns button.on{background:#fff;color:#0b1020;border-color:#fff}
+#place .pltext{margin:8px 0 0;font-size:15px;line-height:1.45;color:#fff;max-width:720px;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+#place .plab{font:600 10.5px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:#9aa3c4;display:block;margin-bottom:6px}
+#place .pchips{display:flex;gap:6px;flex-wrap:wrap}
+#place .pchips button{border:1px solid rgba(255,255,255,.25);background:rgba(9,12,26,.7);color:#fff;border-radius:999px;padding:8px 12px;font:500 13px/1 var(--font);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+#place .pchips button i{width:8px;height:8px;border-radius:50%;background:var(--rc,#fff);display:inline-block}
+#place .pact{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#place .pact .pfine{font-size:11.5px;color:#9aa3c4;margin-left:auto}
+.node.opens .puck{box-shadow:0 0 0 3px rgba(226,185,79,.55), 0 0 24px rgba(226,185,79,.35)}
+@media (max-width:760px){#place .pframe{width:100vw;height:100vh;border-radius:0;border:0}#place .ptitle{font-size:30px}#place .pshort{font-size:15px}#place .pbottom{padding:60px 16px 18px}#place .ptop{padding:18px 16px 40px}#place .pfig{right:16px;top:70px;max-width:200px}#place .pclose{display:block}#place .pact .pfine{display:none}}
+/* decisions: the kitchen-table compare */
+#dec{position:fixed;inset:0;z-index:30;display:none;background:rgba(9,12,26,.82);overflow:auto;-webkit-overflow-scrolling:touch}
+#dec.on{display:block}
+#dec .dpanel{width:min(1080px,94vw);margin:5vh auto 6vh;background:#0f1428;border:1px solid var(--line);border-radius:16px;padding:26px 30px 24px;color:var(--ink);box-shadow:0 40px 120px rgba(0,0,0,.6)}
+#dec .deye{font:600 10.5px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:#e2b94f}
+#dec .dh{font-family:var(--head);font-weight:600;font-size:30px;line-height:1.1;margin:10px 0 6px}
+#dec .dm{font-size:13px;color:var(--muted);line-height:1.5;margin:0}
+#dec .dlab{font:600 10.5px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+#dec .dpre{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#dec .dpre .ppb{text-align:left;text-transform:none;letter-spacing:0;font-size:13px;padding:10px 14px;border-color:rgba(226,185,79,.5)}
+#dec .dpre .ppb small{display:block;color:var(--muted);font-weight:500;margin-top:4px;font-size:11.5px;text-transform:none}
+#dec .dform{display:flex;flex-wrap:wrap;gap:12px}
+#dec .dform label{display:flex;flex-direction:column;gap:5px;font:600 11px/1 var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);min-width:180px;flex:1}
+#dec select,#dec input[type=date],#dec input[type=number],#dec .dcond,#dec .dtitle,#dec .dlabel{background:#0a0e1d;border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:8px 10px;font:14px/1.3 var(--font)}
+#dec .drow{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;align-items:center}
+#dec .dtitle{width:100%;margin-top:10px;font-family:var(--head);font-size:26px;font-weight:600;padding:6px 10px}
+#dec .dgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+#dec .dcol{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:rgba(255,255,255,.02)}
+#dec .dname{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+#dec .dlabel{font-family:var(--head);font-size:19px;font-weight:600;width:100%}
+#dec .dto{font-size:12px;color:var(--muted)}
+#dec .dgold{font-style:normal;color:#e2b94f;border:1px solid rgba(226,185,79,.5);border-radius:999px;padding:1px 7px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-left:4px}
+#dec .drow1{border-top:1px solid var(--line);padding:11px 0;font-size:13.5px;line-height:1.5}
+#dec .drl{display:block;font:600 10.5px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+#dec .dwarn,#dec .dchip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px;margin:2px 4px 2px 0;cursor:pointer;background:rgba(9,12,26,.7);color:#dfe5ff}
+#dec .dwarn{border-color:rgba(201,96,108,.6);color:#f1b3ba}
+#dec .dchip.on{background:#fff;color:#0b1020;border-color:#fff}
+#dec .dnums{display:flex;flex-wrap:wrap;gap:8px}
+#dec .dnums label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--muted);flex:1;min-width:110px}
+#dec .dnums input{width:100%}
+#dec .dtotal{margin-top:10px;font-family:var(--head);font-size:20px;color:#e2b94f}
+#dec .dtotal small{display:block;font-family:var(--font);font-size:11px;color:var(--muted);margin-top:2px}
+#dec .dcheck{margin-top:18px;border:1px solid rgba(226,185,79,.35);border-radius:12px;padding:14px 16px;background:rgba(226,185,79,.05)}
+#dec .dcheck .dlab{margin-top:0}
+#dec .dchips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px}
+#dec .dcond{width:100%}
+#dec .dfine{font-size:11.5px;color:var(--muted);margin:14px 0 0;line-height:1.5}
+#dec .dact .ppb.ghost{opacity:.8}
+@media (max-width:760px){#dec .dpanel{width:100vw;margin:0;border-radius:0;min-height:100vh;padding:18px 16px 40px}#dec .dgrid{grid-template-columns:1fr}#dec .dh{font-size:24px}#dec .dtitle{font-size:21px}}
+body.paper #dec .dpanel{background:#fbfaf6;color:#15192b;--muted:#5b6278;--line:rgba(0,0,0,.12)}
+body.paper #dec select,body.paper #dec input,body.paper #dec .dcond{background:#fff;color:#15192b;border-color:rgba(0,0,0,.2)}
+body.paper #dec .dwarn,body.paper #dec .dchip{background:#fff;color:#15192b}body.paper #dec .dwarn{color:#9c3a46}
+@media print{
+  html,body{overflow:visible!important;height:auto!important;background:#fff!important;color:#000!important}
+  body>*:not(#dec){display:none!important}
+  #dec{position:static!important;display:block!important;background:#fff!important;overflow:visible!important}
+  #dec .dpanel{width:100%;margin:0;border:0;box-shadow:none;background:#fff;color:#000;padding:0;--muted:#444;--line:#bbb}
+  #dec .dgrid{grid-template-columns:1fr 1fr;gap:18px}
+  #dec .dcol{break-inside:avoid;background:#fff;border-color:#bbb}
+  #dec .deye,#dec .dtotal,#dec .dgold{color:#000}
+  #dec .dwarn,#dec .dchip{border-color:#888;color:#000;background:#fff}
+  #dec select,#dec input,#dec input[type=date],#dec input[type=number],#dec .dcond,#dec .dtitle,#dec .dlabel{background:#fff!important;color:#000!important;border:0!important;border-bottom:1px solid #bbb!important;border-radius:0;padding-left:0}
+  #dec .dcheck{background:#fff;border-color:#bbb}
+  #dec .dact,#dec .dpre,#dec [data-close],#dec .dchips{display:none!important}
+  #dec .lvl{border:1px solid #000;color:#000;background:#fff}
+}
+
 </style>
 </head>
 <body class="no-select">
@@ -821,6 +908,8 @@ body.paper #card .earn b{color:#15192b}
 <div id="tbanner"><b id="tbannerB">EVIDENCE</b> <span id="tbannerT">17 roads carry published or modeled numbers · the other 61 are unknown and drawn as such</span></div>
 <div id="tlegend"><div class="tmode"><button data-m="evidence" class="on">Evidence</button><button data-m="demo">Illustrative</button></div><div class="l3"><i style="border-top-color:rgba(255,236,180,.7)"></i> Measured road (evidence)</div><div class="l3"><i></i> Heavier traffic</div><div class="l2"><i></i> Moderate</div><div class="l1"><i></i> Lighter</div><div class="l0"><i></i> Unknown: no evidence yet</div><div class="lk">Flow is annual movement, not live tracking</div></div>
 <div id="grain" aria-hidden="true"></div>
+<div id="place" aria-hidden="true"><div class="pdim"></div><div class="pframe"><img class="pimg" alt="" decoding="async"><div class="ptop"><div class="peye"></div><div class="ptitle"></div><div class="pshort"></div></div><div class="pfig"></div><button class="pclose" aria-label="Close">×</button><div class="pbottom"><div class="plens"><div class="plbtns"></div><p class="pltext"></p></div><div class="proads"><span class="plab">Roads from here</span><div class="pchips"></div></div><div class="pact"><button class="ppb" data-pp-stamp>Were you here? · stamp it</button><button class="ppb ghost" data-read>Read more</button><span class="pfine">Zoom out or press Esc to go back to the map</span></div></div></div></div>
+<div id="dec" aria-hidden="true"><div class="dpanel"><div class="dbody"></div></div></div>
 <footer id="credits"><a class="cr" href="https://www.whitesportventures.com" target="_blank" rel="noopener" title="The Five Functions framework and the Soccer's Journey map are the work of Jeremiah White III. All rights reserved.">© 2026 White Sports Ventures</a> <span class="cnt" id="counterFoot" hidden>· <b data-n="journeys">0</b> journeys mapped</span> · <a href="about.html">About</a> · <a href="privacy.html">Privacy</a></footer>
 
 <button id="carry" title="Your passport"></button>
@@ -2299,6 +2388,7 @@ async function recordJourney(a, pos){ try{ const t = await sjCall("sj_journey", 
       note:"Entry is the one road soccer wins. Retention is the problem.",
       src:[["SFIA data via Aspen / YSBR 2025","https://youthsportsbusinessreport.com/?p=29713"],["Aspen State of Soccer 2026 via YSBR","https://youthsportsbusinessreport.com/?p=20141"]] }
   };
+  window.EV = EV;
   Object.entries(EV).forEach(([k,e]) => { const [from,to] = k.split("|"); const nk = rkey(from,to); EVK[nk] = Object.assign({ k:nk, from, to }, e); });
   const FACTS = [
     { keys:["track","tracks","tracked","follow a player","follows","followed","between the functions","between functions","move from","moves from","movement between","transition from","transitions","who counts","anyone count","does anyone","is there data","any data","no data","rec to comp","rec to travel","play to test","test to learn","learn to choose","choose to pathway","through the functions","across the functions","whole journey","full journey"], h:"Does anyone track players moving between the five functions?", body:"No. No public source follows a player from one function to the next. Registrars count who is in each program once a year; they do not count who crossed. Nobody registers training, so TEST to LEARN is invisible. Tryouts are run by thousands of clubs and nobody aggregates who showed up or who was cut, so LEARN to CHOOSE is invisible. Only the last leg, CHOOSE to PATHWAY, has numbers, because institutions publish rosters, and even those give the destination, never the origin. Every data holder counts the people inside its own walls; movement happens between walls, and no one owns that space. This site measures it two ways: coding registrations by function (the stocks) and the season check-in (the flows).", lvl:"D", src:[["Research Coverage Matrix v1 (method and sources)","https://claude.ai/artifact/UWkYeBoKX1RzmkYWAyTWnv"],["U.S. Soccer FY2025 audit: the federation collects $1 per registered player and tracks nothing across bodies","https://www.ussoccer.com/governance/financial-information"]] },
@@ -2383,7 +2473,7 @@ async function recordJourney(a, pos){ try{ const t = await sjCall("sj_journey", 
     }
     return out;
   }
-  const fmtRate = (v) => v < 1 ? (v < 0.1 ? "under 0.1" : v.toFixed(1)) : (v >= 10 ? Math.round(v) : (Math.round(v*10)/10)).toString();
+  const fmtRate = window.fmtRate = (v) => v < 1 ? (v < 0.1 ? "under 0.1" : v.toFixed(1)) : (v >= 10 ? Math.round(v) : (Math.round(v*10)/10)).toString();
   function evCard(k, highlight){
     const e = EVK[k]; const A = byId[e.from], B = byId[e.to];
     let big = "", bar = "";
@@ -2825,6 +2915,43 @@ async function recordJourney(a, pos){ try{ const t = await sjCall("sj_journey", 
 
 <script>
 /* ---------- the passport: get one from the journey card, stamp from any place card ---------- */
+
+/* ---------- places that open on zoom: one image per environment, mapped to the existing place ids ---------- */
+(function(){
+  const IMG = {}; "play test learn choose bridge g1 g2 g3 g4 notpicked injury money geo burnout academy scholar pro released trials recruit divisions walkon clubintra transfer degree draft pickup futsal semipro masters coachkid coaching referee analysis scouting media clubops agency medical league owner hobby markets training hiring backing sunday".split(" ").forEach(id => IMG[id] = "env/p/" + id + ".webp");
+  const EYE = {};
+  const el = $("#place"); if(!el) return;
+  Object.keys(IMG).forEach(id => { const d = $("#n_"+id); if(d) d.classList.add("opens"); });
+  let openId = null;
+  function figFor(id){ for(const k in EV){ const [a,b] = k.split("|"); if(a === id || b === id){ const e = EV[k]; const o = byId[a === id ? b : a]; const v = e.rate != null ? fmtRate(e.rate) : e.range ? `${fmtRate(e.range[0])} to ${fmtRate(e.range[1])}` : e.men != null ? `${fmtRate(e.men)} / ${fmtRate(e.women)}` : null; if(v){ const src = String(e.src || "").split(",").filter(x => !/^https?:/.test(x.trim())).map(x => x.trim()).filter(Boolean).slice(0,2).join(" · "); return `<b>${v} of 100</b>${e.pop} take the road ${a === id ? "to" : "from"} ${o ? o.t : "here"}.${src ? " " + src + "." : ""} <span style="color:#9aa3c4">Level ${e.lvl || "D"} · ${e.period || ""}</span>`; } } } return ""; }
+  function render(n){
+    $("#place .pimg").src = IMG[n.id]; $("#place .peye").textContent = EYE[n.id] || (REGIONS[n.r] ? REGIONS[n.r].name : "") + " · " + (n.kind || "");
+    $("#place .ptitle").textContent = n.t; $("#place .pshort").textContent = n.s || ""; $("#place .pfig").innerHTML = figFor(n.id);
+    const lb = $("#place .plbtns"); lb.innerHTML = Object.keys(POV_LABEL).map(k => `<button data-pov="${k}" class="${state.pov === k ? "on" : ""}">${POV_LABEL[k]}</button>`).join("");
+    const setPov = k => { lb.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.pov === k)); $("#place .pltext").textContent = (n.pov && n.pov[k]) || n.m || ""; };
+    lb.querySelectorAll("button").forEach(b => b.onclick = () => { state.pov = b.dataset.pov; persist(); setPov(b.dataset.pov); }); setPov(state.pov);
+    const nb = neighbors(n.id); $("#place .pchips").innerHTML = nb.map(id => { const m = byId[id]; const c = m.c || REGIONS[m.r].color; return `<button data-go="${id}" style="--rc:${c}"><i></i>${m.t}${state.visited.has(id) ? " ✓" : ""}</button>`; }).join("");
+    $("#place .pchips").querySelectorAll("[data-go]").forEach(b => b.onclick = () => { close(true); openNode(b.dataset.go); });
+    const sb = $("#place [data-pp-stamp]"); const have = window.sjPassport && sjPassport.get() && sjPassport.get().stamps.some(s => s.ref === n.id);
+    sb.textContent = have ? "In your passport ✓" : "Were you here? · stamp it"; sb.disabled = !!have;
+    sb.onclick = async () => { if(!window.sjPassport) return; await sjPassport.stamp({ ref: n.id, kind: "place", season: (() => { const d = new Date(); const y = d.getMonth() >= 7 ? d.getFullYear() : d.getFullYear() - 1; return y + "/" + String(y + 1).slice(2); })(), claim: n.t }); sb.textContent = "In your passport ✓"; sb.disabled = true; };
+    $("#place [data-read]").onclick = () => { close(false); card.classList.add("open"); document.body.classList.add("cardopen"); };
+  }
+  function open(id){ const n = byId[id]; if(!n || !IMG[id]) return; openId = id; render(n); closeCard(false); setTimeout(() => closeCard(false), 60); setTimeout(() => closeCard(false), 700); el.classList.add("on"); el.setAttribute("aria-hidden", "false"); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("in"))); Snd.whoosh && Snd.whoosh(); }
+  function close(restoreRoads){ if(!openId) return; armed = false; el.classList.remove("in"); openId = null; setTimeout(() => { if(openId) return; el.classList.remove("on"); el.setAttribute("aria-hidden", "true"); }, 420); if(restoreRoads !== false) showRoadsFor(state.current); }
+  $("#place .pdim").addEventListener("click", () => close()); $("#place .pclose").addEventListener("click", () => close());
+  document.addEventListener("keydown", e => { if(e.key === "Escape" && openId) close(); });
+  // zoom out while open closes it; zoom in on a puck that opens, opens it
+  scene.addEventListener("wheel", e => { if(openId && e.deltaY > 0) close(); }, { passive: true });
+  el.addEventListener("wheel", e => { if(e.deltaY > 0) close(); }, { passive: true });
+  // zoom-in opens a puck only when you push into it: wheel toward it, past the threshold, once per approach
+  const THR = () => isMobile() ? 0.75 : 0.95; let armed = true;
+  const _applyCamNow = window.applyCamNow; window.applyCamNow = function(){ _applyCamNow.apply(this, arguments); if(state.zoom < THR() * 0.85) armed = true; };
+  scene.addEventListener("wheel", e => { if(openId || moving || e.deltaY >= 0 || !armed || state.zoom < THR()) return; for(const id in IMG){ const d = $("#n_"+id); if(!d) continue; const r = d.getBoundingClientRect(); if(Math.hypot(r.left + r.width/2 - e.clientX, r.top + r.height/2 - e.clientY) < 90){ armed = false; open(id); break; } } }, { passive: true });
+  const _node = window.renderNodeCard; window.renderNodeCard = function(n, earnedNow){ _node.apply(this, arguments); if(IMG[n.id]){ open(n.id); } };
+  window.sjPlace = { open, close };
+})();
+
 /* ---------- Passport (phase B: the map remembers, and the record is real) ---------- */
 (function(){
   const PP_ON = true; if(!PP_ON) return;
@@ -2959,11 +3086,12 @@ async function recordJourney(a, pos){ try{ const t = await sjCall("sj_journey", 
     } else {
       html += `<div class="ppcover empty"><div class="ppcrest">${CREST}</div><div class="pped">No passport yet</div><div class="ppm" style="margin-top:6px">Put yourself on the map and it issues one. Or open any place and answer the question at the bottom of its card.</div><div class="pprow"><button class="ppb ghost" data-pp="restore">Restore a passport</button></div></div><div id="ppextra"></div>`;
     }
+    html += `<div id="decsheet"></div>`;
     html += `<div class="stat" style="margin-top:16px"><b>${state.visited.size}</b> of ${total} places explored · <b>${state.attrs.size}</b> of 12 attributes carried</div>`;
     html += `<div class="grid">${ATTRS.map(a => `<div class="tok ${state.attrs.has(a.id)?"on":""}" data-go="a_${a.id}"><span class="coin">${svgIcon(ATTR_ICON[a.id])}</span>${a.t}</div>`).join("")}</div>`;
     html += `<div class="row"><button class="btn primary" id="mineJourney">${state.journey ? "Update my journey" : "Put me on the map"}</button></div>`;
     html += `<div class="row"><button class="btn" id="resetBtn">Start over</button><button class="btn" id="fieldBtn">Back to the field</button>${pp ? `<button class="btn" id="ppDelete" style="margin-left:auto;color:#e38a8a">Delete passport</button>` : ""}</div>`;
-    body.innerHTML = html;
+    body.innerHTML = html; if(window.sjDecision) sjDecision.sheet();
     body.querySelectorAll("[data-go]").forEach(el => el.addEventListener("click", ()=> openNode(el.dataset.go)));
     body.querySelectorAll(".ppitem").forEach(el => el.addEventListener("click", () => stampDetail(pp.stamps[+el.dataset.i])));
     $("#mineJourney").addEventListener("click", ()=>{ Snd.click(); openJourney(); });
@@ -3018,6 +3146,150 @@ async function recordJourney(a, pos){ try{ const t = await sjCall("sj_journey", 
   const _call = window.sjCall; window.sjCall = async function(fn, body){ const r = await _call(fn, body); if(fn === "sj_checkin" && body && body.a && pp){ stamp({ ref: body.a.pos, kind: "checkin", season: SEASON, claim: claimFor("checkin", body.a.pos) }); } return r; };
   renderStrip(); drawTrail(); if(pp) setTimeout(sync, 1500);
   window.sjPassport = { get: () => pp, stamp, issue, sync };
+})();
+
+/* ---------- Decisions: weigh a fork at the kitchen table ---------- */
+(function(){
+  const KEY = "sj.dec";
+  const load = () => { try{ return JSON.parse(localStorage.getItem(KEY)) || []; }catch(e){ return []; } };
+  const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(decs)); }catch(e){} };
+  let decs = load(); let cur = null;
+  const el = $("#dec"); if(!el) return;
+  const FIELD_FN = { play:"PLAY", test:"TEST", learn:"LEARN", choose:"CHOOSE" };
+  const PRESETS = [{ id:"pay-next-level", title:"Pay for the next level?", cur:"g2", a:{ target:"learn", label:"The paid club offer" }, b:{ target:"play", label:"Stay local / multi-sport" } }];
+  const CHIPS = ["Still looking forward to training?", "Getting real minutes and real feedback?", "Still affordable in money and in family time?"];
+  const pickable = NODES.filter(n => !/^a_/.test(n.id) && n.id !== "yours");
+  const roadsFrom = id => { const out = []; ROADS.forEach(([a,b,f]) => { const o = a===id ? b : b===id ? a : null; if(o && byId[o] && !/^a_/.test(o) && !out.some(r => r.to===o)) out.push({ to:o, gold: f==="gold" }); }); return out; };
+  const isGold = (from,to) => ROADS.some(([a,b,f]) => f==="gold" && ((a===from&&b===to)||(a===to&&b===from)));
+  const fnOf = n => n.id==="released" ? "released" : n.r==="backed" ? "PATHWAY" : FIELD_FN[n.id] || (n.r==="field" ? "THE FIELD" : (REGIONS[n.r] || {}).name || "");
+  const warnings = id => neighbors(id).filter(x => byId[x] && byId[x].r==="cross").map(x => byId[x]);
+  const offramps = (from,to) => neighbors(to).filter(x => x!==from && x!=="you" && x!=="bridge" && byId[x] && !/^a_/.test(x) && (x==="g4" || ["field","adult"].includes(byId[x].r)) && !isGold(to,x)).map(x => byId[x]);
+  const evFor = (a,b) => EV[a+"|"+b] || EV[b+"|"+a] || null;
+  const FN_LINE = {
+    PLAY:"<b>PLAY.</b> Recreation. Cheap or free, and nobody is measuring. That is the point. The one function that never closes.",
+    TEST:"<b>TEST.</b> Competition. You pay for a place in a league or a tournament. You are buying games, not a future. Fine with that?",
+    LEARN:"<b>LEARN.</b> Development. You pay for coaching. Are you fine with that if it never becomes more than development?",
+    CHOOSE:"<b>CHOOSE.</b> Selection. Someone decides whether to keep the player. You can pay to be seen; you cannot pay to be picked.",
+    PATHWAY:"<b>PATHWAY.</b> A club or a school is paying or waiving something because they are betting on the player. What is your plan the day they stop?",
+    field:"<b>A gate.</b> Not a function, the door between two. Nobody pays to pass it; the field decides.",
+    cross:"<b>A Crossroads.</b> Not a function, a junction. Nothing is bought here. What you are choosing is the road out.",
+    college:"<b>College Country.</b> All five functions inside a school. Paid by tuition, unless a scholarship makes it Pathway.",
+    adult:"<b>The Adult Game.</b> Mostly PLAY and TEST. Cheap, local, lifelong. You pay a little and nobody is grading you.",
+    work:"<b>The Working Game.</b> A job, not a program. Nobody pays to be here; someone pays you once they hire you.",
+    released:"<b>Released.</b> The institution took its bet back. Nothing is bought here. What you are choosing is the road out.",
+    lens:"<b>The Lens.</b> Another industry seen through the five functions. Same questions, different field."
+  };
+  const LVL = { A:"measured", B:"published counts", C:"modeled", D:"observed" };
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const plus6 = () => { const d = new Date(); d.setMonth(d.getMonth()+6); return d.toISOString().slice(0,10); };
+  const uid = () => "dec_" + Date.now().toString(36);
+  const num = v => { const n = parseFloat(v); return isFinite(n) && n > 0 ? n : null; };
+  const money = n => "$" + Math.round(n).toLocaleString("en-US");
+
+  function blank(curId, a, b){ return { id: uid(), title: "", presetId: null, currentNodeId: curId, roadA: { targetNodeId: a, customLabel: "", annualCost: null, hoursPerWeek: null, yearsToNextFork: null }, roadB: { targetNodeId: b, customLabel: "", annualCost: null, hoursPerWeek: null, yearsToNextFork: null }, deadlineDate: "", checkInDate: plus6(), checkInCondition: "", createdAt: new Date().toISOString() }; }
+
+  /* ----- step 1: pick the fork ----- */
+  function picker(){
+    const sel = (id, opts, val) => `<select id="${id}">${opts.map(o => `<option value="${o.v}"${o.v===val?" selected":""}>${esc(o.t)}</option>`).join("")}</select>`;
+    const curId = cur ? cur.currentNodeId : "g2"; const roads = roadsFrom(curId);
+    const a = cur ? cur.roadA.targetNodeId : (roads[0] || {}).to, b = cur ? cur.roadB.targetNodeId : (roads[1] || roads[0] || {}).to;
+    el.querySelector(".dbody").innerHTML = `
+      <div class="deye">Weigh a decision</div>
+      <h2 class="dh">Which fork are you standing at?</h2>
+      <p class="dm">Pick the place you are now and the two roads you are choosing between. Nothing here is a verdict. It is terrain.</p>
+      <div class="dpre">${PRESETS.map(p => `<button class="ppb" data-preset="${p.id}">${esc(p.title)} <small>${esc(byId[p.cur].t)} · ${esc(byId[p.a.target].t)} vs ${esc(byId[p.b.target].t)}</small></button>`).join("")}</div>
+      <div class="dlab">Or build your own</div>
+      <div class="dform">
+        <label>Where you are now ${sel("dcur", pickable.map(n => ({ v:n.id, t:n.t })), curId)}</label>
+        <label>Road A ${sel("dA", roads.map(r => ({ v:r.to, t: byId[r.to].t + (r.gold ? " · pathway" : "") })), a)}</label>
+        <label>Road B ${sel("dB", roads.map(r => ({ v:r.to, t: byId[r.to].t + (r.gold ? " · pathway" : "") })), b)}</label>
+      </div>
+      <div class="drow"><button class="ppb" id="dgo">Compare these two</button><button class="ppb ghost" data-close>Cancel</button></div>`;
+    el.querySelectorAll("[data-preset]").forEach(btn => btn.onclick = () => { const p = PRESETS.find(x => x.id === btn.dataset.preset); cur = blank(p.cur, p.a.target, p.b.target); cur.title = p.title; cur.presetId = p.id; cur.roadA.customLabel = p.a.label; cur.roadB.customLabel = p.b.label; compare(); });
+    $("#dcur").onchange = () => { cur = blank($("#dcur").value, null, null); const r = roadsFrom(cur.currentNodeId); cur.roadA.targetNodeId = (r[0]||{}).to; cur.roadB.targetNodeId = (r[1]||r[0]||{}).to; picker(); };
+    $("#dgo").onclick = () => { const c = $("#dcur").value, A = $("#dA").value, B = $("#dB").value; if(!A || !B){ return; } if(!cur || cur.currentNodeId !== c) cur = blank(c, A, B); cur.roadA.targetNodeId = A; cur.roadB.targetNodeId = B; if(!cur.title) cur.title = `${byId[A].t} or ${byId[B].t}?`; compare(); };
+  }
+
+  /* ----- step 2: the kitchen-table compare ----- */
+  function col(road, key){
+    const from = cur.currentNodeId, n = byId[road.targetNodeId]; if(!n) return "";
+    const gold = isGold(from, n.id); const fn = gold ? "PATHWAY" : fnOf(n);
+    const fnLine = FN_LINE[fn] || FN_LINE[n.r] || `<b>${esc(fn)}.</b> You pay for it. Are you fine with that if it never becomes more?`;
+    const w = warnings(n.id); const wLine = w.length ? w.map(x => `<span class="dwarn" data-go="${x.id}">${esc(x.t)}</span>`).join("") : `<span class="dm">No Crossroads sit next to this place on the map.</span>`;
+    const o = offramps(from, n.id); const oLine = o.length ? `Roads out if it is a bad fit: ${o.map(x => `<span class="dchip" data-go="${x.id}">${esc(x.t)}</span>`).join("")}` : `<span class="dm">No lateral road is drawn from here. Ask the club what leaving looks like before you say yes.</span>`;
+    const e = evFor(from, n.id); const tLine = e ? `${esc(e.line)} <span class="lvl ${e.lvl}">Level ${e.lvl}</span> <span class="dm">${LVL[e.lvl] || ""}${e.period ? " · " + esc(e.period) : ""}</span>` : `<b>Unknown.</b> No published data.`;
+    const c = road.annualCost, h = road.hoursPerWeek, y = road.yearsToNextFork;
+    const total = (c || h) && y ? `<div class="dtotal">${c ? money(c*y) : ""}${c && h ? " and " : ""}${h ? "about " + Math.round(h*52*y).toLocaleString("en-US") + " hours" : ""} over ${y} year${y===1?"":"s"}<small>your numbers, at 52 weeks a year</small></div>` : "";
+    const pov = n.pov || {};
+    return `<div class="dcol">
+      <div class="dname"><input class="dlabel" data-k="${key}" value="${esc(road.customLabel)}" placeholder="Your name for this road"><span class="dto">${esc(n.t)}</span></div>
+      <div class="drow1"><span class="drl">Which function is this?</span>${fnLine}</div>
+      <div class="drow1"><span class="drl">Early warnings</span>${wLine}</div>
+      <div class="drow1"><span class="drl">If it goes wrong</span>${oLine}</div>
+      <div class="drow1"><span class="drl">Traffic</span>${tLine}</div>
+      <div class="drow1"><span class="drl">Your numbers</span>
+        <div class="dnums"><label>Cost a year $<input type="number" min="0" data-k="${key}" data-f="annualCost" value="${c ?? ""}"></label><label>Hours a week<input type="number" min="0" step="0.5" data-k="${key}" data-f="hoursPerWeek" value="${h ?? ""}"></label><label>Years to next fork<input type="number" min="0" step="0.5" data-k="${key}" data-f="yearsToNextFork" value="${y ?? ""}"></label></div>${total}</div>
+      <div class="drow1"><span class="drl">Parent</span>${esc(pov.parent || n.s)}</div>
+      <div class="drow1"><span class="drl">Player</span>${esc(pov.player || n.s)}</div>
+    </div>`;
+  }
+  function compare(){
+    const n0 = byId[cur.currentNodeId];
+    el.querySelector(".dbody").innerHTML = `
+      <div class="deye">Weigh a decision · from ${esc(n0.t)}</div>
+      <input class="dtitle" id="dtitle" value="${esc(cur.title)}" placeholder="What are you deciding?">
+      <div class="dgrid">${col(cur.roadA, "roadA")}${col(cur.roadB, "roadB")}</div>
+      <div class="dcheck">
+        <div class="dlab">Check-in</div>
+        <p class="dm">Most bad youth soccer decisions were never revisited. Pick a date and one question to ask on that day.</p>
+        <div class="dform"><label>Decide by <input type="date" id="ddead" value="${esc(cur.deadlineDate)}"></label><label>Check in on <input type="date" id="dci" value="${esc(cur.checkInDate)}"></label></div>
+        <div class="dchips">${CHIPS.map(c => `<button class="dchip${cur.checkInCondition===c?" on":""}" data-chip="${esc(c)}">${esc(c)}</button>`).join("")}</div>
+        <input id="dcond" class="dcond" value="${esc(cur.checkInCondition)}" placeholder="Or write your own one-line condition">
+      </div>
+      <div class="drow dact"><button class="ppb" id="dsave">Save to passport</button><button class="ppb" id="dics">Add check-in to calendar</button><button class="ppb" id="dprint">Print / save as PDF</button><button class="ppb ghost" id="dback">Change the fork</button>${decs.some(d => d.id === cur.id) ? `<button class="ppb ghost" id="ddel">Remove</button>` : ""}<button class="ppb ghost" data-close>Close</button></div>
+      <p class="dfine">Nothing here is a verdict. It is terrain. Traffic figures carry their evidence level; where the map has none, it says so. Your numbers stay on this device.</p>`;
+    const bind = (q, fn) => el.querySelectorAll(q).forEach(fn);
+    bind(".dlabel", i => i.oninput = () => { cur[i.dataset.k].customLabel = i.value; });
+    bind(".dnums input", i => i.onchange = () => { cur[i.dataset.k][i.dataset.f] = num(i.value); compare(); });
+    $("#dtitle").oninput = e => cur.title = e.target.value;
+    $("#ddead").onchange = e => cur.deadlineDate = e.target.value; $("#dci").onchange = e => cur.checkInDate = e.target.value;
+    $("#dcond").oninput = e => { cur.checkInCondition = e.target.value; el.querySelectorAll("[data-chip]").forEach(b => b.classList.toggle("on", b.dataset.chip === cur.checkInCondition)); };
+    bind("[data-chip]", b => b.onclick = () => { cur.checkInCondition = b.dataset.chip; $("#dcond").value = b.dataset.chip; el.querySelectorAll("[data-chip]").forEach(x => x.classList.toggle("on", x === b)); });
+    bind("[data-go]", s => s.onclick = () => { close(); openNode(s.dataset.go); });
+    $("#dsave").onclick = () => { persist(); $("#dsave").textContent = "Saved ✓"; };
+    $("#dics").onclick = () => { persist(); ics(cur); };
+    $("#dprint").onclick = () => { persist(); window.print(); };
+    $("#dback").onclick = picker;
+    const del = $("#ddel"); if(del) del.onclick = () => { decs = decs.filter(d => d.id !== cur.id); save(); close(); window.renderMine && renderMine(); };
+  }
+  function persist(){ if(!cur.title) cur.title = `${byId[cur.roadA.targetNodeId].t} or ${byId[cur.roadB.targetNodeId].t}?`; const i = decs.findIndex(d => d.id === cur.id); if(i >= 0) decs[i] = cur; else decs.push(cur); save(); window.renderMine && renderMine(); }
+
+  /* ----- calendar file, no backend ----- */
+  function ics(d){
+    const e = s => String(s).replace(/[\\;,]/g, m => "\\" + m).replace(/\n/g, "\\n");
+    const date = (d.checkInDate || plus6()).replace(/-/g, "");
+    const stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+    const A = byId[d.roadA.targetNodeId], B = byId[d.roadB.targetNodeId];
+    const desc = `Decision: ${d.title}\nRoad A: ${d.roadA.customLabel || A.t} (${A.t})\nRoad B: ${d.roadB.customLabel || B.t} (${B.t})\nQuestion to ask today: ${d.checkInCondition || "Is this road still delivering what we signed up for?"}\nhttps://www.soccersjourney.com`;
+    const body = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Soccer's Journey//Check-in//EN","BEGIN:VEVENT",`UID:${d.id}@soccersjourney.com`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${date}`,`SUMMARY:${e("Soccer's Journey check-in: " + d.title)}`,`DESCRIPTION:${e(desc)}`,"URL:https://www.soccersjourney.com","END:VEVENT","END:VCALENDAR"].join("\r\n");
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([body], { type:"text/calendar;charset=utf-8" })); a.download = "soccers-journey-check-in.ics"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+
+  /* ----- open / close ----- */
+  function open(d){ cur = d ? JSON.parse(JSON.stringify(d)) : null; if(window.sjPlace) sjPlace.close(); $("#mine").classList.remove("open"); el.classList.add("on"); el.setAttribute("aria-hidden", "false"); if(cur) compare(); else picker(); }
+  function close(){ el.classList.remove("on"); el.setAttribute("aria-hidden", "true"); }
+  el.addEventListener("click", e => { if(e.target.matches("[data-close]") || e.target === el) close(); });
+  document.addEventListener("keydown", e => { if(e.key === "Escape" && el.classList.contains("on")) close(); });
+
+  /* ----- the passport sheet ----- */
+  function sheet(){
+    const box = $("#decsheet"); if(!box) return;
+    box.innerHTML = `<div class="ppq"><div class="ppt">Decisions</div><div class="ppm">Weigh two roads side by side, write down why, and pick a day to check whether it is still true.</div>${decs.length ? `<div class="pplist">${decs.slice().reverse().map(d => `<div class="ppitem" data-dec="${d.id}"><span class="ppst self">${ICON_DEC}</span><div><b>${esc(d.title || "Untitled decision")}</b><span>${esc(byId[d.roadA.targetNodeId] ? byId[d.roadA.targetNodeId].t : "")} vs ${esc(byId[d.roadB.targetNodeId] ? byId[d.roadB.targetNodeId].t : "")}${d.checkInDate ? " · check in " + esc(d.checkInDate) : ""}</span></div><span class="ppmore">›</span></div>`).join("")}</div>` : ""}<div class="pprow"><button class="ppb" data-dec-new>Weigh a decision</button></div></div>`;
+    box.querySelector("[data-dec-new]").onclick = () => open(null);
+    box.querySelectorAll("[data-dec]").forEach(x => x.onclick = () => open(decs.find(d => d.id === x.dataset.dec)));
+  }
+  const ICON_DEC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3v7M12 10l-6 8M12 10l6 8"/></svg>';
+  window.sjDecision = { open, close, sheet, list: () => decs };
 })();
 
 /* ---------- Paper: white reading surfaces ---------- */
