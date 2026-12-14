@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Crossroads · Soccer's Journey</title>
+<meta name="description" content="The Crossroads: where families talk about the five ways a player stops, and the roads out. Part of Soccer's Journey.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,500,50,0;9..144,600,50,0&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1120;--ink:#f3f5fb;--muted:#9aa3c4;--gold:#e2b94f;--cross:#c9606c;--line:rgba(255,255,255,.12);--font:"IBM Plex Sans",system-ui,sans-serif;--head:"Fraunces",Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
+main{max-width:760px;margin:0 auto;padding:28px 18px 80px}
+h1,h2,h3{font-family:var(--head);font-weight:600;font-variation-settings:"SOFT" 50,"WONK" 0;margin:0}
+h1{font-size:36px;line-height:1.05;margin:14px 0 4px}h2{font-size:24px;margin:26px 0 6px}
+p,li{line-height:1.55;font-size:15.5px}a{color:#dfe5ff}
+.eye{font:600 11px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--cross)}
+.ed{font-family:var(--head);font-style:italic;color:#c9cde0;font-size:14px}
+.rules{border:1px solid rgba(201,96,108,.4);background:rgba(201,96,108,.06);border-radius:12px;padding:14px 16px;margin:18px 0}
+.rules b{font-family:var(--head);font-size:17px;display:block;margin-bottom:4px}
+.threads{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 22px}
+.thr{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:rgba(255,255,255,.02)}
+.thr.on{border-color:var(--cross);background:rgba(201,96,108,.08)}
+.thr b{font-family:var(--head);font-size:19px;display:block}.thr span{font-size:12.5px;color:var(--muted)}
+.post{border-top:1px solid var(--line);padding:14px 0}.post.reply{margin-left:26px;border-top:1px dashed var(--line)}
+.post .who{font-size:11.5px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+.post .body{white-space:pre-wrap;line-height:1.55;font-size:15.5px}
+.post .act{margin-top:6px}.post .act button{border:0;background:transparent;color:var(--muted);font:600 11px/1 var(--font);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;padding:4px 0}
+.seed{border-left:3px solid var(--cross);padding-left:14px;font-family:var(--head);font-size:20px;line-height:1.35;color:#fff;margin:14px 0 18px}
+form.w{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:20px;background:rgba(9,12,26,.6)}
+textarea{width:100%;min-height:110px;background:#0a0e1d;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:10px 12px;font:15px/1.5 var(--font);resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.btn{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.18);background:rgba(9,12,26,.94);color:#dfe5ff;border-radius:6px;padding:9px 13px;font:600 12px/1 var(--font);letter-spacing:.05em;text-transform:uppercase;cursor:pointer;text-decoration:none}
+.btn.primary{background:#fff;color:#0b1020;border-color:#fff}.btn[disabled]{opacity:.5;cursor:default}
+.note{font-size:12.5px;color:var(--muted);line-height:1.5}.note.bad{color:#f1b3ba}.note.good{color:#9ddba9}
+.empty{color:var(--muted);font-style:italic;padding:14px 0}
+footer{text-align:center;font-size:11.5px;color:var(--muted);padding:20px;border-top:1px solid var(--line)}
+@media (max-width:560px){.threads{grid-template-columns:1fr}h1{font-size:30px}}
+</style>
+</head>
+<body>
+<main>
+  <a href="./" style="font-size:13px">← Back to the map</a>
+  <div class="eye" style="margin-top:16px">The Crossroads · When the field says no</div>
+  <h1>Five ways a player stops. Roads out of each.</h1>
+  <p class="ed">A forum for families. Anonymous, signed by your passport, read before it is posted.</p>
+
+  <div class="rules"><b>Keep it on the map.</b>
+    <p style="margin:0">No names, no clubs, no schools, no towns with ages, no links, no contact details. Say "my club" and "our coach". Every post is read by a person before it appears. You need a passport to post; you do not need one to read.</p>
+  </div>
+
+  <div class="threads" id="threads"></div>
+
+  <section id="thread"></section>
+  <div id="list"></div>
+
+  <form class="w" id="write">
+    <div class="eye" style="color:var(--gold)">Write</div>
+    <p class="note" id="replyTo" style="margin:6px 0 0"></p>
+    <textarea id="body" maxlength="1200" placeholder="What happened, and what you did next. No names, no clubs, no links."></textarea>
+    <div class="row"><button class="btn primary" type="submit" id="send">Post to this road</button><button class="btn" type="button" id="cancelReply" style="display:none">Cancel reply</button><span class="note" id="status"></span></div>
+    <p class="note" style="margin:10px 0 0" id="ppline"></p>
+  </form>
+</main>
+<footer>© 2026 White Sports Ventures · <a href="about.html">About</a> · <a href="privacy.html">Privacy</a></footer>
+<script>
+const SJ = { url: "https://jacakuicfwclkvjzxdgh.supabase.co" };
+const THREADS = {
+  notpicked: ["Not Picked", "The no. A tryout, a list, a name not on it.", "My kid got cut. What did your family do next?"],
+  injury:    ["Injury", "The body says stop before the player does.", "Who has been through the return, and what did it actually look like?"],
+  money:     ["Money Runs Out", "The bank account says no.", "The invoice went up again. How are families deciding what to keep?"],
+  geo:       ["Geography", "The nearest road is too far.", "The nearest decent club is an hour away. Is that normal, and what do people do?"],
+  burnout:   ["Burnout", "The wanting runs out.", "They don't want to go to training anymore. Push or pause?"]
+};
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let cur = (location.hash || "#notpicked").slice(1); if(!THREADS[cur]) cur = "notpicked"; let replyTo = null;
+/* ----- the passport on this device, used only to sign ----- */
+const enc = new TextEncoder(); const PK8 = Uint8Array.from([0x30,0x2e,0x02,0x01,0x00,0x30,0x05,0x06,0x03,0x2b,0x65,0x70,0x04,0x22,0x04,0x20]);
+const b64 = u8 => btoa(String.fromCharCode(...new Uint8Array(u8))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const unhex = h => Uint8Array.from(h.match(/.{2}/g).map(x => parseInt(x,16)));
+async function sha(s){ const d = await crypto.subtle.digest("SHA-256", enc.encode(s)); return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2,"0")).join(""); }
+function pp(){ try{ return JSON.parse(localStorage.getItem("sj.pp")) || null; }catch(e){ return null; } }
+async function keys(){ const p = pp(); if(!p || !p.num) return null; try{ if(p.alg === "ed25519" && p.seed){ const pk8 = new Uint8Array(48); pk8.set(PK8); pk8.set(unhex(p.seed), 16); return { priv: await crypto.subtle.importKey("pkcs8", pk8, { name:"Ed25519" }, false, ["sign"]), alg:"ed25519", num: p.num }; } if(p.alg === "p256" && p.jwk) return { priv: await crypto.subtle.importKey("jwk", p.jwk, { name:"ECDSA", namedCurve:"P-256" }, false, ["sign"]), alg:"p256", num: p.num }; }catch(e){} return null; }
+async function sign(msg){ const k = await keys(); if(!k) return null; return { number: k.num, sig: b64(k.alg === "ed25519" ? await crypto.subtle.sign({ name:"Ed25519" }, k.priv, enc.encode(msg)) : await crypto.subtle.sign({ name:"ECDSA", hash:"SHA-256" }, k.priv, enc.encode(msg))) }; }
+async function call(fn, body){ const r = await fetch(SJ.url + "/functions/v1/sj-forum", { method:"POST", headers:{ "content-type":"application/json" }, body: JSON.stringify({ fn, body }) }); const j = await r.json().catch(() => ({})); if(!r.ok) throw Object.assign(new Error(j.error || r.status), { why: j.why, status: r.status }); return j; }
+/* ----- the same pattern check as the server, so the message comes back instantly ----- */
+const PATTERNS = [[/[\w.+-]+@[\w-]+\.[\w.-]+/i,"an email address"],[/(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}\b/,"a phone number"],[/\b(?:https?:\/\/|www\.)\S+|\b[\w-]+\.(?:com|net|org|io|app|co|us|info|me)\b/i,"a link"],[/(?:^|\s)@[\w.]{2,}/,"a social handle"],[/\b(?:dm|pm|text|call|message|email|whatsapp|snap|venmo|cashapp|zelle)\s+me\b|\bfind\s+(?:me|us)\s+on\b|\bmy\s+(?:insta|instagram|tiktok|snap|facebook|fb|discord|telegram)\b/i,"a pointer off the map"]];
+function renderThreads(){ $("#threads").innerHTML = Object.entries(THREADS).map(([k,[t,s]]) => `<a class="thr${k===cur?" on":""}" href="#${k}"><b>${t}</b><span>${s}</span></a>`).join(""); }
+async function load(){
+  renderThreads(); const [t, s, seed] = THREADS[cur]; $("#thread").innerHTML = `<h2>${t}</h2><p class="ed">${s}</p><div class="seed">${seed}</div>`;
+  $("#list").innerHTML = `<p class="empty">Reading the road…</p>`; replyTo = null; $("#replyTo").textContent = ""; $("#cancelReply").style.display = "none";
+  try{ const posts = await call("list", { thread: cur }); if(!posts.length){ $("#list").innerHTML = `<p class="empty">No posts on this road yet. Yours would be the first.</p>`; return; }
+    const top = posts.filter(p => !p.parent), kids = id => posts.filter(p => p.parent === id);
+    $("#list").innerHTML = top.map(p => one(p) + kids(p.id).map(c => one(c, true)).join("")).join("");
+    document.querySelectorAll("[data-reply]").forEach(b => b.onclick = () => { replyTo = b.dataset.reply; $("#replyTo").textContent = "Replying to " + b.dataset.who; $("#cancelReply").style.display = ""; $("#body").focus(); });
+  }catch(e){ $("#list").innerHTML = `<p class="empty">The road did not load. ${esc(e.message)}</p>`; }
+}
+const one = (p, reply) => `<div class="post${reply?" reply":""}"><div class="who">${esc(p.handle)} · ${esc(p.at)}</div><div class="body">${esc(p.body)}</div>${reply ? "" : `<div class="act"><button type="button" data-reply="${p.id}" data-who="${esc(p.handle)}">Reply</button></div>`}</div>`;
+$("#cancelReply").onclick = () => { replyTo = null; $("#replyTo").textContent = ""; $("#cancelReply").style.display = "none"; };
+async function ppLine(){ const p = pp(); const k = await keys(); if(!p || !p.num){ $("#ppline").innerHTML = `You need a passport to post. <a href="./#passport">Put yourself on the map</a> and one is issued, no email, no account.`; $("#send").disabled = true; return; } if(!k){ $("#ppline").textContent = "This browser cannot sign with your passport. Open the map in an up-to-date browser."; $("#send").disabled = true; return; } $("#ppline").textContent = `Posting as ${p.num.slice(0,4)}… Your passport number is never shown; readers see a short code.`; }
+$("#write").onsubmit = async e => {
+  e.preventDefault(); const body = $("#body").value.replace(/\s+/g," ").trim(); const st = $("#status"); st.className = "note";
+  if(body.length < 2){ st.textContent = "Write something first."; return; }
+  for(const [re, why] of PATTERNS) if(re.test(body)){ st.className = "note bad"; st.textContent = `Keep it on the map. This has ${why}. Take it out and try again.`; return; }
+  $("#send").disabled = true; st.textContent = "Reading your post…";
+  try{ const ts = Date.now(); const bh = await sha(body); const s = await sign(`forum|post|${cur}|${replyTo||""}|${ts}|${bh}`); if(!s) throw new Error("no passport");
+    await call("post", { thread: cur, parent: replyTo || "", body, ts, number: s.number, sig: s.sig });
+    st.className = "note good"; st.textContent = "Held for a person to read. It appears on the road once approved, usually within a day."; $("#body").value = ""; $("#cancelReply").click();
+  }catch(e){ st.className = "note bad"; st.textContent = e.why || (e.status === 429 ? "That is enough posts for today. Come back tomorrow." : "It did not go through. " + e.message); }
+  finally{ $("#send").disabled = false; }
+};
+window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if(THREADS[h]){ cur = h; load(); } });
+load(); ppLine();
+</script>
+</body>
+</html>

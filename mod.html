@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moderation · The Crossroads</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,600,50,0&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1120;--ink:#f3f5fb;--muted:#9aa3c4;--gold:#e2b94f;--cross:#c9606c;--line:rgba(255,255,255,.12);--font:"IBM Plex Sans",system-ui,sans-serif;--head:"Fraunces",Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font)}
+main{max-width:760px;margin:0 auto;padding:28px 18px 80px}
+h1,h2{font-family:var(--head);font-weight:600;margin:0}h1{font-size:30px;margin:12px 0 4px}h2{font-size:20px;margin:26px 0 8px}
+p{line-height:1.5;font-size:14.5px}.muted{color:var(--muted)}
+.post{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;background:rgba(255,255,255,.02)}
+.post .who{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}.post .thr{color:var(--cross);font-weight:600}
+.post .body{white-space:pre-wrap;margin:8px 0;line-height:1.5}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid rgba(255,255,255,.18);background:rgba(9,12,26,.94);color:#dfe5ff;border-radius:6px;padding:8px 12px;font:600 11.5px/1 var(--font);letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
+.btn.ok{background:#fff;color:#0b1020;border-color:#fff}.btn.no{border-color:rgba(201,96,108,.6);color:#f1b3ba}
+.st{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}.st.approved{color:#9ddba9}.st.removed{color:#f1b3ba}.st.held{color:#ffe49a}
+#msg{color:#f1b3ba}
+.fun{border-collapse:collapse;font-size:13px;margin-top:8px}.fun th,.fun td{padding:5px 10px;border-bottom:1px solid rgba(255,255,255,.1);text-align:right}.fun th:first-child,.fun td:first-child{text-align:left}
+</style>
+</head>
+<body>
+<main>
+  <a href="./" style="font-size:13px;color:#dfe5ff">← Back to the map</a>
+  <h1>The Crossroads · moderation</h1>
+  <p class="muted" id="who">Checking your passport…</p>
+  <p id="msg"></p>
+  <h2>Held, waiting for you</h2>
+  <div id="held"></div>
+  <h2>Recent decisions</h2>
+  <div id="recent"></div>
+  <h2>The funnel, last 30 days</h2>
+  <p class="muted">Visits counted once per device per visit. No names, no IPs, no devices stored. Returned = this device saw the map before, at least six hours earlier.</p>
+  <div id="funnel"></div>
+</main>
+<script>
+const SJ = { url: "https://jacakuicfwclkvjzxdgh.supabase.co" };
+const $ = s => document.querySelector(s); const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const enc = new TextEncoder(); const PK8 = Uint8Array.from([0x30,0x2e,0x02,0x01,0x00,0x30,0x05,0x06,0x03,0x2b,0x65,0x70,0x04,0x22,0x04,0x20]);
+const b64 = u8 => btoa(String.fromCharCode(...new Uint8Array(u8))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const unhex = h => Uint8Array.from(h.match(/.{2}/g).map(x => parseInt(x,16)));
+function pp(){ try{ return JSON.parse(localStorage.getItem("sj.pp")) || null; }catch(e){ return null; } }
+async function keys(){ const p = pp(); if(!p || !p.num) return null; try{ if(p.alg === "ed25519" && p.seed){ const pk8 = new Uint8Array(48); pk8.set(PK8); pk8.set(unhex(p.seed), 16); return { priv: await crypto.subtle.importKey("pkcs8", pk8, { name:"Ed25519" }, false, ["sign"]), alg:"ed25519", num: p.num }; } if(p.alg === "p256" && p.jwk) return { priv: await crypto.subtle.importKey("jwk", p.jwk, { name:"ECDSA", namedCurve:"P-256" }, false, ["sign"]), alg:"p256", num: p.num }; }catch(e){} return null; }
+async function sign(msg){ const k = await keys(); if(!k) return null; return { number: k.num, sig: b64(k.alg === "ed25519" ? await crypto.subtle.sign({ name:"Ed25519" }, k.priv, enc.encode(msg)) : await crypto.subtle.sign({ name:"ECDSA", hash:"SHA-256" }, k.priv, enc.encode(msg))) }; }
+async function mod(action, id, reason){ const ts = Date.now(); const s = await sign(`forum|mod|${action}|${id||""}|${ts}`); if(!s) throw new Error("no passport on this device");
+  const r = await fetch(SJ.url + "/functions/v1/sj-forum", { method:"POST", headers:{ "content-type":"application/json" }, body: JSON.stringify({ fn:"mod", body:{ action, id: id||"", ts, number: s.number, sig: s.sig, reason: reason||"" } }) }); const j = await r.json().catch(() => ({})); if(!r.ok) throw new Error(j.error || r.status); return j; }
+const T = { notpicked:"Not Picked", injury:"Injury", money:"Money Runs Out", geo:"Geography", burnout:"Burnout" };
+async function load(){
+  const p = pp(); if(!p || !p.num){ $("#who").textContent = "No passport on this device. Open the map on the device that holds your passport."; return; }
+  $("#who").textContent = `Signed in as passport ${p.num.slice(0,4)}…`;
+  try{
+    const held = await mod("held"); $("#held").innerHTML = held.length ? held.map(x => `<div class="post" data-id="${x.id}"><div class="who"><span class="thr">${T[x.thread]||x.thread}</span> · ${esc(x.handle)} · ${esc(x.at)}${x.parent ? " · reply" : ""}</div><div class="body">${esc(x.body)}</div><div class="row"><button class="btn ok" data-a="approve">Approve</button><button class="btn no" data-a="remove">Remove</button></div></div>`).join("") : `<p class="muted">Nothing waiting.</p>`;
+    document.querySelectorAll("[data-a]").forEach(b => b.onclick = async () => { const el = b.closest(".post"); b.disabled = true; try{ await mod(b.dataset.a, el.dataset.id); el.remove(); loadRecent(); }catch(e){ $("#msg").textContent = e.message; b.disabled = false; } });
+    loadRecent();
+  }catch(e){ $("#msg").textContent = e.message === "not admin" ? "This passport is not a moderator." : "Could not load: " + e.message; }
+}
+async function loadFunnel(){ try{ const ts = Date.now(); const s = await sign(`count|read|${ts}`); if(!s) return;
+  const r = await fetch(SJ.url + "/functions/v1/sj-count", { method:"POST", headers:{ "content-type":"application/json" }, body: JSON.stringify({ fn:"read", body:{ ts, number: s.number, sig: s.sig, days: 30 } }) }); const j = await r.json().catch(() => ({})); if(!r.ok) throw new Error(j.error || r.status);
+  const EV = ["landed","placed","opened","stamped","printed","returned"]; const tot = {}; const days = {}; for(const x of j.rows){ tot[x.event] = (tot[x.event]||0) + x.n; (days[x.day] = days[x.day] || {})[x.event] = x.n; }
+  const L = tot.landed || 0; const pct = n => L ? Math.round(100*n/L) + "%" : "";
+  let h = `<table class="fun"><tr><th></th>${EV.map(e => `<th>${e}</th>`).join("")}</tr><tr><td><b>30 days</b></td>${EV.map(e => `<td><b>${tot[e]||0}</b> <span class="muted">${e === "landed" ? "" : pct(tot[e]||0)}</span></td>`).join("")}</tr>`;
+  for(const d of Object.keys(days).sort().reverse().slice(0,14)) h += `<tr><td>${d}</td>${EV.map(e => `<td>${days[d][e]||0}</td>`).join("")}</tr>`;
+  $("#funnel").innerHTML = h + "</table>"; }catch(e){ $("#funnel").innerHTML = `<p class="muted">Could not load the funnel: ${esc(e.message)}</p>`; } }
+async function loadRecent(){ try{ const r = await mod("recent"); $("#recent").innerHTML = r.length ? r.map(x => `<div class="post"><div class="who"><span class="thr">${T[x.thread]||x.thread}</span> · ${esc(x.handle)} · ${esc(x.at)} <span class="st ${x.status}">${x.status}</span></div><div class="body">${esc(x.body)}</div></div>`).join("") : `<p class="muted">No posts yet.</p>`; }catch(e){} }
+load(); loadFunnel();
+</script>
+</body>
+</html>
