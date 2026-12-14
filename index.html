@@ -1997,7 +1997,7 @@ function track(ev, props){ try{ props = Object.assign({ src: (typeof SRC !== "un
 // Six funnel counters. Each event is sent once per visit; "returned" means this device saw the map before, at least six hours ago. Nothing about the visitor leaves the device.
 const sjCount = (() => {
   const sent = new Set(); let url = null;
-  function hit(ev){ if(sent.has(ev) || !url) return; sent.add(ev); try{ const body = JSON.stringify({ fn:"hit", body:{ event: ev } }); if(navigator.sendBeacon){ navigator.sendBeacon(url, new Blob([body], { type:"application/json" })); } else { fetch(url, { method:"POST", headers:{ "Content-Type":"application/json" }, body, keepalive:true }).catch(()=>{}); } }catch(e){} }
+  function hit(ev){ if(sent.has(ev) || !url) return; sent.add(ev); try{ const body = JSON.stringify({ fn:"hit", body:{ event: ev } }); if(navigator.sendBeacon){ navigator.sendBeacon(url, new Blob([body], { type:"text/plain" })); } else { fetch(url, { method:"POST", headers:{ "Content-Type":"text/plain" }, body, keepalive:true }).catch(()=>{}); } }catch(e){} }
   function start(base){ url = base + "/functions/v1/sj-count"; if(location.hostname !== "soccersjourney.com" && location.hostname !== "www.soccersjourney.com") url = null;
     let last = 0; try{ last = Number(localStorage.getItem("sj.seen") || 0); localStorage.setItem("sj.seen", String(Date.now())); }catch(e){}
     hit("landed"); if(last && Date.now() - last > 6*3600e3) hit("returned");
