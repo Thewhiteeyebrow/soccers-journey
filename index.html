@@ -923,6 +923,15 @@ body.paper #dec .dwarn,body.paper #dec .dchip{background:#fff;color:#15192b}body
 .node:focus-visible .puck,.node:focus-visible{outline:3px solid #9fd1ff;outline-offset:3px;border-radius:50%}
 .gtile:focus-visible{outline:3px solid #9fd1ff;outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#intro .gwhat{max-width:560px;margin:0 auto 18px;font-size:15px;line-height:1.5;color:#d6dcf5}
+#intro .gwhat b{color:#fff;font-family:var(--head);font-weight:700}
+#herecall{position:absolute;transform:translate(0,-50%) scale(.96);width:230px;padding:10px 12px;border-radius:10px;background:rgba(10,14,32,.94);color:#e8ecff;font:500 13px/1.4 var(--font);border:1px solid rgba(159,209,255,.6);box-shadow:0 10px 30px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .35s,transform .35s;z-index:30;cursor:pointer}
+#herecall.on{opacity:1;transform:translate(0,-50%) scale(1);pointer-events:auto}
+#herecall b{color:#9fd1ff}
+#herecall::before{content:"";position:absolute;left:-7px;top:50%;width:12px;height:12px;background:inherit;border-left:1px solid rgba(159,209,255,.6);border-bottom:1px solid rgba(159,209,255,.6);transform:translateY(-50%) rotate(45deg)}
+#herecall.flip{transform:translate(-100%,-50%) scale(.96)}#herecall.flip.on{transform:translate(-100%,-50%) scale(1)}
+#herecall.flip::before{left:auto;right:-7px;transform:translateY(-50%) rotate(-135deg)}
+@media (max-width:640px){#intro .gwhat{font-size:14px;margin-bottom:12px}#herecall{width:190px;font-size:12px}}
 </style>
 </head>
 <body class="no-select">
@@ -1017,8 +1026,9 @@ body.paper #dec .dwarn,body.paper #dec .dchip{background:#fff;color:#15192b}body
 <div id="intro" class="onguide" role="dialog" aria-modal="true" aria-labelledby="introH">
   <div class="slides">
     <div class="slide on guide">
+      <p class="gwhat"><b>This is a map of youth soccer:</b> every place a player can be, and the roads between them. Tell it where the player is. It walks you there and shows what's around.</p>
       <h2 id="introH">Where is the player right now?</h2>
-      <p class="glead">Pick one. The map opens there, with the roads out. Change it any time.</p>
+      <p class="glead">Pick one. Thirty seconds. Change it any time.</p>
       <div class="gtiles"><button class="gtile" data-guide="play" style="--img:url(env/t/play.webp)"><b>Playing for fun</b><span>Rec, pickup, the backyard.</span></button><button class="gtile" data-guide="test" style="--img:url(env/t/test.webp)"><b>Competing</b><span>A team, a league, games that count.</span></button><button class="gtile" data-guide="learn" style="--img:url(env/t/learn.webp)"><b>Training to get better</b><span>Sessions, reps, a trainer.</span></button><button class="gtile" data-guide="choose" style="--img:url(env/t/choose.webp)"><b>Trying out</b><span>Tryouts, ID camps, recruiting.</span></button><button class="gtile" data-guide="bridge" style="--img:url(env/t/bridge.webp)"><b>Backed</b><span>A club or school covers the cost.</span></button><button class="gtile" data-guide="notpicked" style="--img:url(env/t/notpicked.webp)"><b>Not picked</b><span>Cut, or no offer came.</span></button></div>
       <div class="gask"><span class="geye">Or ask the map a question</span><form id="gaskForm" autocomplete="off"><input id="gaskIn" type="text" placeholder="My 11 year old got cut. What usually happens next?" aria-label="Ask the map"><button class="go" type="submit">ASK</button></form><span class="gfine">Answers come from the map's evidence, with the level shown.</span></div>
       <div class="waysin"><button class="btn" id="wayExplore">Just explore</button><button class="btn" id="wayAsk">Ask the map a question</button><button class="btn" id="wayDot">Build my journey</button></div>
@@ -1948,15 +1958,27 @@ $("#wayExplore").addEventListener("click", ()=>{ Snd.click(); hideIntro(); });
 $("#gaskForm").addEventListener("submit", e => { e.preventDefault(); const q = $("#gaskIn").value.trim(); if(!q) return; Snd.click(); hideIntro(); const i = $("#askIn"); if(i) i.value = q; setTimeout(() => { if(window.sjAskNow) sjAskNow(q); else $("#askForm").requestSubmit(); }, 350); });
 $("#wayAsk").addEventListener("click", ()=>{ Snd.click(); hideIntro(); setTimeout(() => { const i = $("#askIn"); if(i){ i.focus(); i.placeholder = "Ask anything about youth soccer. The map answers from its evidence."; } }, 350); });
 function guideGo(id){
-  const n = byId[id]; if(!n) return; window.sjGuided = id; store.set("introOff", true); $("#intro").classList.add("hide"); Snd.whoosh(); sjCount.hit("placed"); track("guide_place", { pos: id });
-  window.sjSlowWalk = true;
+  const n = byId[id]; if(!n) return; window.sjGuided = id; store.set("introOff", true); $("#intro").classList.add("hide"); document.body.classList.add("askquiet"); Snd.whoosh(); sjCount.hit("placed"); track("guide_place", { pos: id });
+  setTimeout(() => { window.sjSlowWalk = true;
   travel(id, () => {
     state.visited.add(id); const el = $("#n_"+id); if(el) el.classList.add("visited"); if(!state.path.includes(id)) state.path.push(id);
     state.current = id; lightRoads(); showRoadsFor(id); persist();
-    const { ox, oy } = camOffsets(); world.classList.add("fly"); state.px = (W/2 - n.x) - ox; state.py = (H/2 - n.y) - oy; clampCam(); applyCam();
+    flyTo(n.x, n.y - (isMobile() ? 60 : 0));
     setTimeout(() => world.classList.remove("fly"), 850);
-    setTimeout(() => { if(window.sjPlace) sjPlace.open(id); }, 1500);
-  });
+    setTimeout(() => hereCall(n), 700);
+  }); }, 650);
+}
+// a small line beside the puck after the guided walk. Goes away when the world opens or the visitor moves on.
+function hereCall(n){
+  let c = $("#herecall"); if(!c){ c = document.createElement("div"); c.id = "herecall"; $("#nodes").appendChild(c); }
+  const flip = n.x > 2200; c.classList.toggle("flip", flip);
+  c.style.left = (n.x + (flip ? -70 : 70)) + "px"; c.style.top = (n.y - 10) + "px";
+  c.innerHTML = `<b>You're here.</b> Tap the puck to look inside, or a road to follow it.`;
+  requestAnimationFrame(() => c.classList.add("on"));
+  const off = () => { c.classList.remove("on"); document.removeEventListener("sjplace:open", off, true); scene.removeEventListener("pointerdown", off2); };
+  const off2 = e => { if(e.target.closest("#herecall")) return; setTimeout(off, 250); };
+  document.addEventListener("sjplace:open", off, true); setTimeout(() => scene.addEventListener("pointerdown", off2), 400);
+  c.onclick = () => openNode(n.id);
 }
 document.querySelectorAll("[data-guide]").forEach(b => b.addEventListener("click", () => { Snd.click(); guideGo(b.dataset.guide); }));
 $("#nextSlide").addEventListener("click", ()=>{ Snd.click(); if(slideI < slides.length-1) showSlide(slideI+1); else { hideIntro(); openJourney(); } });
