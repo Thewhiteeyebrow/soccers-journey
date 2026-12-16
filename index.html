@@ -1993,7 +1993,7 @@ function hereCall(n){
 document.querySelectorAll("[data-guide]").forEach(b => b.addEventListener("click", () => { Snd.click(); guideGo(b.dataset.guide); }));
 $("#nextSlide").addEventListener("click", ()=>{ Snd.click(); if(slideI < slides.length-1) showSlide(slideI+1); else { hideIntro(); openJourney(); } });
 $("#skipIntro").addEventListener("click", ()=>{ Snd.click(); hideIntro(); });
-$("#helpBtn").addEventListener("click", ()=>{ Snd.click(); showSlide(1); $("#intro").classList.remove("hide"); });
+$("#helpBtn").addEventListener("click", ()=>{ Snd.click(); showSlide(0); $("#intro").classList.remove("hide"); });
 
 /* ---------- persistence ---------- */
 function persist(){ store.set("state", { visited:[...state.visited], attrs:[...state.attrs], path:state.path, pov:state.pov, sound:state.sound, at:state.at, trail:state.trail, trailOn:state.trailOn, journey:state.journey||null, current: state.current||null, guided: window.sjGuided||null }); }
@@ -2004,7 +2004,7 @@ function restore(){
   restAvatar(state.at); avatarColor(state.at);
   state.visited.forEach(id => { const el = $("#n_"+id); if(el) el.classList.add("visited"); });
   renderCarry(); lightRoads(); if(state.current && byId[state.current]) showRoadsFor(state.current); setPov(state.pov); renderSnd(); $("#trailBtn").style.opacity = state.trailOn ? 1 : .5;
-  if(store.get("introOff", false)) $("#intro").classList.add("hide");
+  if(store.get("introOff", false) && !/[?&]guide\b/.test(location.search)) $("#intro").classList.add("hide");
 }
 
 /* iOS Safari ignores user-scalable=no; block page pinch and double-tap zoom directly */
