@@ -931,7 +931,10 @@ body.paper #dec .dwarn,body.paper #dec .dchip{background:#fff;color:#15192b}body
 #herecall::before{content:"";position:absolute;left:-7px;top:50%;width:12px;height:12px;background:inherit;border-left:1px solid rgba(159,209,255,.6);border-bottom:1px solid rgba(159,209,255,.6);transform:translateY(-50%) rotate(45deg)}
 #herecall.flip{transform:translate(-100%,-50%) scale(.96)}#herecall.flip.on{transform:translate(-100%,-50%) scale(1)}
 #herecall.flip::before{left:auto;right:-7px;transform:translateY(-50%) rotate(-135deg)}
-@media (max-width:640px){#intro .gwhat{font-size:14px;margin-bottom:12px}#herecall{width:190px;font-size:12px}}
+#herecall.fixed{position:fixed;left:12px;right:12px;top:var(--call-top,300px);width:auto;transform:translateY(8px);z-index:60;text-align:center;font-size:14px;padding:12px 14px}
+#herecall.fixed.on{transform:none}
+#herecall.fixed::before{display:none}
+@media (max-width:640px){#intro .gwhat{font-size:14px;margin-bottom:12px}#herecall{width:190px;font-size:12px}#herecall.fixed{width:auto;font-size:14px}}
 </style>
 </head>
 <body class="no-select">
@@ -1603,7 +1606,7 @@ function applyCamNow(){
   document.body.classList.toggle("far", state.zoom < (isMobile() ? 0.33 : 0.5));
 }
 // the board is one big layer; on a phone its texture is 3300 x zoom x devicePixelRatio wide, so the zoom ceiling follows pixel density
-const ZMAX = () => !(isMobile() || PHONE) ? 1.1 : (devicePixelRatio >= 3 ? 0.55 : devicePixelRatio >= 2 ? 0.7 : 0.95);
+const ZMAX = () => !(isMobile() || PHONE) ? 1.1 : 1.0;   /* phones draw a 3300px board on canvas; 1.0 keeps pucks readable and pinch meaningful */
 const ZMIN = () => (isMobile() || PHONE) ? 0.14 : 0.28;
 function clampCam(){
   state.zoom = Math.min(ZMAX(), Math.max(ZMIN(), state.zoom));
@@ -1963,17 +1966,24 @@ function guideGo(id){
   travel(id, () => {
     state.visited.add(id); const el = $("#n_"+id); if(el) el.classList.add("visited"); if(!state.path.includes(id)) state.path.push(id);
     state.current = id; lightRoads(); showRoadsFor(id); persist();
-    flyTo(n.x, n.y - (isMobile() ? 60 : 0));
+    let dy = 0; if(document.body.classList.contains("phone")){
+      /* land the puck in the clear band: below the ask bar and the You're-here line, above the region chips */
+      const ab = $("#ask").getBoundingClientRect().bottom || 0; const rg = $("#regions"); const rt = rg ? rg.getBoundingClientRect().top : innerHeight - 120;
+      const top = ab + 10 + 92 + 12, bottom = rt - 16; const want = Math.min(bottom - 50, Math.max(top + 50, (top + bottom) / 2)); dy = (want - innerHeight/2) / state.zoom; }
+    flyTo(n.x, n.y - dy);
     setTimeout(() => world.classList.remove("fly"), 850);
     setTimeout(() => hereCall(n), 700);
   }); }, 650);
 }
 // a small line beside the puck after the guided walk. Goes away when the world opens or the visitor moves on.
 function hereCall(n){
-  let c = $("#herecall"); if(!c){ c = document.createElement("div"); c.id = "herecall"; $("#nodes").appendChild(c); }
-  const flip = n.x > 2200; c.classList.toggle("flip", flip);
+  const phone = document.body.classList.contains("phone");
+  let c = $("#herecall"); if(!c){ c = document.createElement("div"); c.id = "herecall"; (phone ? document.body : $("#nodes")).appendChild(c); }
+  c.classList.toggle("fixed", phone);
+  if(phone){ c.style.left = ""; c.style.top = ""; c.style.setProperty("--call-top", (($("#ask").getBoundingClientRect().bottom || 0) + 10) + "px"); c.innerHTML = `<b>You're here, at ${n.t}.</b> Tap the puck to look inside, or a road to follow it.`; }
+  else { const flip = n.x > 2200; c.classList.toggle("flip", flip);
   c.style.left = (n.x + (flip ? -70 : 70)) + "px"; c.style.top = (n.y - 10) + "px";
-  c.innerHTML = `<b>You're here.</b> Tap the puck to look inside, or a road to follow it.`;
+  c.innerHTML = `<b>You're here.</b> Tap the puck to look inside, or a road to follow it.`; }
   requestAnimationFrame(() => c.classList.add("on"));
   const off = () => { c.classList.remove("on"); document.removeEventListener("sjplace:open", off, true); scene.removeEventListener("pointerdown", off2); };
   const off2 = e => { if(e.target.closest("#herecall")) return; setTimeout(off, 250); };
@@ -2005,7 +2015,7 @@ let lastTap = 0; document.addEventListener("touchend", e => { const now = Date.n
 
 /* ---------- go ---------- */
 const LITE = isMobile() || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || /iPhone|iPad|Android/i.test(navigator.userAgent);
-if(PHONE){ document.body.classList.add("phone"); const im = document.getElementById("boardImg"); if(im && !im.src) im.src = "img/board.webp"; }
+if(PHONE){ document.body.classList.add("phone"); const im = document.getElementById("boardImg"); if(im && !im.src) im.src = "img/board.webp?v=2"; }
 if(LITE) document.body.classList.add("lite");
 build(); restore(); applyCam();
 addEventListener("resize", ()=>{ clampCam(); applyCam(); });
@@ -3006,9 +3016,9 @@ async function recordJourney(a, pos){ try{ const t = await sjCall("sj_journey", 
     ctx.lineCap = "round";
     document.querySelectorAll("#roads path.road").forEach(el => {
       const c = el.classList; let stroke = null, width = 3, dash = null;
-      if(c.contains("season") || c.contains("trail")){ stroke = "#e2b94f"; width = 5; }
-      else if(c.contains("show")){ stroke = "rgba(236,228,206,.55)"; width = 3.5; }
-      else if(c.contains("lit")){ stroke = "rgba(255,255,255,.3)"; width = 3; }
+      if(c.contains("season") || c.contains("trail")){ stroke = "rgba(226,185,79,.85)"; width = 4; }
+      else if(c.contains("show")){ stroke = "rgba(236,228,206,.28)"; width = 2.5; }
+      else if(c.contains("lit")){ stroke = "rgba(255,255,255,.14)"; width = 2; }
       else if(traffic && c.contains("tr")){ stroke = c.contains("hit") ? "rgba(255,211,77,.9)" : "rgba(255,255,255,.28)"; width = c.contains("t3") ? 5 : c.contains("t2") ? 4 : c.contains("t1") ? 3 : 2; if(c.contains("t0")) dash = [6, 10]; }
       if(!stroke) return;
       ctx.strokeStyle = stroke; ctx.lineWidth = width/Math.max(z, 0.25)*0.6; ctx.setLineDash(dash || []); ctx.stroke(path2d(el));
