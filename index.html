@@ -935,6 +935,8 @@ body.paper #dec .dwarn,body.paper #dec .dchip{background:#fff;color:#15192b}body
 #herecall.fixed.on{transform:none}
 #herecall.fixed::before{display:none}
 @media (max-width:640px){#intro .gwhat{font-size:14px;margin-bottom:12px}#herecall{width:190px;font-size:12px}#herecall.fixed{width:auto;font-size:14px}}
+#place .ptop .pfig{position:static;margin-top:12px;max-width:340px}
+@media (max-width:760px){#place .ptop .pfig{max-width:none}}
 </style>
 </head>
 <body class="no-select">
@@ -3067,7 +3069,7 @@ async function recordJourney(a, pos){ try{ const t = await sjCall("sj_journey", 
   function figFor(id){ for(const k in EV){ const [a,b] = k.split("|"); if(a === id || b === id){ const e = EV[k]; const o = byId[a === id ? b : a]; const v = e.rate != null ? fmtRate(e.rate) : e.range ? `${fmtRate(e.range[0])} to ${fmtRate(e.range[1])}` : e.men != null ? `${fmtRate(e.men)} / ${fmtRate(e.women)}` : null; if(v){ const src = String(e.src || "").split(",").filter(x => !/^https?:/.test(x.trim())).map(x => x.trim()).filter(Boolean).slice(0,2).join(" · "); return `<b>${v} of 100</b>${e.pop} take the road ${a === id ? "to" : "from"} ${o ? o.t : "here"}.${src ? " " + src + "." : ""} <span style="color:#9aa3c4">Level ${e.lvl || "D"} · ${e.period || ""}</span>`; } } } return ""; }
   function render(n){
     if(IMG[n.id]) $("#place .pimg").src = IMG[n.id]; $("#place .peye").textContent = EYE[n.id] || (REGIONS[n.r] ? REGIONS[n.r].name : "") + " · " + (n.kind || "");
-    $("#place .ptitle").textContent = n.t; $("#place .pshort").textContent = n.s || ""; $("#place .pfig").innerHTML = figFor(n.id);
+    $("#place .ptitle").textContent = n.t; $("#place .pshort").textContent = n.s || ""; $("#place .pfig").innerHTML = figFor(n.id); { const f = $("#place .pfig"), tp = $("#place .ptop"); if(f.parentElement !== tp) tp.appendChild(f); }
     const lb = $("#place .plbtns"); lb.innerHTML = Object.keys(POV_LABEL).map(k => `<button data-pov="${k}" class="${state.pov === k ? "on" : ""}">${POV_LABEL[k]}</button>`).join("");
     const setPov = k => { lb.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.pov === k)); $("#place .pltext").textContent = (n.pov && n.pov[k]) || n.m || ""; };
     lb.querySelectorAll("button").forEach(b => b.onclick = () => { state.pov = b.dataset.pov; persist(); setPov(b.dataset.pov); }); setPov(state.pov);
