@@ -937,6 +937,10 @@ body.paper #dec .dwarn,body.paper #dec .dchip{background:#fff;color:#15192b}body
 @media (max-width:640px){#intro .gwhat{font-size:14px;margin-bottom:12px}#herecall{width:190px;font-size:12px}#herecall.fixed{width:auto;font-size:14px}}
 #place .ptop .pfig{position:static;margin-top:12px;max-width:340px}
 @media (max-width:760px){#place .ptop .pfig{max-width:none}}
+#toast.ask{pointer-events:auto;display:flex;flex-direction:column;gap:10px;align-items:stretch;text-align:center}
+#toast .tbtns{display:flex;gap:8px;justify-content:center}
+#toast .tbtns button{min-height:40px;padding:0 16px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font:600 14px/1 var(--font);cursor:pointer}
+#toast .tbtns button[data-y]{background:#9fd1ff;color:#0a0e20;border-color:#9fd1ff}
 </style>
 </head>
 <body class="no-select">
@@ -1921,7 +1925,13 @@ function renderCarry(){ document.querySelectorAll("#coins .coin").forEach(c => c
 /* ---------- Your Map ---------- */
 window.resetMap = function(){ state.visited.clear(); state.attrs.clear(); state.path=[]; state.hist=[]; state.current=null; state.at="you"; state.trail = []; state.journey = null; restAvatar("you"); avatarColor("you"); document.querySelectorAll(".node").forEach(d=>d.classList.remove("visited","earned","hilite")); renderCarry(); lightRoads(); showRoadsFor(null); persist(); renderMine(); closeCard(); $("#mine").classList.remove("open"); if(window.sjEvidence){ window.sjEvidence.setTraffic(false); window.sjEvidence.refreshChips(); } if(window.sjAskCtx) window.sjAskCtx(); Snd.click(); flyTo(FIELD.x, FIELD.y, isMobile()?0.42:0.62); if(typeof track==="function") track("reset_map", {}); };
   (function(){ let arm = 0; const b = $("#resetMapBtn"); const toast = (m) => { let el = $("#toast"); if(!el){ el = document.createElement("div"); el.id = "toast"; document.body.appendChild(el); } el.textContent = m; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 2600); };
-    b.addEventListener("click", () => { if(Date.now() - arm > 3000){ arm = Date.now(); Snd.click(); toast(state.journey ? "Tap ↺ again to take yourself off the map and start over." : "Tap ↺ again to clear the map."); return; } arm = 0; window.resetMap(); toast("Map reset. Start here."); }); })();
+    /* one tap asks, and the answer is a button on the message itself: on phones the View menu closes after a tap, so a second tap on the same button was never reachable */
+    b.addEventListener("click", () => { Snd.click(); let el = $("#toast"); if(!el){ el = document.createElement("div"); el.id = "toast"; document.body.appendChild(el); }
+      el.innerHTML = `<span>${state.journey ? "Take yourself off the map and start over?" : "Clear the map and start over?"}</span><span class="tbtns"><button type="button" data-y>Start over</button><button type="button" data-n>Keep it</button></span>`;
+      el.classList.add("on", "ask"); clearTimeout(toast.t); const done = () => { el.classList.remove("on", "ask"); };
+      toast.t = setTimeout(done, 8000);
+      el.querySelector("[data-n]").onclick = () => { clearTimeout(toast.t); done(); };
+      el.querySelector("[data-y]").onclick = () => { clearTimeout(toast.t); el.classList.remove("ask"); window.resetMap(); toast("Map reset. Start here."); }; }); })();
 function renderMine(){
   const total = NODES.length;
   let html = `<div class="stat"><b>${state.visited.size}</b> of ${total} places explored · <b>${state.attrs.size}</b> of 12 attributes carried</div>`;
