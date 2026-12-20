@@ -40,7 +40,7 @@ footer{text-align:center;font-size:11.5px;color:var(--muted);padding:20px;border
 </head>
 <body>
 <main>
-  <a href="./" style="font-size:13px">← Back to the map</a>
+  <a href="map.html" style="font-size:13px">← Back to the map</a>
   <div class="eye" style="margin-top:16px">The Crossroads · When the field says no</div>
   <h1>Five ways a player stops. Roads out of each.</h1>
   <p class="ed">A forum for families. Anonymous, signed by your passport, read before it is posted.</p>
@@ -98,7 +98,7 @@ async function load(){
 }
 const one = (p, reply) => `<div class="post${reply?" reply":""}"><div class="who">${esc(p.handle)} · ${esc(p.at)}</div><div class="body">${esc(p.body)}</div>${reply ? "" : `<div class="act"><button type="button" data-reply="${p.id}" data-who="${esc(p.handle)}">Reply</button></div>`}</div>`;
 $("#cancelReply").onclick = () => { replyTo = null; $("#replyTo").textContent = ""; $("#cancelReply").style.display = "none"; };
-async function ppLine(){ const p = pp(); const k = await keys(); if(!p || !p.num){ $("#ppline").innerHTML = `You need a passport to post. <a href="./#passport">Put yourself on the map</a> and one is issued, no email, no account.`; $("#send").disabled = true; return; } if(!k){ $("#ppline").textContent = "This browser cannot sign with your passport. Open the map in an up-to-date browser."; $("#send").disabled = true; return; } $("#ppline").textContent = `Posting as ${p.num.slice(0,4)}… Your passport number is never shown; readers see a short code.`; }
+async function ppLine(){ const p = pp(); const k = await keys(); if(!p || !p.num){ $("#ppline").innerHTML = `You need a passport to post. <a href="map.html#passport">Put yourself on the map</a> and one is issued, no email, no account.`; $("#send").disabled = true; return; } if(!k){ $("#ppline").textContent = "This browser cannot sign with your passport. Open the map in an up-to-date browser."; $("#send").disabled = true; return; } $("#ppline").textContent = `Posting as ${p.num.slice(0,4)}… Your passport number is never shown; readers see a short code.`; }
 $("#write").onsubmit = async e => {
   e.preventDefault(); const body = $("#body").value.replace(/\s+/g," ").trim(); const st = $("#status"); st.className = "note";
   if(body.length < 2){ st.textContent = "Write something first."; return; }

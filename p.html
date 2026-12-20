@@ -37,7 +37,7 @@ footer a{color:var(--muted)}
   <div class="k">Soccer's Journey · a shared passport</div>
   <h1 id="h">Loading the record…</h1>
   <div id="out"></div>
-  <footer>Shared by its holder from <a href="./">soccersjourney.com</a>. Shows only the stamps the holder marked shareable, with no name, no contact and no passport number. Each stamp was signed on the holder's own device; the check marks are this page verifying those signatures against the holder's public key, and the record dates come from the public daily log. <a href="passport.html">What a passport is</a> · <a href="privacy.html">Privacy</a></footer>
+  <footer>Shared by its holder from <a href="map.html">soccersjourney.com</a>. Shows only the stamps the holder marked shareable, with no name, no contact and no passport number. Each stamp was signed on the holder's own device; the check marks are this page verifying those signatures against the holder's public key, and the record dates come from the public daily log. <a href="passport.html">What a passport is</a> · <a href="privacy.html">Privacy</a></footer>
 </main>
 <script>
 const GATE = "https://jacakuicfwclkvjzxdgh.supabase.co/functions/v1/sj-gate";
@@ -56,7 +56,7 @@ function trail(pts){
 }
 (async () => {
   const tok = new URLSearchParams(location.search).get("s"); const h = document.getElementById("h"), out = document.getElementById("out");
-  if(!tok){ h.textContent = "No link here."; out.innerHTML = '<p class="m">A shared passport opens from a link its holder made. <a href="./">Open the map</a>.</p>'; return; }
+  if(!tok){ h.textContent = "No link here."; out.innerHTML = '<p class="m">A shared passport opens from a link its holder made. <a href="map.html">Open the map</a>.</p>'; return; }
   let r, N = {};
   try{ [r, N] = await Promise.all([call("sj_pp_share_get", { token: tok }), fetch("nodes.json").then(x => x.json())]); }catch(e){ h.textContent = "Couldn't load this link."; return; }
   if(!r){ h.textContent = "This link has been turned off or has expired."; out.innerHTML = '<p class="m">Ask the holder for a new one.</p>'; return; }
@@ -73,7 +73,7 @@ function trail(pts){
     d.innerHTML = `<div class="ic">${ICON[s.kind] || ICON.place}</div><div><div class="t">${claim(s.kind, s.ref, N)}</div><div class="s">${(N[s.ref]||{}).r || ""} · ${s.season} · pressed ${(s.ts||s.created_at||"").slice(0,10)}<br><span class="${sigOk === false ? "bad" : sigOk ? "ok" : ""}">${sigOk === null ? "No signature" : sigOk ? "✓ Signed by the holder" : "✕ Signature does not match"}</span> · ${rec}</div></div><span class="grade">You said it</span>`;
     list.appendChild(d);
   }
-  const p = document.createElement("p"); p.className = "m"; p.style.marginTop = "18px"; p.innerHTML = 'Every stamp here is the holder\'s own word. Club confirmation, which upgrades a stamp\'s grade, is the next release. <a class="btn" href="./" style="margin-top:12px">Open the map</a>'; out.appendChild(p);
+  const p = document.createElement("p"); p.className = "m"; p.style.marginTop = "18px"; p.innerHTML = 'Every stamp here is the holder\'s own word. Club confirmation, which upgrades a stamp\'s grade, is the next release. <a class="btn" href="map.html" style="margin-top:12px">Open the map</a>'; out.appendChild(p);
 })();
 </script>
 </body>
