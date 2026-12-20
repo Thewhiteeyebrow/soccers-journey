@@ -129,7 +129,6 @@ const V = {
 "i-1890":{k:"img",f:"mulberry.webp",alt:"A crowded street market between tenement buildings",cap:"Mulberry Street, New York, about 1900. Detroit Publishing Co., Library of Congress.",link:CM+"Mulberry_Street_NYC_c1900_LOC_3g04637u_edit.jpg"},
 "i-1892":{k:"img",f:"ellis.webp",alt:"A hall filled with people seated in rows between railings",cap:"Arrivals in the Immigrant Building, Ellis Island, 1904. Underwood & Underwood, Library of Congress.",link:CM+"Ellis_Island_arrivals.jpg"},
 "i-1907":{k:"img",f:"ellis2.webp",alt:"Women in hats waiting behind a wire partition",cap:"Immigrants at Ellis Island, about 1900. Bain News Service, Library of Congress.",link:CM+"Immigrants_at_Ellis_Island_LCCN2014688795.jpg"},
-"i-1942":{k:"img",f:"bracero.webp",alt:"Men carrying bags walk along a train platform",cap:"The first braceros arriving in Los Angeles by train, 1942. Dorothea Lange.",link:CM+"BraceroProgram.jpg"},
 "s-1862":{k:"img",f:"oneida.webp",alt:"Engraving of a crowd watching a ball game under bare trees",cap:"A game of the Oneida Football Club, 1860s. Engraving.",link:CM+"Oneida_fc_game.jpg"},
 "r-1926":{k:"img",f:"polo.webp",alt:"A large stadium with double-deck stands",cap:"The Polo Grounds, New York, in 1923, three years before the Hakoah match.",link:CM+"Polo_Grounds_1923.jpg"},
 "s-1916":{k:"score",m:"3-2",rows:[["United States",3,"Sweden",2]]},
