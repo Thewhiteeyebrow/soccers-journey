@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>American soccer in numbers: the animated version · Soccer's Journey</title>
+<meta name="description" content="A one-minute animated look at American soccer: the pyramid, the field, and the more than 35 million people the pyramid leaves out.">
+<link rel="canonical" href="https://soccersjourney.com/american-soccer-animation.html">
+<link rel="apple-touch-icon" href="/icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0f1d;--paper:#eef1ff;--mute:#aeb6d6;--line:rgba(238,241,255,.22);--play:#86b36f;--test:#d9894a;--learn:#6a9fd4;--choose:#b483c9;--path:#e2b94f}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--paper);font-family:"IBM Plex Sans","Fira Sans",system-ui,sans-serif}
+*{box-sizing:border-box}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#film{display:grid;height:100vh;height:100dvh;max-width:1500px;margin:0 auto;padding:22px 30px 14px;grid-template-columns:minmax(0,1fr) minmax(270px,350px);grid-template-rows:minmax(0,1fr) auto;gap:0 34px}
+#stage{grid-column:1;grid-row:1;position:relative;min-height:0}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block}
+#side{grid-column:2;grid-row:1;display:flex;flex-direction:column;justify-content:center;min-height:0;overflow:hidden}
+#headbox{min-height:11.5em}
+#eye{margin:0 0 12px;font:700 12px/1.2 "IBM Plex Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--path)}
+#head{margin:0;font:700 clamp(26px,2.4vw,36px)/1.08 "Fraunces",Georgia,serif}
+#sub{margin:14px 0 0;font-size:16px;line-height:1.45;color:var(--mute)}
+#headbox>*{transition:opacity .45s}
+#headbox.swap>*{opacity:0}
+#notes{display:grid;margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+#notes ol{grid-area:1/1;list-style:none;margin:0;padding:0;visibility:hidden}
+#notes ol.cur{visibility:visible}
+#notes li{font-size:15px;line-height:1.4;padding:7px 0;opacity:0;transform:translateY(5px);transition:opacity .5s,transform .5s}
+#notes li.on{opacity:1;transform:none}
+#notes b{font-weight:600}
+#notes .n{font:700 21px/1.1 "Fraunces",Georgia,serif;display:block}
+#notes small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+#notes i{display:inline-block;width:10px;height:10px;margin-right:8px;font-style:normal}
+#end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;pointer-events:none;padding:20px}
+#end .k{font:700 12px/1 "IBM Plex Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--path)}
+#end h2{font:700 clamp(38px,6vw,68px)/1.04 "Fraunces",Georgia,serif;margin:14px 0 18px}
+#end .u{font:600 clamp(18px,2.2vw,24px)/1 "IBM Plex Sans",sans-serif;border-bottom:1px solid var(--path);padding-bottom:6px}
+#end .by{margin-top:22px;font-size:14px;color:var(--mute)}
+#bar{grid-column:1/-1;grid-row:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+#bar button{font:600 13px/1 "IBM Plex Sans",sans-serif;color:var(--paper);background:none;border:1px solid var(--line);padding:9px 12px;cursor:pointer;min-height:36px}
+#bar button:hover,#bar button:focus-visible{border-color:var(--paper);outline:none}
+#bar button.sc{border:0;border-bottom:1px solid transparent;padding:9px 2px;color:var(--mute)}
+#bar button.sc.cur{color:var(--paper);border-bottom-color:var(--path)}
+#seek{flex:1 1 160px;min-width:120px;accent-color:#e2b94f}
+#home{color:var(--paper,#f3ead7);font-size:13px;font-weight:600;text-decoration:none;border-bottom:1px solid currentColor;margin-right:6px;white-space:nowrap}
+#ed{flex:1 1 100%;font-size:11.5px;color:var(--mute);margin:0}
+@media (min-width:821px) and (max-height:800px){
+  #head{font-size:27px}#sub{font-size:14px;margin-top:10px}#headbox{min-height:10.5em}
+  #notes{margin-top:14px;padding-top:10px}#notes li{font-size:13.5px;padding:4px 0}#notes .n{font-size:16.5px}#notes small{font-size:11.5px}
+}
+@media (max-width:820px){
+  #film{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;padding:14px 16px 10px;gap:0}
+  #side{display:contents}
+  #headbox{grid-row:1;min-height:128px}
+  #stage{grid-row:2;grid-column:1}
+  #notes{grid-row:3;margin-top:6px;padding-top:8px}
+  #bar{grid-row:4;gap:6px 12px;padding-top:8px;margin-top:8px}
+  #head{font-size:24px}#sub{font-size:13.5px;margin-top:8px;line-height:1.4}#eye{margin-bottom:8px;font-size:11px}
+  #notes li{font-size:13px;line-height:1.3;padding:2px 0}#notes .n{font-size:15.5px;display:inline;margin-right:6px}#notes small{display:inline;margin-left:6px}
+  #notes ol.leg li{display:inline-block;margin-right:14px}
+  #notes ol.leg li.wide{display:block}
+  #bar button{padding:8px 10px;font-size:12.5px}
+  #bar button.sc{font-size:12px;padding:6px 0}
+  #seek{flex:1 1 90px;min-width:80px}
+  #ed{display:none}
+}
+</style>
+<main id="film">
+  <div id="stage">
+    <canvas id="c" role="img" aria-label="Animation: people drawn as small figures form a pyramid, regroup on a circular field with five functions, then build an inverted triangle that widens from one parent and one child into a large crowd joined by lines. The full text is below."></canvas>
+    <div id="end" aria-hidden="true">
+      <div class="k">Soccer's Journey · The Five Functions</div>
+      <h2>Find your place.</h2>
+      <div class="u">soccersjourney.com</div>
+      <div class="by">Jeremiah White III</div>
+    </div>
+  </div>
+  <div id="side">
+    <div id="headbox" aria-hidden="true"><p id="eye"></p><h1 id="head"></h1><p id="sub"></p></div>
+    <div id="notes" aria-hidden="true">
+      <ol data-s="0">
+        <li data-t="3.2"><b>Five levels, one direction.</b> Rec at the bottom, pro at the top.</li>
+        <li data-t="6.2"><b>The drawing ranks people</b> by how high they got.</li>
+        <li data-t="8.6"><b>Stop climbing</b> and you are no longer in it.</li>
+      </ol>
+      <ol data-s="1" class="leg">
+        <li data-t="14.2"><i style="background:var(--play)"></i><b>PLAY</b> Recreation</li>
+        <li data-t="14.7"><i style="background:var(--test)"></i><b>TEST</b> Competition</li>
+        <li data-t="15.2"><i style="background:var(--learn)"></i><b>LEARN</b> Development</li>
+        <li data-t="15.7"><i style="background:var(--choose)"></i><b>CHOOSE</b> Selection</li>
+        <li class="wide" data-t="16.2"><i style="background:var(--path)"></i><b>PATHWAY</b> on the rim. It arrives when a club or a college carries the risk.</li>
+        <li class="wide" data-t="18.6">People move between them in any order, more than once.</li>
+      </ol>
+      <ol data-s="2">
+        <li data-t="31"><span class="n">103,432 to 3.06 million</span>registered with US Youth Soccer, 1974 to 2014<small>Published count · US Youth Soccer. 2.68 million now.</small></li>
+        <li data-t="33"><span class="n">4 in 100, then 26 in 100</span>adults over 65 and adults 18 to 29 who played growing up<small>Survey · PRRI, 2016</small></li>
+        <li data-t="35"><span class="n">16.8 million</span>play outdoor now, 5.5 million of them 6 to 12<small>Published count · SFIA, 2025</small></li>
+        <li data-t="36.8"><span class="n">877,956</span>are on high school teams<small>Published count · NFHS, 2024-25</small></li>
+        <li data-t="38.4"><span class="n">About 1 million</span>coach, administer or volunteer<small>Published count · US Youth Soccer</small></li>
+        <li data-t="42.4"><span class="n">Likely 45 to 50 million</span>with the adults who have turned 18 since 2016 and today's teenagers. Parents come on top of that.<small>Modeled, not counted</small></li>
+      </ol>
+      <ol data-s="3">
+        <li data-t="47.2">Players, parents, coaches, referees, clubs, schools and colleges are all in this picture.</li>
+        <li data-t="49.6">Most of them have no line to each other.</li>
+        <li data-t="52.2"><b>Soccer's Journey is the map that connects them.</b></li>
+      </ol>
+    </div>
+  </div>
+  <div id="bar">
+    <a id="home" href="american-soccer.html">Back to the film</a>
+    <button id="pp" type="button">Pause</button>
+    <button id="re" type="button">Restart</button>
+    <input id="seek" type="range" min="0" max="61" step="0.05" value="0" aria-label="Position in the animation, in seconds">
+    <button class="sc" type="button" data-go="0">1 The pyramid</button>
+    <button class="sc" type="button" data-go="12">2 The field</button>
+    <button class="sc" type="button" data-go="25">3 Everyone</button>
+    <button class="sc" type="button" data-go="46">4 Connected</button>
+    <p id="ed">Each figure stands for many people and is not drawn to scale. Each number is marked as a published count, a survey, an estimate or a model. © 2026 White Sports Ventures · <a href="map.html" style="color:inherit">The map</a></p>
+  </div>
+</main>
+
+<section class="sr">
+  <h2>The animation as text</h2>
+  <p>One. U.S. soccer is usually drawn as a pyramid with five levels: rec, travel, academy, college and pro. The drawing ranks people by how high they got, and anyone who stops climbing is no longer in it.</p>
+  <p>Two. The Five Functions put the same people on a field with no levels. Play is recreation, Test is competition, Learn is development, Choose is selection, and Pathway sits on the rim and arrives when a club or a college carries the risk. People move between them in any order, more than once.</p>
+  <p>Three. Turn the pyramid over. It starts with one parent and one young kid, and every family that tries soccer adds to the total. US Youth Soccer registered 103,432 players in 1974, 1.6 million in 1990, 3.0 million in 2000 and 3.06 million in 2014, and registers 2.68 million now (published counts, US Youth Soccer). 4 in 100 adults over 65 played growing up, against 26 in 100 adults aged 18 to 29 (survey, PRRI 2016). 16.8 million people play outdoor soccer now and 5.5 million of them are 6 to 12 (SFIA, 2025). 877,956 are on high school teams (NFHS, 2024-25). About 1 million coach, administer or volunteer (US Youth Soccer). More than 35 million Americans have played: an estimate from about 30 million adults who say they played growing up (12 in 100, PRRI 2016) plus 5.5 million children playing now. Likely 45 to 50 million with the adults who have turned 18 since 2016 and today's teenagers; that figure is modeled, not counted, and parents come on top of it.</p>
+  <p>Four. Players, parents, coaches, referees, clubs, schools and colleges are all in this picture, and most of them have no line to each other. Soccer's Journey is the map that connects them. Find your place at soccersjourney.com.</p>
+</section>
+
+<script>
+(function(){
+"use strict";
+const TOTAL = 61;
+const C = {paper:[238,241,255], play:[134,179,111], test:[217,137,74], learn:[106,159,212], choose:[180,131,201], path:[226,185,79], bg:[11,15,29]};
+const FN = ["play","test","learn","choose","path"];
+const FNAME = {play:["PLAY","Recreation"],test:["TEST","Competition"],learn:["LEARN","Development"],choose:["CHOOSE","Selection"],path:["PATHWAY",""]};
+const YRS = [[0.07,"1974","103,432"],[0.37,"1990","1.6M"],[0.61,"2000","3.0M"],[0.87,"2014","3.06M"]];
+const TIERS = ["Rec","Travel","Academy","College","Pro"];
+const CUES = [
+  {t:0,   s:0, eye:"How it is drawn today", head:"U.S. soccer as a pyramid", sub:"Everyone enters at the bottom. The picture only has room for fewer people at each level."},
+  {t:12,  s:1, eye:"The Five Functions", head:"The same people, on a field", sub:"No levels. Five things that happen to a player, with the player in the middle."},
+  {t:25,  s:2, eye:"Who is in the game", head:"It starts with one parent and one young kid", sub:"Turn the pyramid over and count everyone the game reaches."},
+  {t:30,  s:2, eye:"Who is in the game", head:"Every family that tries soccer adds to the total", sub:"Players, then parents, coaches, referees and volunteers. People who stop playing are still part of it."},
+  {t:40.2,s:2, eye:"Who is in the game", head:"More than 35 million Americans have played", sub:"An estimate and a floor. About 30 million adults say they played growing up (12 in 100, PRRI 2016), plus 5.5 million children playing now (SFIA 2025)."},
+  {t:46,  s:3, eye:"What is missing", head:"A huge population, mostly unconnected", sub:"The people are already here. The work is connecting them."}
+];
+
+const cv = document.getElementById("c"), ctx = cv.getContext("2d");
+const stage = document.getElementById("stage");
+let W = 0, H = 0, G = null, P = [], E = [], ARCS = [];
+let t = 0, playing = true, last = 0;
+
+const cl = v => v < 0 ? 0 : v > 1 ? 1 : v;
+const ease = v => { v = cl(v); return v*v*(3-2*v); };
+const lerp = (a,b,k) => a + (b-a)*k;
+const mix = (a,b,k) => [lerp(a[0],b[0],k), lerp(a[1],b[1],k), lerp(a[2],b[2],k)];
+const rgba = (c,a) => "rgba(" + (c[0]|0) + "," + (c[1]|0) + "," + (c[2]|0) + "," + a.toFixed(3) + ")";
+function rng(seed){ return function(){ seed |= 0; seed = seed + 0x6D2B79F5 | 0; let r = Math.imul(seed ^ seed >>> 15, 1 | seed); r = r + Math.imul(r ^ r >>> 7, 61 | r) ^ r; return ((r ^ r >>> 14) >>> 0) / 4294967296; }; }
+
+/* ---------- geometry ---------- */
+function build(){
+  const r = stage.getBoundingClientRect();
+  W = Math.max(240, r.width); H = Math.max(240, r.height);
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const rand = rng(1219);
+  const N = W < 520 ? 330 : 560;
+  const cx = W/2;
+  const Ht = Math.min(H*0.84, W*0.9);
+  const Wt = Math.min(W*0.8, Ht*1.22);
+  const top = (H - Ht)/2, bot = top + Ht;
+  // triangle slots, apex first
+  const s = Math.max(0.7, Math.min(1.9, (Wt/Ht)*1.2));
+  const rows = []; let total = 0, j = 0;
+  while(total < N){ const n = Math.min(2 + Math.round(j*s), N - total); rows.push(n); total += n; j++; }
+  const R = rows.length, slots = [];
+  rows.forEach((n,j) => { const full = 2 + Math.round(j*s), wf = (j+0.9)/R;
+    for(let k=0;k<n;k++){ const off = (full-n)/2;
+      slots.push({row:j, xn:((k+off+0.5)/full - 0.5)*wf*0.93 + (rand()-0.5)*0.004, yn:(j+0.5)/R}); } });
+  const dy = Ht/R;
+  const triR = Math.max(3.2, dy*0.36);
+  // field
+  const FR = Math.min(W,H)*0.43, fcy = H/2, Rin = FR*0.93, r0 = FR*0.11;
+  const fieldR = Math.max(2.8, Math.sqrt(Math.PI*Rin*Rin/N)*0.30);
+  const pathAng = -0.62;
+  const fslots = [];
+  for(let k=0;k<N;k++){ const rr = Math.sqrt(r0*r0 + (Rin*Rin - r0*r0)*(k+0.5)/N), a = k*2.39996323;
+    fslots.push({x:cx + rr*Math.cos(a), y:fcy + rr*Math.sin(a)}); }
+  function fnAt(x,y){ const dx = x-cx, dyy = y-fcy, rr = Math.hypot(dx,dyy), a = Math.atan2(dyy,dx);
+    let d = a - pathAng; d = Math.atan2(Math.sin(d), Math.cos(d));
+    if(rr > Rin*0.74 && Math.abs(d) < 0.36) return "path";
+    if(Math.abs(dx) > Math.abs(dyy)) return dx < 0 ? "play" : "learn";
+    return dyy < 0 ? "test" : "choose"; }
+  G = {cx, Ht, Wt, top, bot, R, dy, triR, FR, fcy, Rin, fieldR, pathAng, N, half: yn => yn*Wt/2};
+  // people
+  const perm = [...Array(N).keys()]; for(let i=N-1;i>0;i--){ const k = Math.floor(rand()*(i+1)); [perm[i],perm[k]] = [perm[k],perm[i]]; }
+  const fperm = [...Array(N).keys()]; for(let i=N-1;i>0;i--){ const k = Math.floor(rand()*(i+1)); [fperm[i],fperm[k]] = [fperm[k],fperm[i]]; }
+  P = [];
+  for(let i=0;i<N;i++){
+    const ps = slots[perm[i]], ts = slots[i], fs = fslots[fperm[i]];
+    const tier = Math.min(4, Math.floor((1-ps.yn)*5));
+    const px = cx + ps.xn*Wt, py = top + ps.yn*Ht;
+    const left = tier <= 2 && rand() < 0.34;
+    const side = px < cx ? -1 : 1, room = Math.max(10, W/2 - G.half(ps.yn) - 14);
+    P.push({ i, kid: i === 1 ? true : i === 0 ? false : rand() < 0.45, ph: rand()*6.28,
+      tier, px, py, left,
+      lx: cx + side*(G.half(ps.yn) + 10 + rand()*room*0.8), ly: py + 12 + rand()*34,
+      d1: 0.7 + (1-ps.yn)*3.4 + rand()*0.5, d2: 7.2 + rand()*1.8, d3: 12.1 + rand()*0.9,
+      fa: fs, fb: fs, ds: 0,
+      tx: cx + ts.xn*Wt, ty: bot - ts.yn*Ht, row: ts.row,
+      d5: 25.1 + rand()*0.6, d7: 30 + 8.4*Math.pow(ts.row/R, 0.85) + rand()*0.35 });
+  }
+  // travellers: pairs that swap places across functions
+  let made = 0, tries = 0;
+  while(made < Math.round(N*0.11) && tries < 4000){ tries++;
+    const a = P[Math.floor(rand()*N)], b = P[Math.floor(rand()*N)];
+    if(a === b || a.ds || b.ds) continue;
+    if(fnAt(a.fa.x,a.fa.y) === fnAt(b.fa.x,b.fa.y)) continue;
+    const ds = 15 + rand()*7; a.fb = b.fa; b.fb = a.fa; a.ds = ds; b.ds = ds; made++; }
+  P.forEach(p => { p.ca = C[fnAt(p.fa.x,p.fa.y)]; p.cb = C[fnAt(p.fb.x,p.fb.y)]; });
+  // links
+  E = []; const byRow = []; P.forEach(p => (byRow[p.row] = byRow[p.row] || []).push(p));
+  for(let jr=0; jr<R-1; jr++){ const up = byRow[jr+1] || [];
+    (byRow[jr] || []).forEach((p,k,arr) => {
+      const near = up.slice().sort((a,b) => Math.abs(a.tx-p.tx) - Math.abs(b.tx-p.tx));
+      if(near[0]) E.push({a:p, b:near[0], t:46.2 + 6*(jr/R) + rand()*0.5});
+      if(near[1] && rand() < 0.45) E.push({a:p, b:near[1], t:46.5 + 6*(jr/R) + rand()*0.5});
+      if(arr[k+1] && rand() < 0.3) E.push({a:p, b:arr[k+1], t:46.4 + 6*(jr/R) + rand()*0.5}); }); }
+  ARCS = [];
+  for(let k=0;k<16;k++){ const a = P[Math.floor(N*0.25 + rand()*N*0.75)], b = P[Math.floor(N*0.25 + rand()*N*0.75)];
+    if(Math.abs(a.tx-b.tx) < Wt*0.22) { continue; }
+    ARCS.push({a, b, t:51 + rand()*2.6}); }
+}
+
+/* ---------- drawing ---------- */
+function person(x,y,r,col,a){
+  if(a <= 0.01 || r <= 0.3) return;
+  ctx.fillStyle = rgba(col,a);
+  ctx.beginPath(); ctx.arc(x, y - r*0.72, r*0.38, 0, 6.2832); ctx.fill();
+  ctx.beginPath();
+  const w = r*1.02, h = r*1.05, x0 = x - w/2, y0 = y - r*0.24, rt = w/2, rb = r*0.14;
+  ctx.moveTo(x0, y0+h-rb); ctx.lineTo(x0, y0+rt); ctx.arc(x0+rt, y0+rt, rt, Math.PI, 0); ctx.lineTo(x0+w, y0+h-rb);
+  ctx.quadraticCurveTo(x0+w, y0+h, x0+w-rb, y0+h); ctx.lineTo(x0+rb, y0+h); ctx.quadraticCurveTo(x0, y0+h, x0, y0+h-rb);
+  ctx.fill();
+}
+function label(txt, x, y, col, a, align, size, sub){
+  if(a <= 0.01) return;
+  ctx.font = "700 " + size + "px 'IBM Plex Sans', sans-serif"; ctx.textAlign = align; ctx.textBaseline = "middle";
+  const w = ctx.measureText(txt).width + 12, h = size + 9 + (sub ? size : 0);
+  const x0 = align === "center" ? x - w/2 : align === "right" ? x - w + 6 : x - 6;
+  ctx.fillStyle = rgba(C.bg, 0.84*a); ctx.fillRect(x0, y - (size+9)/2, w, h);
+  ctx.fillStyle = rgba(col, a); ctx.fillText(txt, x, y + 0.5);
+  if(sub){ ctx.font = "500 " + (size-1.5) + "px 'IBM Plex Sans', sans-serif"; ctx.fillStyle = rgba(C.paper, 0.8*a); ctx.fillText(sub, x, y + size + 1); }
+}
+function draw(){
+  const g = G; ctx.clearRect(0,0,W,H);
+  const small = W < 520, fs = small ? 11 : 13;
+  // pyramid frame
+  const aP = ease(t/1.0) * (1 - ease((t-12)/1.2));
+  if(aP > 0.01){
+    ctx.lineWidth = 1.25; ctx.strokeStyle = rgba(C.paper, 0.5*aP);
+    ctx.beginPath(); ctx.moveTo(g.cx, g.top); ctx.lineTo(g.cx + g.Wt/2, g.bot); ctx.lineTo(g.cx - g.Wt/2, g.bot); ctx.closePath(); ctx.stroke();
+    ctx.lineWidth = 1; ctx.strokeStyle = rgba(C.paper, 0.2*aP);
+    for(let k=1;k<5;k++){ const yn = k/5, y = g.top + yn*g.Ht; ctx.beginPath(); ctx.moveTo(g.cx - g.half(yn), y); ctx.lineTo(g.cx + g.half(yn), y); ctx.stroke(); }
+  }
+  // field frame
+  const aF = ease((t-12.4)/1.6) * (1 - ease((t-25)/1.4));
+  if(aF > 0.01){
+    ctx.lineWidth = 1.4; ctx.strokeStyle = rgba(C.paper, 0.55*aF);
+    ctx.beginPath(); ctx.arc(g.cx, g.fcy, g.FR, -Math.PI/2, -Math.PI/2 + 6.2832*ease((t-12.4)/2)); ctx.stroke();
+  }
+  // inverted rays
+  const fill = cl((t-29.4)/9.2), aT = ease((t-29.2)/0.8);
+  if(aT > 0.01){
+    const k = 0.04 + 1.1*Math.pow(fill, 0.85);
+    [-1,1].forEach(sd => {
+      const x1 = g.cx + sd*g.half(k), y1 = g.bot - k*g.Ht;
+      const gr = ctx.createLinearGradient(g.cx, g.bot, x1, y1);
+      gr.addColorStop(0, rgba(C.paper, 0.5*aT)); gr.addColorStop(0.82, rgba(C.paper, 0.5*aT)); gr.addColorStop(1, rgba(C.paper, 0));
+      ctx.strokeStyle = gr; ctx.lineWidth = 1.25; ctx.beginPath(); ctx.moveTo(g.cx + sd*g.half(0.02), g.bot + 4); ctx.lineTo(x1, y1); ctx.stroke(); });
+    for(const y of YRS){ const a = aT*ease((k - y[0])/0.07); if(a <= 0.01) continue;
+      const x = g.cx - g.half(y[0]), yy = g.bot - y[0]*g.Ht;
+      ctx.strokeStyle = rgba(C.paper, 0.55*a); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x - 9, yy); ctx.lineTo(x, yy); ctx.stroke();
+      label(small ? y[1] : y[1] + "   " + y[2], x - 15, yy, C.paper, 0.85*a, "right", fs - 1); }
+  }
+  // links
+  if(t > 46){
+    ctx.lineWidth = 1; ctx.strokeStyle = rgba(C.path, 0.5);
+    ctx.beginPath();
+    for(const e of E){ const k = ease((t-e.t)/0.55); if(k <= 0) continue;
+      ctx.moveTo(e.a.tx, e.a.ty); ctx.lineTo(lerp(e.a.tx,e.b.tx,k), lerp(e.a.ty,e.b.ty,k)); }
+    ctx.stroke();
+    ctx.strokeStyle = rgba(C.paper, 0.55); ctx.lineWidth = 1.1;
+    for(const a of ARCS){ const k = ease((t-a.t)/1.3); if(k <= 0) continue;
+      const mx = (a.a.tx+a.b.tx)/2, my = Math.min(a.a.ty,a.b.ty) - Math.abs(a.a.tx-a.b.tx)*0.28;
+      ctx.beginPath(); ctx.moveTo(a.a.tx, a.a.ty);
+      for(let q=1;q<=24;q++){ const u = q/24*k, v = 1-u; ctx.lineTo(v*v*a.a.tx + 2*v*u*mx + u*u*a.b.tx, v*v*a.a.ty + 2*v*u*my + u*u*a.b.ty); }
+      ctx.stroke(); }
+  }
+  // people
+  const goldK = ease((t-5.4)/1.1);
+  for(const p of P){
+    const kf = p.kid ? 0.76 : 1;
+    const e1 = ease((t-p.d1)/1.2);
+    let x = p.px, y = lerp(g.bot + 40, p.py, e1), a = e1, r = g.triR*0.92;
+    let col = p.tier === 4 ? mix(C.paper, C.path, goldK) : C.paper;
+    if(p.left){ const e2 = ease((t-p.d2)/2.4); x = lerp(x, p.lx, e2); y = lerp(y, p.ly, e2); a *= lerp(1, 0.2, e2); }
+    const e3 = ease((t-p.d3)/1.7);
+    if(e3 > 0){
+      const es = p.ds ? ease((t-p.ds)/2.4) : 0;
+      const fx = lerp(p.fa.x, p.fb.x, es), fy = lerp(p.fa.y, p.fb.y, es), fc = es > 0 ? mix(p.ca, p.cb, es) : p.ca;
+      x = lerp(x, fx, e3); y = lerp(y, fy, e3); a = lerp(a, 1, e3); r = lerp(r, g.fieldR, e3); col = mix(col, fc, e3);
+    }
+    const e5 = ease((t-p.d5)/1.5);
+    if(e5 > 0){
+      if(p.i < 2){ x = lerp(x, p.tx, e5); y = lerp(y, p.ty, e5); r = lerp(r, g.triR*1.5, e5); col = mix(col, C.paper, e5); }
+      else { x = lerp(x, g.cx, e5); y = lerp(y, g.bot - g.dy, e5); r *= (1 - e5); a *= (1 - e5); }
+    }
+    if(t >= 29.6){
+      if(p.i < 2){ r = lerp(g.triR*1.5, g.triR, ease((t-29.6)/1)); }
+      else { const e7 = ease((t-p.d7)/0.7); x = p.tx; y = lerp(p.ty + g.dy, p.ty, e7); r = g.triR*e7; a = e7; col = p.cb; }
+    }
+    x += Math.sin(t*0.8 + p.ph)*0.5; y += Math.cos(t*0.7 + p.ph)*0.4;
+    person(x, y, r*kf, col, a);
+  }
+  // pyramid labels
+  if(aP > 0.01){
+    for(let k=0;k<5;k++){ const yn = 1 - (k+0.5)/5, la = aP*ease((t - 1.2 - k*0.7)/0.8);
+      label(TIERS[k], g.cx + g.half(yn) + 16, g.top + yn*g.Ht, k === 4 ? mix(C.paper,C.path,goldK) : C.paper, la, "left", fs); }
+  }
+  // field labels
+  if(aF > 0.01){
+    const la = aF*ease((t-13.6)/1), d = g.FR*0.52;
+    label(FNAME.play[0], g.cx - d, g.fcy, C.play, la, "center", fs, small ? "" : FNAME.play[1]);
+    label(FNAME.test[0], g.cx, g.fcy - d, C.test, la, "center", fs, small ? "" : FNAME.test[1]);
+    label(FNAME.learn[0], g.cx + d, g.fcy, C.learn, la, "center", fs, small ? "" : FNAME.learn[1]);
+    label(FNAME.choose[0], g.cx, g.fcy + d, C.choose, la, "center", fs, small ? "" : FNAME.choose[1]);
+    const px = g.cx + (g.FR + 10)*Math.cos(g.pathAng), py = g.fcy + (g.FR + 10)*Math.sin(g.pathAng);
+    const fits = px + 80 < W;
+    label(FNAME.path[0], fits ? px + 6 : g.cx + g.FR*0.72*Math.cos(g.pathAng), fits ? py : g.fcy + g.FR*0.72*Math.sin(g.pathAng), C.path, la, fits ? "left" : "center", fs);
+    ctx.fillStyle = rgba(C.bg, aF); ctx.beginPath(); ctx.arc(g.cx, g.fcy, g.FR*0.085, 0, 6.2832); ctx.fill();
+    ctx.fillStyle = rgba(C.paper, aF); ctx.beginPath(); ctx.arc(g.cx, g.fcy, Math.max(4, g.FR*0.028), 0, 6.2832); ctx.fill();
+    ctx.strokeStyle = rgba(C.paper, 0.6*aF); ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(g.cx, g.fcy, g.FR*0.06, 0, 6.2832); ctx.stroke();
+    label("You", g.cx, g.fcy + g.FR*0.13, C.paper, la, "center", fs - 1);
+  }
+  // apex ring and label
+  const aA = ease((t-26.6)/0.8) * (1 - ease((t-31.5)/1.2));
+  if(aA > 0.01){
+    ctx.strokeStyle = rgba(C.path, 0.9*aA); ctx.lineWidth = 1.25;
+    ctx.beginPath(); ctx.arc(g.cx, g.bot - g.dy*0.5, g.triR*3.3, 0, 6.2832); ctx.stroke();
+    label("A parent and a young kid", g.cx, g.bot - g.dy*0.5 - g.triR*3.3 - 16, C.paper, aA, "center", fs);
+  }
+  const aO = ease((t-40.4)/1.2) * (1 - ease((t-55.2)/0.8));
+  if(aO > 0.01) label("More than 35 million, and still widening", g.cx, Math.max(11, g.top - 16), C.paper, 0.85*aO, "center", fs - 1);
+  // end dim
+  const eE = ease((t-55.6)/1.4);
+  if(eE > 0){ ctx.fillStyle = rgba(C.bg, 0.86*eE); ctx.fillRect(0,0,W,H); }
+  endEl.style.opacity = eE;
+}
+
+/* ---------- text ---------- */
+const eye = document.getElementById("eye"), head = document.getElementById("head"), sub = document.getElementById("sub"), hb = document.getElementById("headbox");
+const endEl = document.getElementById("end"), lists = [...document.querySelectorAll("#notes ol")], items = [...document.querySelectorAll("#notes li")];
+const seek = document.getElementById("seek"), pp = document.getElementById("pp"), scs = [...document.querySelectorAll("#bar .sc")];
+let cueI = -1, swapTimer = 0;
+function text(instant){
+  let i = 0; for(let k=0;k<CUES.length;k++) if(t >= CUES[k].t) i = k;
+  if(i !== cueI){ cueI = i; const c = CUES[i];
+    const put = () => { eye.textContent = c.eye; head.textContent = c.head; sub.textContent = c.sub; hb.classList.remove("swap"); };
+    clearTimeout(swapTimer);
+    if(instant || !eye.textContent) put(); else { hb.classList.add("swap"); swapTimer = setTimeout(put, 420); }
+    lists.forEach(l => l.classList.toggle("cur", +l.dataset.s === c.s));
+    scs.forEach((b,k) => b.classList.toggle("cur", k === c.s)); }
+  items.forEach(li => li.classList.toggle("on", t >= +li.dataset.t));
+}
+function frame(now){
+  if(playing){ const dt = Math.min(0.1, (now - last)/1000 || 0); t += dt; if(t >= TOTAL){ t = TOTAL; setPlaying(false); } seek.value = t; }
+  last = now; text(false); draw(); requestAnimationFrame(frame);
+}
+function setPlaying(v){ playing = v; pp.textContent = v ? "Pause" : (t >= TOTAL ? "Play again" : "Play"); }
+function go(v){ t = Math.max(0, Math.min(TOTAL, v)); seek.value = t; text(true); draw(); }
+pp.addEventListener("click", () => { if(t >= TOTAL) go(0); setPlaying(!playing); });
+document.getElementById("re").addEventListener("click", () => { go(0); setPlaying(true); });
+seek.addEventListener("input", () => { setPlaying(false); go(+seek.value); });
+scs.forEach(b => b.addEventListener("click", () => { go(+b.dataset.go); setPlaying(true); }));
+addEventListener("keydown", e => { if(e.code === "Space" && e.target === document.body){ e.preventDefault(); pp.click(); } });
+window.setT = v => { playing = false; go(v); };
+
+new ResizeObserver(() => { build(); draw(); }).observe(stage);
+build();
+if(matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+requestAnimationFrame(now => { last = now; frame(now); });
+})();
+</script>
+</body>
+</html>
