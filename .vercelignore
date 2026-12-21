@@ -4,3 +4,5 @@ reports
 README.md
 museum/template.html
 museum/slugs.json
+db
+functions

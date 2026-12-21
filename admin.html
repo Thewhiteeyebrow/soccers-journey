@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin · Soccer's Journey</title>
+<link rel="apple-touch-icon" href="/icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0f1d;--paper:#eef1ff;--muted:#aeb6d6;--line:rgba(238,241,255,.22);--path:#e2b94f;--bad:#f1b3ba;--good:#9ddba9}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--paper);font-family:"IBM Plex Sans",system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:24px clamp(14px,4vw,32px) 60px}
+a{color:#dfe5ff}
+h1{font:700 clamp(24px,3.4vw,34px)/1.1 "Fraunces",Georgia,serif;margin:14px 0 6px}
+h2{font:700 20px/1.2 "Fraunces",Georgia,serif;margin:34px 0 8px}
+.muted{color:var(--muted);font-size:14px;line-height:1.5}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 5px}
+input{width:100%;max-width:360px;font:500 16px/1.2 "IBM Plex Sans",sans-serif;color:var(--paper);background:#101630;border:1px solid var(--line);padding:11px 12px;border-radius:6px}
+input:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--path);outline-offset:2px}
+.btn{font:600 14px/1 "IBM Plex Sans",sans-serif;color:var(--paper);background:none;border:1px solid var(--line);padding:11px 14px;min-height:42px;border-radius:6px;cursor:pointer;margin-top:14px}
+.btn.go{background:#fff;color:#0b1020;border-color:#fff}.btn.no{border-color:rgba(201,96,108,.6);color:var(--bad)}.btn.sm{padding:7px 10px;min-height:34px;margin:0 0 0 8px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:default}
+.msg{min-height:1.4em;font-size:14px;margin:10px 0 0;color:var(--bad)}.msg.ok{color:var(--good)}
+.box{border:1px solid var(--line);border-radius:10px;padding:16px 18px;max-width:560px;margin-top:14px}
+details{margin-top:18px;max-width:560px}summary{cursor:pointer;font-weight:600;font-size:14px;min-height:32px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:8px}
+.tile{border:1px solid var(--line);border-radius:10px;padding:12px 14px}.tile b{display:block;font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}.tile span{font-size:12.5px;color:var(--muted)}.tile small{display:block;font-size:11.5px;color:var(--muted);margin-top:3px}.tile.h{border-color:rgba(226,185,79,.6)}
+.fun{border-collapse:collapse;font-size:13px;margin-top:8px}.fun th,.fun td{padding:5px 10px;border-bottom:1px solid rgba(255,255,255,.1);text-align:right}.fun th:first-child,.fun td:first-child{text-align:left}
+.scroll{overflow-x:auto}
+.post{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:8px}.post .who{font-size:12px;color:var(--muted)}.post .body{margin:6px 0;font-size:14.5px;line-height:1.45;white-space:pre-wrap}
+.st{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}.st.approved{color:var(--good)}.st.removed{color:var(--bad)}.st.held{color:#ffe49a}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><a href="./">← Soccer's Journey</a><span id="whoami"></span></div>
+  <h1>Admin</h1>
+
+  <section id="signin">
+    <p class="muted">Sign in with your admin email and password.</p>
+    <form id="f-in" class="box" autocomplete="on">
+      <label for="in-email">Email</label><input id="in-email" type="email" autocomplete="username" required>
+      <label for="in-pw">Password</label><input id="in-pw" type="password" autocomplete="current-password" required>
+      <div><button class="btn go" type="submit">Sign in</button></div>
+      <p class="msg" id="m-in" role="alert"></p>
+    </form>
+    <details>
+      <summary>First time here, or forgot your password</summary>
+      <p class="muted">Open this page on the device that holds your admin passport. Choose the admin email and a password of 12 characters or more. The passport proves it is you, so no email is sent and nobody else ever sees the password.</p>
+      <form id="f-setup" class="box" autocomplete="off">
+        <label for="su-email">Admin email</label><input id="su-email" type="email" autocomplete="username" required>
+        <label for="su-pw">New password</label><input id="su-pw" type="password" autocomplete="new-password" minlength="12" maxlength="72" required>
+        <label for="su-pw2">New password again</label><input id="su-pw2" type="password" autocomplete="new-password" minlength="12" maxlength="72" required>
+        <div><button class="btn" type="submit">Set the password</button></div>
+        <p class="msg" id="m-su" role="alert"></p>
+      </form>
+    </details>
+  </section>
+
+  <section id="dash" hidden>
+    <h2>The three ways in, last 30 days</h2>
+    <p class="muted">Each number counts visits, once per visit. No names, no addresses and no devices are stored. Counting for the front door, film, museum and questions began on December 21, 2026, so earlier days read zero.</p>
+    <div id="ways"></div>
+    <h2>Most opened</h2>
+    <div id="tops" style="display:flex;gap:28px;flex-wrap:wrap"></div>
+    <h2>The map, day by day</h2>
+    <div id="funnel" class="scroll"></div>
+    <h2>Forum posts held, waiting for you</h2>
+    <div id="held"></div>
+    <h2>Recent forum decisions</h2>
+    <div id="recent"></div>
+    <h2>Who can sign in here</h2>
+    <div id="admins"></div>
+    <details>
+      <summary>Add another admin</summary>
+      <p class="muted">Up to three admins. Choose a starting password for them and tell them yourself. They can change it after they sign in.</p>
+      <form id="f-add" class="box" autocomplete="off">
+        <label for="ad-email">Their email</label><input id="ad-email" type="email" autocomplete="off" required>
+        <label for="ad-pw">Starting password</label><input id="ad-pw" type="password" autocomplete="new-password" minlength="12" maxlength="72" required>
+        <div><button class="btn" type="submit">Add admin</button></div>
+        <p class="msg" id="m-ad" role="alert"></p>
+      </form>
+    </details>
+    <details>
+      <summary>Change my password</summary>
+      <form id="f-pw" class="box" autocomplete="off">
+        <label for="pw-new">New password</label><input id="pw-new" type="password" autocomplete="new-password" minlength="12" maxlength="72" required>
+        <label for="pw-new2">New password again</label><input id="pw-new2" type="password" autocomplete="new-password" minlength="12" maxlength="72" required>
+        <div><button class="btn" type="submit">Change password</button></div>
+        <p class="msg" id="m-pw" role="alert"></p>
+      </form>
+    </details>
+    <p><button class="btn" id="out" type="button">Sign out</button></p>
+  </section>
+</main>
+<script src="museum/paths.js"></script>
+<script>
+"use strict";
+const SB = "https://jacakuicfwclkvjzxdgh.supabase.co", KEY = "sb_publishable_j-qqGPVLKBlPYZVxPHTucw_0uNvuT3z";   // public key: it identifies the project and grants nothing by itself
+const $ = s => document.querySelector(s); const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const say = (id, t, ok) => { const e = $(id); e.textContent = t || ""; e.classList.toggle("ok", !!ok); };
+let S = null; try{ S = JSON.parse(sessionStorage.getItem("sj.admin")) || null; }catch(e){}
+const keep = () => { try{ S ? sessionStorage.setItem("sj.admin", JSON.stringify(S)) : sessionStorage.removeItem("sj.admin"); }catch(e){} };
+
+/* ----- sign-in: Supabase Auth, email and password ----- */
+async function signIn(email, password){
+  const r = await fetch(SB + "/auth/v1/token?grant_type=password", { method:"POST", headers:{ apikey: KEY, "content-type":"application/json" }, body: JSON.stringify({ email, password }) });
+  const j = await r.json().catch(() => ({})); if(!r.ok || !j.access_token) throw new Error(r.status === 429 ? "Too many tries. Wait a few minutes." : "That email and password did not match.");
+  S = { t: j.access_token, exp: Date.now() + (j.expires_in || 3600)*1000, email: (j.user && j.user.email) || email }; keep();
+}
+async function api(fn, body){
+  if(!S || Date.now() > S.exp - 15000){ signOut(); throw new Error("Your sign-in ran out. Sign in again."); }
+  const r = await fetch(SB + "/functions/v1/sj-admin", { method:"POST", headers:{ "content-type":"application/json", authorization:"Bearer " + S.t }, body: JSON.stringify({ fn, body: body || {} }) });
+  const j = await r.json().catch(() => ({}));
+  if(r.status === 401){ signOut(); throw new Error("Your sign-in ran out. Sign in again."); }
+  if(!r.ok) throw new Error(j.error === "not admin" ? "This account is not an admin." : j.error === "admin limit" ? "There are already three admins." : j.error === "already an admin" ? "That email is already an admin." : j.error === "password" ? "Use 12 to 72 characters." : j.error === "email" ? "That email does not look right." : j.error === "slow down" ? "Too many requests. Wait an hour." : (j.error || "Something went wrong (" + r.status + ")."));
+  return j;
+}
+function signOut(){ if(S){ fetch(SB + "/auth/v1/logout", { method:"POST", headers:{ apikey: KEY, authorization:"Bearer " + S.t } }).catch(() => {}); } S = null; keep(); show(); }
+function show(){ const on = !!S; $("#signin").hidden = on; $("#dash").hidden = !on; $("#whoami").textContent = on ? "Signed in as " + S.email : ""; }
+
+$("#f-in").addEventListener("submit", async e => { e.preventDefault(); say("#m-in", ""); const b = e.target.querySelector("button"); b.disabled = true;
+  try{ await signIn($("#in-email").value.trim(), $("#in-pw").value); $("#in-pw").value = ""; await api("me"); show(); load(); }catch(err){ if(S){ S = null; keep(); } say("#m-in", err.message); } b.disabled = false; });
+$("#out").addEventListener("click", signOut);
+
+/* ----- first-time setup and reset: signed by the admin passport on this device ----- */
+const enc = new TextEncoder(); const PK8 = Uint8Array.from([0x30,0x2e,0x02,0x01,0x00,0x30,0x05,0x06,0x03,0x2b,0x65,0x70,0x04,0x22,0x04,0x20]);
+const b64 = u8 => btoa(String.fromCharCode(...new Uint8Array(u8))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const unhex = h => Uint8Array.from(h.match(/.{2}/g).map(x => parseInt(x,16)));
+function pp(){ try{ return JSON.parse(localStorage.getItem("sj.pp")) || null; }catch(e){ return null; } }
+async function keys(){ const p = pp(); if(!p || !p.num) return null; try{ if(p.alg === "ed25519" && p.seed){ const pk8 = new Uint8Array(48); pk8.set(PK8); pk8.set(unhex(p.seed), 16); return { priv: await crypto.subtle.importKey("pkcs8", pk8, { name:"Ed25519" }, false, ["sign"]), alg:"ed25519", num: p.num }; } if(p.alg === "p256" && p.jwk) return { priv: await crypto.subtle.importKey("jwk", p.jwk, { name:"ECDSA", namedCurve:"P-256" }, false, ["sign"]), alg:"p256", num: p.num }; }catch(e){} return null; }
+async function sign(msg){ const k = await keys(); if(!k) return null; return { number: k.num, sig: b64(k.alg === "ed25519" ? await crypto.subtle.sign({ name:"Ed25519" }, k.priv, enc.encode(msg)) : await crypto.subtle.sign({ name:"ECDSA", hash:"SHA-256" }, k.priv, enc.encode(msg))) }; }
+$("#f-setup").addEventListener("submit", async e => { e.preventDefault(); say("#m-su", ""); const email = $("#su-email").value.trim().toLowerCase(), pw = $("#su-pw").value;
+  if(pw !== $("#su-pw2").value) return say("#m-su", "The two passwords are not the same.");
+  if(pw.length < 12) return say("#m-su", "Use 12 characters or more.");
+  const b = e.target.querySelector("button"); b.disabled = true;
+  try{ const ts = Date.now(); const s = await sign(`admin|setup|${email}|${ts}`); if(!s) throw new Error("No passport on this device. Open this page on the device that holds your admin passport.");
+    const r = await fetch(SB + "/functions/v1/sj-admin", { method:"POST", headers:{ "content-type":"application/json" }, body: JSON.stringify({ fn:"setup", body:{ email, password: pw, ts, number: s.number, sig: s.sig } }) });
+    const j = await r.json().catch(() => ({}));
+    if(!r.ok) throw new Error(j.error === "not admin" ? "The passport on this device is not the admin passport." : j.error === "admin limit" ? "There are already three admins." : j.error === "password" ? "Use 12 to 72 characters." : j.error === "email" ? "That email does not look right." : j.error === "slow down" ? "Too many tries. Wait an hour." : "Could not set the password (" + (j.error || r.status) + ").");
+    $("#su-pw").value = $("#su-pw2").value = ""; $("#in-email").value = email; say("#m-su", "Done. Sign in above with that email and password.", true);
+  }catch(err){ say("#m-su", err.message); } b.disabled = false; });
+
+/* ----- the page itself ----- */
+const T = { notpicked:"Not Picked", injury:"Injury", money:"Money Runs Out", geo:"Geography", burnout:"Burnout" };
+async function load(){ loadCounts(); loadForum(); loadAdmins(); }
+async function loadCounts(){ try{ const j = await api("counts", { days: 30 });
+  const EV = ["landed","placed","opened","stamped","printed","returned"]; const tot = {}, days = {}; for(const x of j.rows){ tot[x.event] = (tot[x.event]||0) + x.n; (days[x.day] = days[x.day] || {})[x.event] = x.n; }
+  const g = e => tot[e] || 0, share = (n, d) => d ? Math.round(100*n/d) + "% of " : "";
+  const tile = (n, label, note, hi) => `<div class="tile${hi ? " h" : ""}"><b>${Number(n).toLocaleString("en-US")}</b><span>${label}</span>${note ? `<small>${note}</small>` : ""}</div>`;
+  $("#ways").innerHTML = `<div class="tiles">` + tile(g("door"), "reached the front door") + tile(g("film_play"), "started the film") + tile(g("film_done"), "watched the film to the end", share(g("film_done"), g("film_play")) + "those who started", 1) + tile(g("museum"), "entered the museum") + tile(g("exhibit"), "opened an exhibit", share(g("exhibit"), g("museum")) + "museum visits", 1) + tile(g("landed"), "opened the map") + tile(g("placed"), "mapped a journey", share(g("placed"), g("landed")) + "map visits", 1) + tile(g("asked"), "asked the map a question", "Each question is one paid call. Spend is on your Anthropic console.") + `</div>`;
+  const top = (pre, names, title) => { const rows = Object.keys(tot).filter(k => k.startsWith(pre)).map(k => [k.slice(pre.length), tot[k]]).sort((a,b) => b[1] - a[1]).slice(0, 10);
+    return `<div><table class="fun"><tr><th>${title}</th><th>opens</th></tr>` + (rows.length ? rows.map(r => `<tr><td>${esc(names[r[0]] || r[0])}</td><td>${r[1]}</td></tr>`).join("") : `<tr><td class="muted">Nothing counted yet</td><td></td></tr>`) + `</table></div>`; };
+  let places = {}; try{ const nj = await (await fetch("nodes.json")).json(); Object.keys(nj).forEach(k => { places[k] = (nj[k] && nj[k].t) || k; }); }catch(e){}
+  const exn = {}; try{ Object.keys(window.PT || {}).forEach(k => exn[k] = String(window.PT[k][1]).replace(/ \| Soccer.s Journey$/, "")); }catch(e){}
+  $("#tops").innerHTML = top("ex:", exn, "Exhibits") + top("pl:", places, "Places on the map");
+  const L = g("landed"), pct = n => L ? Math.round(100*n/L) + "%" : "";
+  let h = `<table class="fun"><tr><th></th>${EV.map(e => `<th>${e}</th>`).join("")}</tr><tr><td><b>30 days</b></td>${EV.map(e => `<td><b>${g(e)}</b> <span class="muted">${e === "landed" ? "" : pct(g(e))}</span></td>`).join("")}</tr>`;
+  for(const d of Object.keys(days).sort().reverse().slice(0,14)) h += `<tr><td>${esc(d)}</td>${EV.map(e => `<td>${days[d][e]||0}</td>`).join("")}</tr>`;
+  $("#funnel").innerHTML = h + "</table>";
+ }catch(e){ $("#ways").innerHTML = `<p class="muted">Could not load the counts: ${esc(e.message)}</p>`; } }
+async function loadForum(){ try{
+  const held = await api("forum", { action:"held" });
+  $("#held").innerHTML = held.length ? held.map(x => `<div class="post" data-id="${esc(x.id)}"><div class="who">${esc(T[x.thread]||x.thread)} · ${esc(x.handle)} · ${esc(x.at)}${x.parent ? " · reply" : ""}</div><div class="body">${esc(x.body)}</div><div><button class="btn go sm" style="margin-left:0" data-a="approve">Approve</button><button class="btn no sm" data-a="remove">Remove</button></div></div>`).join("") : `<p class="muted">Nothing waiting.</p>`;
+  document.querySelectorAll("#held [data-a]").forEach(b => b.onclick = async () => { const el = b.closest(".post"); b.disabled = true; try{ await api("forum", { action: b.dataset.a, id: el.dataset.id }); el.remove(); loadRecent(); }catch(e){ b.disabled = false; alertLine(e.message); } });
+  loadRecent(); }catch(e){ $("#held").innerHTML = `<p class="muted">Could not load the forum: ${esc(e.message)}</p>`; } }
+function alertLine(t){ const p = document.createElement("p"); p.className = "msg"; p.textContent = t; $("#held").prepend(p); }
+async function loadRecent(){ try{ const r = await api("forum", { action:"recent" }); $("#recent").innerHTML = r.length ? r.map(x => `<div class="post"><div class="who">${esc(T[x.thread]||x.thread)} · ${esc(x.handle)} · ${esc(x.at)} <span class="st ${esc(x.status)}">${esc(x.status)}</span></div><div class="body">${esc(x.body)}</div></div>`).join("") : `<p class="muted">No posts yet.</p>`; }catch(e){} }
+async function loadAdmins(){ try{ const j = await api("admins");
+  $("#admins").innerHTML = `<table class="fun"><tr><th>Email</th><th>Added</th><th></th></tr>` + j.admins.map(a => `<tr><td>${esc(a.email)}${a.email === j.me ? " (you)" : ""}</td><td>${esc(a.added)}</td><td>${a.email === j.me ? "" : `<button class="btn no sm" data-rm="${esc(a.email)}">Remove</button>`}</td></tr>`).join("") + `</table>`;
+  document.querySelectorAll("[data-rm]").forEach(b => b.onclick = async () => { b.disabled = true; try{ await api("remove", { email: b.dataset.rm }); loadAdmins(); }catch(e){ b.disabled = false; say("#m-ad", e.message); } });
+ }catch(e){ $("#admins").innerHTML = `<p class="muted">Could not load the list: ${esc(e.message)}</p>`; } }
+$("#f-add").addEventListener("submit", async e => { e.preventDefault(); say("#m-ad", ""); const b = e.target.querySelector("button"); b.disabled = true;
+  try{ await api("add", { email: $("#ad-email").value.trim().toLowerCase(), password: $("#ad-pw").value }); $("#ad-email").value = $("#ad-pw").value = ""; say("#m-ad", "Added. Give them the starting password yourself.", true); loadAdmins(); }catch(err){ say("#m-ad", err.message); } b.disabled = false; });
+$("#f-pw").addEventListener("submit", async e => { e.preventDefault(); say("#m-pw", ""); const pw = $("#pw-new").value; if(pw !== $("#pw-new2").value) return say("#m-pw", "The two passwords are not the same."); if(pw.length < 12) return say("#m-pw", "Use 12 characters or more.");
+  const b = e.target.querySelector("button"); b.disabled = true;
+  try{ const r = await fetch(SB + "/auth/v1/user", { method:"PUT", headers:{ apikey: KEY, authorization:"Bearer " + S.t, "content-type":"application/json" }, body: JSON.stringify({ password: pw }) }); if(!r.ok) throw new Error("Could not change the password (" + r.status + ")."); $("#pw-new").value = $("#pw-new2").value = ""; say("#m-pw", "Password changed.", true); }catch(err){ say("#m-pw", err.message); } b.disabled = false; });
+
+show(); if(S) api("me").then(load).catch(() => {});
+</script>
+</body>
+</html>
