@@ -2046,7 +2046,7 @@ const sjCount = (() => {
     let last = 0; try{ last = Number(localStorage.getItem("sj.seen") || 0); localStorage.setItem("sj.seen", String(Date.now())); }catch(e){}
     hit("landed"); if(last && Date.now() - last > 6*3600e3) hit("returned");
     window.addEventListener("beforeprint", () => hit("printed"));
-    document.addEventListener("sjplace:open", () => hit("opened"), true);
+    document.addEventListener("sjplace:open", e => { hit("opened"); if(typeof e.detail === "string" && /^[a-z0-9]{1,16}$/.test(e.detail)) hit("pl:" + e.detail); }, true);
   }
   return { hit, start };
 })();
@@ -2248,7 +2248,7 @@ function renderTotals(t){
   if(!t) return; totals = t;
   document.querySelectorAll('[data-n="journeys"]').forEach(el => countUp(el, t.journeys));
   const today = $("#counterToday"); if(today) today.textContent = t.journeys_today > 0 ? `· ${fmt(t.journeys_today)} today` : "";
-  $("#counterIntro").hidden = false; $("#counterFoot").hidden = false;
+  /* The public count is held back until it is large enough to show. The owner's page has it. */
 }
 /* Source attribution. First touch wins and sticks to this device: ?ref=ig (link in bio), ?ref=share (a shared card), ?utm_source=... */
 const SRC = (() => {
@@ -2723,7 +2723,7 @@ async function recordJourney(a, pos){ try{ const t = await sjCall("sj_journey", 
     }catch(e){ const why = String(e && e.message || e); parserAnswer(q, why.includes("abort") ? "The smart answer didn't come back in time, so this is the word match. Try again in a moment." : "The smart answer isn't available right now, so this is the word match."); if(typeof track==="function") track("ask_fallback", { q: q.slice(0,80), why: why.slice(0,40) }); }
     finally{ AI.busy = false; }
   }
-  $("#askForm").addEventListener("submit", e => { e.preventDefault(); answer($("#askIn").value); }); window.sjAskNow = answer;
+  $("#askForm").addEventListener("submit", e => { e.preventDefault(); if($("#askIn").value.trim()) sjCount.hit("asked"); answer($("#askIn").value); }); window.sjAskNow = answer;
   AI.on = true;
   { const c = document.createElement("div"); c.id = "askCtx"; $("#ask").appendChild(c); }
   /* a saved fork rides along with the question, as three place ids and nothing else */

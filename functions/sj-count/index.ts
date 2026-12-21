@@ -1,9 +1,11 @@
-// sj-count: six funnel counters. hit = add one to today's count for an event. read = daily counts, admin passport only.
+// sj-count: whole-site counters. hit = add one to today's count for an event. read = daily counts, admin passport only.
 // Stores nothing about the visitor. The IP is hashed only for the rate limit and never written to the funnel table.
 import { createClient } from "npm:@supabase/supabase-js@2";
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 const ORIGINS = new Set(["https://soccersjourney.com", "https://www.soccersjourney.com"]);
-const EVENTS = new Set(["landed", "placed", "opened", "stamped", "printed", "returned"]);
+const EVENTS = new Set(["landed", "placed", "opened", "stamped", "printed", "returned", "door", "film_play", "film_done", "museum", "exhibit", "asked"]);
+// Per-item counts: ex:<exhibit id> and pl:<place id>. The shapes are fixed so the table cannot be filled with junk.
+const ITEM = /^(ex:[a-z]-(18[6-9]\d|19\d\d|20[0-2]\d)[a-z]?|pl:[a-z0-9]{1,16})$/;
 function cors(origin: string | null) {
   const ok = origin && ORIGINS.has(origin) ? origin : "https://soccersjourney.com";
   return { "Access-Control-Allow-Origin": ok, "Vary": "Origin", "Access-Control-Allow-Headers": "content-type", "Access-Control-Allow-Methods": "POST, OPTIONS", "Content-Type": "application/json" };
@@ -36,7 +38,7 @@ Deno.serve(async (req) => {
   if (!ok) return bad(H, "slow down", 429);
 
   if (fn === "hit") {
-    const ev = String(a.event || ""); if (!EVENTS.has(ev)) return bad(H, "event");
+    const ev = String(a.event || ""); if (!EVENTS.has(ev) && !ITEM.test(ev)) return bad(H, "event");
     const { error } = await sb.rpc("sj_funnel_hit", { p_event: ev }); if (error) { console.error(error.message); return bad(H, "db"); }
     return new Response("{}", { headers: H });
   }

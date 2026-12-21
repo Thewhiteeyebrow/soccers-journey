@@ -1,3 +1,7 @@
+/* counters: one number per day, nothing about the visitor */
+var sjHit = (function(){ var U = "https://jacakuicfwclkvjzxdgh.supabase.co/functions/v1/sj-count", ok = /^(www\.)?soccersjourney\.com$/.test(location.hostname), sent = {};
+  return function(ev){ if(!ok || sent[ev]) return; sent[ev] = 1; try{ var b = JSON.stringify({ fn:"hit", body:{ event: ev } }); if(navigator.sendBeacon) navigator.sendBeacon(U, new Blob([b], { type:"text/plain" })); else fetch(U, { method:"POST", headers:{ "Content-Type":"text/plain" }, body:b, keepalive:true }).catch(function(){}); }catch(e){} }; })();
+sjHit("museum");
 /* The museum wall. Reads the data files, draws the wall, and turns the page's real links into in-place navigation. */
 (function(){
 "use strict";
@@ -115,7 +119,7 @@ const panel = $("#panel");
 function welcome(){ panel.innerHTML = '<p class="k">Start here</p><h2>Pick anything on the wall</h2><p>Seventeen rooms, one per decade, run across the top. Open a room for its high points and low points, or open any card on the wall to read it, check its source, see what else was happening in the same years, and follow its thread forward or back.</p><p>In the lane called The game, highs hang above the line and lows hang below it.</p><p>Photographs and documents are real archive items with their records linked. Pictures marked Illustration are modern recreations drawn for this museum, not photographs from the time. Where neither exists, the exhibit shows a drawn plate of its own numbers.</p><h3>Scope of the collection</h3><p id="gaps">The wall covers national events, the major leagues and cups, and the communities the published record describes best. It holds less on early Asian American and Native American clubs, on Muslim communities in the game, and on Latino leagues, which historians say were long overlooked. Region-of-birth figures run from 1960 onward. The collection grows as records are added.</p>'; }
 function moreHtml(e){ const m = window.MORE && MORE[e.id]; return m ? '<p>' + esc(m[0]) + '</p>' : ''; }
 function srcHtml(e){ const m = window.MORE && MORE[e.id], all = e.src.concat(m ? m[1].filter(x => !e.src.some(y => y[1] === x[1])) : []); return all.map(s => s[1] ? '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener">' + esc(s[0]) + '</a>' : '<span class="none">' + esc(s[0]) + '</span>').join("<br>"); }
-function select(id, scroll, mode){
+function select(id, scroll, mode){ sjHit("exhibit"); sjHit("ex:" + id);
   const e = byId[id]; if(!e) return; state.sel = id;
   document.querySelectorAll("#rooms a").forEach(b => b.classList.remove("cur"));
   EV.forEach(v => v._b.classList.toggle("sel", v.id === id));

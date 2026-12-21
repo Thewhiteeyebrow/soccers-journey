@@ -67,5 +67,10 @@ footer{font-size:12px;color:var(--mute);margin-top:34px;line-height:1.5}
   <div id="next"><a class="go" href="map.html">Find your place on the map</a><a href="museum/">Walk the history museum</a></div>
   <footer>© 2026 White Sports Ventures</footer>
 </main>
+<script src="count.js"></script>
+<script>
+(function(){ var v = document.getElementById("v"); v.addEventListener("play", function(){ sjHit("film_play"); });
+  v.addEventListener("timeupdate", function(){ if(v.duration && v.currentTime >= v.duration - 5) sjHit("film_done"); }); })();
+</script>
 </body>
 </html>
