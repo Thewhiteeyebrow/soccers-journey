@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>document.documentElement.className="js"</script>
+{{HEAD}}
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/museum/museum.css">
+</head>
+<body>
+<header id="top">
+  <div>
+    <p class="k"><a href="/" style="color:inherit">Soccer's Journey</a> · The Museum</p>
+    {{WALLTITLE}}
+  </div>
+  <div>
+    <p class="plaque">One wall, 1860 to 2026. The game's highs and lows hang beside who was arriving in the country, what the country was going through, and who was let onto the field. Things hung side by side did not necessarily cause each other.</p>
+  </div>
+</header>
+
+{{STATIC}}
+<nav id="rooms" aria-label="Rooms of the museum, one per decade">{{ROOMS}}</nav>
+<nav id="bar" aria-label="Filter the wall">
+  <div class="grp" id="tracks"></div>
+  <div class="grp"><label for="thread">Follow a thread</label><select id="thread"><option value="">All threads</option></select></div>
+  <div class="grp"><label for="tag">Show</label><select id="tag"><option value="">Everyone</option></select></div>
+  <div class="grp"><button id="hl" type="button" aria-pressed="false">Highs and lows only</button><button id="srcbtn" type="button">Sources</button></div>
+  <span id="count" aria-live="polite"></span>
+</nav>
+
+<main id="hall">
+  <div id="wallbox">
+    <div id="nudge"><button type="button" data-d="-1">Earlier</button><button type="button" data-d="1">Later</button></div>
+    <div id="lanes"></div>
+    <div id="wall" tabindex="0" aria-label="Timeline wall, 1860 to 2026. Scroll sideways or use the Earlier and Later buttons."><div id="canvas"></div></div>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+  <div id="list"></div>
+</main>
+<footer id="foot"><span>Every exhibit links to where its facts came from. Exhibits marked "reference date" have no source attached yet.</span><span>Charts: U.S. Census Bureau, US Youth Soccer.</span><span><a href="/" style="color:inherit">Soccer's Journey home: three ways in</a> · <a href="/museum/" style="color:inherit">The history museum of American soccer</a> · <a href="/map.html" style="color:inherit">The player's journey map</a> · <a href="/american-soccer.html" style="color:inherit">Film: a different way of looking at American soccer</a> · <a href="/privacy.html" style="color:inherit">Privacy</a></span><span>© 2026 White Sports Ventures</span></footer>
+
+<script src="/museum/data.js"></script>
+<script src="/museum/data2.js"></script>
+<script src="/museum/data3.js"></script>
+<script src="/museum/data4.js"></script>
+<script src="/museum/data5.js"></script>
+<script src="/museum/years.js"></script>
+<script src="/museum/paths.js"></script>
+<script src="/museum/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "soccers-journey",
+  "private": true,
+  "description": "soccersjourney.com: a static site. The museum's decade and exhibit pages are generated from museum/data*.js.",
+  "scripts": {
+    "build": "node build.js"
+  }
+}
