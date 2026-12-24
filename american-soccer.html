@@ -104,8 +104,9 @@ footer{font-size:12px;color:var(--mute);margin-top:34px;line-height:1.5}
 </main>
 <script src="count.js"></script>
 <script>
-(function(){ var v = document.getElementById("v"); v.addEventListener("play", function(){ sjHit("film_play"); });
-  v.addEventListener("timeupdate", function(){ if(v.duration && v.currentTime >= v.duration - 5) sjHit("film_done"); }); })();
+(function(){ [["v","film_play","film_done"],["v2","film2_play","film2_done"]].forEach(function(f){ var v = document.getElementById(f[0]);
+  v.addEventListener("play", function(){ sjHit(f[1]); });
+  v.addEventListener("timeupdate", function(){ if(v.duration && v.currentTime >= v.duration - 5) sjHit(f[2]); }); }); })();
 </script>
 </body>
 </html>
