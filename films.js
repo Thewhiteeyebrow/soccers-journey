@@ -77,11 +77,6 @@ const head = o => `<!DOCTYPE html>
 <meta property="og:image:width" content="${o.pw}">
 <meta property="og:image:height" content="${o.ph}">
 <meta property="og:image:alt" content="${esc(o.alt)}">${o.video ? `
-<meta property="og:video" content="${SITE}/media/${o.video.file}">
-<meta property="og:video:secure_url" content="${SITE}/media/${o.video.file}">
-<meta property="og:video:type" content="video/mp4">
-<meta property="og:video:width" content="${o.video.w}">
-<meta property="og:video:height" content="${o.video.h}">
 <meta property="video:duration" content="${o.video.secs}">` : ""}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(o.ogTitle)}">
@@ -106,9 +101,9 @@ const videoLd = f => ({
   hasPart: f.chapters.map((c, i) => ({ "@type": "Clip", name: c[1], startOffset: c[0], endOffset: i + 1 < f.chapters.length ? f.chapters[i + 1][0] : f.secs, url: SITE + url(f) + "?t=" + c[0] }))
 });
 const track = f => fs.existsSync(path.join(ROOT, "media", f.file.replace(".mp4", ".en.vtt"))) ? `\n    <track kind="captions" srclang="en" label="English" src="/media/${f.file.replace(".mp4", ".en.vtt")}">` : "";
-const player = (f, eager) => `<video id="${f.id}" controls playsinline preload="${eager ? "metadata" : "none"}" poster="/img/${f.poster}" data-ev="${f.ev}">
+const player = (f, eager) => `<video id="${f.id}" controls controlslist="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false" playsinline preload="${eager ? "metadata" : "none"}" poster="/img/${f.poster}" data-ev="${f.ev}">
     <source src="/media/${f.file}" type="video/mp4">${track(f)}
-    <a href="/media/${f.file}">Download the film (MP4)</a>
+    Your browser cannot play this film.
   </video>`;
 const share = f => `<div class="share" data-url="${SITE + url(f)}" data-title="${esc(f.title)}">
     <button type="button" class="go" data-act="copy">Copy link</button>
