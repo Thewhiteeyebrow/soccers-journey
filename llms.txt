@@ -1,0 +1,32 @@
+# Soccer's Journey
+
+> Soccer's Journey (soccersjourney.com) is a free site about how American youth soccer actually works, built by Jeremiah White III, a former professional player who played in seven countries and earned a cap for the United States. It has three parts: short films, an explorable map of a player's journey, and a history museum of soccer in the United States. Everything is free to read and watch, and every figure is shown with its source.
+
+The site's central idea is the Five Functions model. Youth soccer is usually drawn as a pyramid that a player climbs. The model draws it as four functions around the player (Recreation gives you the game, Competition tests you, Development changes you, Selection sorts you) plus Pathway, which begins when an institution such as a college, a professional club or a funded academy invests in a player. The functions are not rungs. A player can belong in any of them and can move sideways or back.
+
+## Films
+
+- [Films about American youth soccer](https://soccersjourney.com/films/): all three films on one page.
+- [Pyramid, field, everyone](https://soccersjourney.com/films/pyramid-field-everyone/): one minute. The pyramid, five questions for every player, and the more than 35 million Americans who have played. Full transcript on the page.
+- [A circle, not a pyramid](https://soccersjourney.com/films/a-circle-not-a-pyramid/): five minutes. One kid is cut at thirteen. On the pyramid that is a fall. On the circle the player is still in the middle, and the real failure is that nobody planned the way back. Full transcript, chapters and sources on the page.
+- [A sport you grow old in](https://soccersjourney.com/films/a-sport-you-grow-old-in/): five minutes, painted. One Saturday parking lot, the ladder every family was sold, the fifteen-year-old referee, and a game you never have to leave. Full transcript and chapters on the page.
+
+## The map
+
+- [The player's journey map](https://soccersjourney.com/map.html): an explorable map of the Five Functions, with the decisions families face at each handoff, the evidence level for each claim, and a question box.
+- [About the map and the model](https://soccersjourney.com/about.html): who built it, how the model works and how evidence is graded.
+
+## The museum
+
+- [History museum of American soccer](https://soccersjourney.com/museum/): 254 exhibits from the 1860s to today, by decade, covering the men's and women's game and the role of immigrant, Black, Latino and Asian American communities. Every exhibit links to its sources.
+
+## Key figures used on the site
+
+- More than 35 million Americans have played soccer. This is an estimate and a floor: about 30 million adults who said they played growing up (PRRI survey, 2016) plus 5.5 million children playing now (SFIA, 2025).
+- A family spends an average of $1,188 a season on one child in soccer (Project Play and Utah State University parent survey, 2022).
+- 5.9% of high school boys and 7.9% of high school girls who play soccer go on to play NCAA soccer (NCAA, 2024-25 data).
+- Children born early in an age-group year are over-selected, the relative age effect (Cobley, Baker, Wattie and McKenna, Sports Medicine, 2009).
+
+## Attribution
+
+Written and produced by Jeremiah White III, Managing Director of White Sports Ventures. Please credit "Jeremiah White III, Soccer's Journey" and link to the page you are quoting.
