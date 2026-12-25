@@ -1,5 +1,5 @@
 /* Builds the film pages from films/films.json:
- *   films/index.html                 all three films on one page
+ *   films/index.html                 featured film and searchable library
  *   films/<slug>/index.html          one page per film, with its own address, share links, chapters and transcript
  * Run: node films.js   (also run by build.js, which uses the list for sitemap.xml)
  */
@@ -13,50 +13,33 @@ const PERSON = { "@type": "Person", "@id": SITE + "/about.html#jeremiah-white-ii
 const ORG = { "@type": "Organization", name: "White Sports Ventures", url: "https://whitesportsventures.com" };
 const WEBSITE = { "@type": "WebSite", name: SITE_NAME, url: SITE + "/" };
 
-const CSS = `:root{--bg:#0b0f1d;--paper:#eef1ff;--mute:#aeb6d6;--line:rgba(238,241,255,.22);--path:#e2b94f}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--paper);font-family:"IBM Plex Sans","Fira Sans",system-ui,sans-serif}
-a{color:inherit}
-a:focus-visible,video:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--path);outline-offset:3px}
-main{max-width:1120px;margin:0 auto;padding:clamp(14px,3vw,34px) clamp(14px,4vw,40px) 48px}
-#top{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:13px;font-weight:600;margin-bottom:clamp(14px,2.4vw,26px)}
-#top a{text-decoration:none;border-bottom:1px solid currentColor;padding:6px 0}
-.k{font:700 12px/1.2 "IBM Plex Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--path);margin:0 0 10px}
-h1{font:700 clamp(27px,4vw,46px)/1.08 "Fraunces",Georgia,serif;margin:0 0 clamp(14px,2vw,22px);max-width:22ch}
-h2.ft{font:700 clamp(22px,3vw,34px)/1.12 "Fraunces",Georgia,serif;margin:0 0 clamp(12px,1.8vw,18px);max-width:26ch}
-h2.ft a{text-decoration:none}h2.ft a:hover{text-decoration:underline}
-h2.sec{font:700 13px/1.3 "IBM Plex Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--path);margin:34px 0 10px}
-video{display:block;width:100%;aspect-ratio:16/9;height:auto;background:#070a15;border:1px solid var(--line)}
-.lede{font-size:17px;line-height:1.55;color:var(--mute);margin:0 0 clamp(18px,2.6vw,30px);max-width:70ch}
-.by{font-size:15px;line-height:1.5;color:var(--mute);margin:14px 0 0;max-width:70ch}
-.by b{color:var(--paper);font-weight:600}
-.film{margin:0}.film + .film{margin-top:clamp(40px,6vw,72px);padding-top:clamp(28px,4vw,44px);border-top:1px solid var(--line)}
-.note{margin:26px 0 0;padding:16px 18px;border:1px solid var(--line);max-width:76ch}
-.note h2{font:700 13px/1.3 "IBM Plex Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--path);margin:0 0 8px}
-.note p{font-size:15px;line-height:1.55;margin:0 0 8px}.note p:last-child{margin:0}
-.share{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 0}
-.share a,.share button{font:600 13px/1 "IBM Plex Sans",sans-serif;color:var(--paper);background:none;text-decoration:none;border:1px solid var(--line);padding:11px 14px;min-height:40px;display:inline-flex;align-items:center;cursor:pointer}
-.share a:hover,.share button:hover{border-color:var(--paper)}
-.share .go{border-color:var(--path);color:var(--path)}
-.share output{font-size:13px;color:var(--path)}
-ol.ch{list-style:none;margin:0;padding:0;max-width:76ch;border-top:1px solid var(--line)}
-ol.ch li{border-bottom:1px solid var(--line)}
-ol.ch a{display:flex;gap:16px;padding:11px 2px;text-decoration:none;font-size:16px;line-height:1.4}
-ol.ch a:hover{color:var(--path)}
-ol.ch time{font-variant-numeric:tabular-nums;color:var(--path);font-weight:600;min-width:3.2em}
-.tr{max-width:72ch}.tr p{font-size:17px;line-height:1.65;margin:0 0 14px}
-.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:0;padding:0;list-style:none}
-.more a{display:block;text-decoration:none;border:1px solid var(--line)}
-.more a:hover{border-color:var(--paper)}
-.more img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
-.more span{display:block;padding:12px 14px 4px;font:700 19px/1.2 "Fraunces",Georgia,serif}
-.more small{display:block;padding:0 14px 14px;font-size:13px;color:var(--mute)}
-#next{display:flex;gap:12px;flex-wrap:wrap;margin:34px 0 0}
-#next a{font:600 14px/1 "IBM Plex Sans",sans-serif;text-decoration:none;border:1px solid var(--line);padding:13px 16px;min-height:44px;display:inline-flex;align-items:center}
-#next a:hover{border-color:var(--paper)}
-#next a.go{border-color:var(--path);color:var(--path)}
-footer{font-size:12px;color:var(--mute);margin-top:34px;line-height:1.5}`;
-
+const layout = require('./layout');
+const seen = new Set();
+if(!FILMS.length) throw Error("Provide at least one film in films/films.json");
+if(FILMS.filter(f=>f.featured===true).length>1) throw Error("Choose just one featured film");
+for(const f of FILMS){
+  if(f.featured!==undefined && typeof f.featured!=="boolean") throw Error("Use true or false for featured");
+  if(!/^[a-zA-Z0-9_.-]+\.mp4$/.test(f.file) || !f.poster) throw Error("Provide an MP4 and poster for "+f.slug);
+  if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(f.slug||'') || seen.has(f.slug)) throw Error("Invalid or duplicate film slug: "+f.slug);
+  seen.add(f.slug);
+  if(!f.title?.trim() || typeof f.date!=="string" || !/^\d{4}-\d{2}-\d{2}(?:T|$)/.test(f.date) || !Number.isFinite(Date.parse(f.date)) || !Number.isInteger(f.secs) || f.secs<=0) throw Error("Check title, date or duration of "+f.slug);
+  for(const [dir,name] of [['img',f.poster],['media',f.file]]){
+    if(!/^[a-zA-Z0-9_.-]+$/.test(name) || !fs.statSync(path.join(ROOT,dir,name),{throwIfNoEntry:false})?.isFile()) throw Error("Missing file for "+f.slug+": "+dir+"/"+name);
+  }
+  if(f.frameTime!=null && (!Number.isFinite(f.frameTime) || f.frameTime<0 || f.frameTime>f.secs+0.5)) throw Error("Invalid frame time for "+f.slug);
+  f.topic ||= "Soccer";
+  f.id ||= "video-"+f.slug;
+  f.ev ||= "film_"+f.slug.replace(/-/g,"_");
+  f.seo ||= f.title;
+  f.desc ||= f.summary || f.lede || f.title;
+  f.lede ||= f.desc;
+  f.keys ||= f.topic;
+  f.iso ||= "PT"+f.secs+"S";
+  f.by ||= "By Jeremiah White III.";
+  f.chapters ||= [[0,"Start"]];
+  if(!f.chapters.length || f.chapters[0][0]!==0 || f.chapters.some(([t,name],i)=>!name || !Number.isFinite(t) || t>=f.secs || (i&&t<=f.chapters[i-1][0]))) throw Error("Check chapter times for "+f.slug);
+  if(!Array.isArray(f.words) || !f.words.length || f.words.some(p=>typeof p!=="string"||!p.trim())) throw Error("Missing transcript for "+f.slug);
+}
 const head = o => `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -67,41 +50,39 @@ const head = o => `<!DOCTYPE html>
 <meta name="author" content="Jeremiah White III">
 <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1,max-snippet:-1">
 <link rel="canonical" href="${SITE + o.path}">
-<link rel="apple-touch-icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/assets/home/touch-icon.png">
 <meta property="og:site_name" content="${esc(SITE_NAME)}">
 <meta property="og:type" content="${o.video ? "video.other" : "website"}">
 <meta property="og:title" content="${esc(o.ogTitle)}">
 <meta property="og:description" content="${esc(o.desc)}">
 <meta property="og:url" content="${SITE + o.path}">
-<meta property="og:image" content="${SITE}/img/${o.poster}">
+<meta property="og:image" content="${SITE}/img/${o.poster}">${o.pw && o.ph ? `
 <meta property="og:image:width" content="${o.pw}">
-<meta property="og:image:height" content="${o.ph}">
+<meta property="og:image:height" content="${o.ph}">` : ""}
 <meta property="og:image:alt" content="${esc(o.alt)}">${o.video ? `
 <meta property="video:duration" content="${o.video.secs}">` : ""}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(o.ogTitle)}">
 <meta name="twitter:description" content="${esc(o.desc)}">
 <meta name="twitter:image" content="${SITE}/img/${o.poster}">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": o.ld })}</script>
-<style>
-${CSS}
-</style>
+${layout.head}
+<link rel="stylesheet" href="/assets/journey/films.css">
+<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": o.ld }).replace(/</g,"\\u003c")}</script>
 </head>
-<body>
+<body class="sj-page">
+${layout.header("Films")}
 <main>
-  <nav id="top" aria-label="Site"><a href="/">All three doors</a><a href="/films/">The films</a><a href="/map.html">The map</a><a href="/museum/">The museum</a></nav>
 `;
 const crumbs = list => ({ "@type": "BreadcrumbList", itemListElement: list.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c[0], item: SITE + c[1] })) });
 const videoLd = f => ({
   "@type": "VideoObject", "@id": SITE + url(f) + "#video", name: f.title, alternateName: f.seo, description: f.desc, thumbnailUrl: [SITE + "/img/" + f.poster], uploadDate: f.date, duration: f.iso,
   contentUrl: SITE + "/media/" + f.file, embedUrl: SITE + url(f), url: SITE + url(f), inLanguage: "en", isFamilyFriendly: true, isAccessibleForFree: true, keywords: f.keys, width: f.w, height: f.h,
-  transcript: f.words.join(" "), author: { "@id": PERSON["@id"] }, creator: { "@id": PERSON["@id"] }, publisher: ORG, copyrightHolder: ORG, copyrightYear: 2026, isPartOf: WEBSITE,
+  transcript: f.words.join(" "), author: { "@id": PERSON["@id"] }, creator: { "@id": PERSON["@id"] }, publisher: ORG, copyrightHolder: ORG, copyrightYear: Number(f.date.slice(0,4)), isPartOf: WEBSITE,
   potentialAction: { "@type": "SeekToAction", target: SITE + url(f) + "?t={seek_to_second_number}", "startOffset-input": "required name=seek_to_second_number" },
   hasPart: f.chapters.map((c, i) => ({ "@type": "Clip", name: c[1], startOffset: c[0], endOffset: i + 1 < f.chapters.length ? f.chapters[i + 1][0] : f.secs, url: SITE + url(f) + "?t=" + c[0] }))
 });
-const track = f => fs.existsSync(path.join(ROOT, "media", f.file.replace(".mp4", ".en.vtt"))) ? `\n    <track kind="captions" srclang="en" label="English" src="/media/${f.file.replace(".mp4", ".en.vtt")}">` : "";
-const player = (f, eager) => `<video id="${f.id}" controls controlslist="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false" playsinline preload="${eager ? "metadata" : "none"}" poster="/img/${f.poster}" data-ev="${f.ev}">
+const track = f => fs.existsSync(path.join(ROOT, "media", f.file.slice(0,-4)+".en.vtt")) ? `\n    <track kind="captions" srclang="en" label="English" src="/media/${f.file.slice(0,-4)+".en.vtt"}">` : "";
+const player = (f, eager) => `<video id="${esc(f.id)}" controls controlslist="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false" playsinline preload="${eager ? "metadata" : "none"}" poster="/img/${f.poster}" data-ev="${esc(f.ev)}">
     <source src="/media/${f.file}" type="video/mp4">${track(f)}
     Your browser cannot play this film.
   </video>`;
@@ -118,8 +99,8 @@ const SCRIPT = `<script src="/count.js"></script>
 <script>
 (function(){
   document.querySelectorAll("video[data-ev]").forEach(function(v){ var e = v.getAttribute("data-ev");
-    v.addEventListener("play", function(){ sjHit(e + "_play"); });
-    v.addEventListener("timeupdate", function(){ if(v.duration && v.currentTime >= v.duration - 5) sjHit(e + "_done"); }); });
+    v.addEventListener("play", function(){ window.sjHit?.(e + "_play"); });
+    v.addEventListener("timeupdate", function(){ if(v.duration && v.currentTime >= v.duration - 5) window.sjHit?.(e + "_done"); }); });
   var v = document.querySelector("video"), t = parseFloat(new URLSearchParams(location.search).get("t"));
   function seek(s){ if(!v) return; var go = function(){ v.currentTime = s; }; if(v.readyState >= 1) go(); else { v.addEventListener("loadedmetadata", go, { once:true }); v.preload = "metadata"; v.load(); } }
   if(t > 0) seek(t);
@@ -133,63 +114,71 @@ const SCRIPT = `<script src="/count.js"></script>
 </body>
 </html>
 `;
-const FOOT = `  <div id="next"><a class="go" href="/map.html">Find your place on the map</a><a href="/museum/">Walk the history museum</a></div>
-  <footer>Films written and narrated by Jeremiah White III. © 2026 White Sports Ventures</footer>
-</main>
-`;
+const clock = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>';
+const play = '<svg aria-hidden="true" viewBox="0 0 20 22" fill="currentColor" width="17" height="18"><path d="M2 3Q2 0 5 2L18 10Q20 11 18 12L5 20Q2 22 2 19Z"/></svg>';
+const end = '</main>'+layout.footer+'<script defer src="/assets/journey/films-ui.js"></script>'+SCRIPT;
+// Use the same frame from the movie for every card, player and share image.
+const still = f => '/img/'+f.poster;
+const tile = f => `<li data-date="${Date.parse(f.date)}" data-secs="${f.secs}" data-topic="${esc(f.topic)}" data-keywords="${esc(f.keys)}">
+  <a class="movie" href="${url(f)}"><div class="still"><img src="${still(f)}" loading="lazy" alt="">
+  <span class="start">${play}</span><time>${mmss(f.secs)}</time></div>
+  <span class="topic">${esc(f.topic)}</span><h3>${esc(f.title)}</h3><p>${esc(f.summary||f.desc)}</p></a></li>`;
 
-function generate() {
-  // one page per film
-  for (const f of FILMS) {
-    const others = FILMS.filter(x => x !== f);
-    const html = head({ title: f.seo + " | " + SITE_NAME, ogTitle: f.title + ": a film by Jeremiah White III", desc: f.desc, path: url(f), poster: f.poster, pw: f.pw, ph: f.ph, alt: "A still from the film " + f.title, video: f,
-      ld: [videoLd(f), PERSON, crumbs([[SITE_NAME, "/"], ["Films", "/films/"], [f.title, url(f)]]), { "@type": "WebPage", "@id": SITE + url(f), url: SITE + url(f), name: f.seo, description: f.desc, inLanguage: "en", isPartOf: WEBSITE, primaryImageOfPage: SITE + "/img/" + f.poster, mainEntity: { "@id": SITE + url(f) + "#video" } }] }) +
-`  <article>
-  <p class="k">Film ${f.n} of three · ${f.len}</p>
-  <h1>${esc(f.title)}</h1>
-  <p class="lede">${esc(f.lede)}</p>
-  ${player(f, true)}
-  ${share(f)}
-  <p class="by">${f.by}</p>
-  <h2 class="sec" id="chapters">In this film</h2>
-  <ol class="ch">
-${f.chapters.map(c => `    <li><a href="${url(f)}?t=${c[0]}" data-t="${c[0]}"><time datetime="PT${c[0]}S">${mmss(c[0])}</time><span>${esc(c[1])}</span></a></li>`).join("\n")}
-  </ol>
-  <section class="note" aria-labelledby="nh">
-    <h2 id="nh">${f.note.h}</h2>
-    ${f.note.html}
-  </section>
-  <h2 class="sec" id="transcript">Transcript</h2>
-  <div class="tr">
-${f.words.map(p => "    <p>" + esc(p) + "</p>").join("\n")}
+function generate(){
+  const ordered = FILMS.slice().sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
+  const feature = ordered.find(f=>f.featured) || ordered[0];
+  for(const f of ordered){
+    const others = ordered.filter(x=>x!==f).slice(0,3);
+    const html = head({ title:f.seo+" | "+SITE_NAME, ogTitle:f.title, desc:f.desc, path:url(f), poster:f.poster, pw:f.pw, ph:f.ph, alt:"A still from "+f.title, video:f,
+      ld:[videoLd(f),PERSON,crumbs([[SITE_NAME,"/"],["Films","/films/"],[f.title,url(f)]]),{"@type":"WebPage","@id":SITE+url(f),url:SITE+url(f),name:f.seo,description:f.desc,inLanguage:"en",isPartOf:WEBSITE,primaryImageOfPage:SITE+"/img/"+f.poster,mainEntity:{"@id":SITE+url(f)+"#video"}}] }) +
+`<article class="screening sj-width">
+  <a class="return" href="/films/">← &nbsp; All films</a>
+  <div class="theater">
+    <div class="projection">
+      ${player(f,true)}
+      <button class="cover-play" type="button" aria-label="Play ${esc(f.title)}" hidden><img alt="" src="${still(f)}"><span class="start">${play}</span></button>
+    </div>
+    <aside aria-label="Film chapters"><div class="chapter-head"><h2 id="chapters">Chapters</h2><span>${clock} ${mmss(f.secs)}</span></div>
+    <ol class="ch">${f.chapters.map(c=>`<li><a href="${url(f)}?t=${c[0]}" data-t="${c[0]}"><time datetime="PT${c[0]}S">${mmss(c[0])}</time><span>${esc(c[1])}</span></a></li>`).join("")}</ol>
+    </aside>
   </div>
-  </article>
-  <h2 class="sec">The other two films</h2>
-  <ul class="more">
-${others.map(o => `    <li><a href="${url(o)}"><img src="/img/${o.poster}" alt="" loading="lazy" width="640" height="360"><span>${esc(o.title)}</span><small>${o.len} · ${esc(o.desc)}</small></a></li>`).join("\n")}
-  </ul>
-` + FOOT + SCRIPT;
-    fs.mkdirSync(path.join(ROOT, "films", f.slug), { recursive: true });
-    fs.writeFileSync(path.join(ROOT, "films", f.slug, "index.html"), html);
+  <div class="film-heading"><div><p class="sj-kicker">${esc(f.topic)}</p><h1>${esc(f.title)}</h1></div>
+   <details class="share-menu"><summary>Share film <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M4 12v9h16v-9"/></svg></summary>${share(f)}</details></div>
+  <div class="film-body"><p>${esc(f.lede)}</p><p class="by">${f.by}</p>
+    <details id="transcript"><summary>Transcript</summary>${f.words.map(p=>'<p>'+esc(p)+'</p>').join('\n')}</details>
+    ${f.note?`<details class="note"><summary>${esc(f.note.h)}</summary>${f.note.html}</details>`:''}
+  </div>
+</article>
+${others.length?`<section class="sj-width library"><div class="catalog-bar"><h2>Watch next</h2><a href="/films/">All films →</a></div>
+<ul class="movie-grid">${others.map(tile).join("")}</ul></section>`:''}` + end;
+    fs.mkdirSync(path.join(ROOT,"films",f.slug),{recursive:true});
+    fs.writeFileSync(path.join(ROOT,"films",f.slug,"index.html"),html);
   }
-  // all three on one page
-  const desc = "Three short films about American youth soccer, written and narrated by former professional player Jeremiah White III: the pyramid, the circle, and a sport you grow old in.";
-  const hub = head({ title: "Films About American Youth Soccer | " + SITE_NAME, ogTitle: "Three films about American soccer, by Jeremiah White III", desc, path: "/films/", poster: FILMS[0].poster, pw: FILMS[0].pw, ph: FILMS[0].ph, alt: "A still from the film " + FILMS[0].title,
-    ld: [{ "@type": "CollectionPage", "@id": SITE + "/films/", url: SITE + "/films/", name: "Films about American youth soccer", description: desc, inLanguage: "en", isPartOf: WEBSITE, author: { "@id": PERSON["@id"] },
-      mainEntity: { "@type": "ItemList", numberOfItems: FILMS.length, itemListElement: FILMS.map((f, i) => ({ "@type": "ListItem", position: i + 1, url: SITE + url(f), name: f.title })) } }, PERSON, crumbs([[SITE_NAME, "/"], ["Films", "/films/"]])] }) +
-`  <p class="k">The films</p>
-  <h1>A different way of looking at American soccer</h1>
-  <p class="lede">Three short films about American youth soccer, written and narrated by Jeremiah White III. Start with the one-minute film. Each film has its own page with a transcript and a link you can share.</p>
-${FILMS.map(f => `  <section class="film" aria-labelledby="${f.id}t">
-  <p class="k">Film ${f.n} · ${f.len}</p>
-  <h2 class="ft" id="${f.id}t"><a href="${url(f)}">${esc(f.title)}</a></h2>
-  <p class="lede">${esc(f.lede)}</p>
-  ${player(f, f === FILMS[0])}
-  ${share(f)}
-  <p class="by"><a href="${url(f)}">Open this film on its own page</a> for the chapters, the sources and the full transcript.</p>
-  </section>`).join("\n")}
-` + FOOT + SCRIPT;
-  fs.writeFileSync(path.join(ROOT, "films", "index.html"), hub);
+  const desc="Browse films about American soccer, by Jeremiah White III. Watch the films, jump to chapters, and read the transcripts.";
+  const hub = head({title:"Film Library | "+SITE_NAME,ogTitle:"The films of Soccer’s Journey",desc,path:"/films/",poster:feature.poster,pw:feature.pw,ph:feature.ph,alt:"A still from "+feature.title,
+    ld:[{"@type":"CollectionPage","@id":SITE+"/films/",url:SITE+"/films/",name:"Films about American soccer",description:desc,inLanguage:"en",isPartOf:WEBSITE,author:{"@id":PERSON["@id"]},mainEntity:{"@type":"ItemList",numberOfItems:ordered.length,itemListElement:ordered.map((f,i)=>({"@type":"ListItem",position:i+1,url:SITE+url(f),name:f.title}))}},PERSON,crumbs([[SITE_NAME,"/"],["Films","/films/"]])] })+
+`<section class="feature" aria-labelledby="feature-heading">
+  <img src="${still(feature)}" fetchpriority="high" alt="">
+  <div class="sj-width"><p class="sj-kicker">Featured film</p>
+    <h1 id="feature-heading">${esc(feature.title)}</h1>
+    <p class="blurb">${esc(feature.summary||feature.desc)}</p>
+    <div class="screen-actions"><a class="sj-button" href="${url(feature)}">${play} Watch film</a>
+    <span>${clock} ${mmss(feature.secs)}</span></div>
+  </div>
+</section>
+<section class="library sj-width" aria-labelledby="catalog-title">
+  <div class="catalog-bar"><h2 id="catalog-title">Film library</h2>
+    <div id="catalog-tools" hidden>
+      <label class="sj-search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="query" placeholder="Search films" aria-label="Search films"></label>
+      <select aria-label="Filter by topic" id="topic"><option value="">All topics</option>${[...new Set(ordered.map(f=>f.topic))].sort().map(t=>`<option>${esc(t)}</option>`).join('')}</select>
+      <select aria-label="Sort films" id="order"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="short">Shortest first</option><option value="long">Longest first</option><option value="title">Title A–Z</option></select>
+    </div>
+  </div>
+  <ul class="movie-grid" id="movies">${ordered.map(tile).join("")}</ul>
+  <p id="no-films" role="status" hidden>No matching films. <button>Clear filters</button></p>
+  <button class="sj-button" type="button" hidden id="more-films">Show more films</button>
+</section>`+end;
+  fs.writeFileSync(path.join(ROOT,"films","index.html"),hub);
 }
 const today = () => new Date().toISOString().slice(0, 10);
 /* sitemap entries, with Google's video extension */

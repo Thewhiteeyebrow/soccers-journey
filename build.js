@@ -22,6 +22,8 @@ const SITE = "https://soccersjourney.com";
 const SITE_NAME = "Soccer's Journey";
 const DEFAULT_OG = SITE + "/og.jpg";
 const THIN_WORDS = 80;
+// Validate the catalog before replacing any generated museum pages.
+const films = require("./films.js");
 
 /* ---------- load the data exactly as the browser does ---------- */
 const ctx = { console }; ctx.window = ctx; vm.createContext(ctx);
@@ -157,7 +159,9 @@ function indexBody() {
 }
 
 /* ---------- write ---------- */
-const tpl = fs.readFileSync(path.join(MUS, "template.html"), "utf8");
+const layout = require("./layout");
+const tpl = fs.readFileSync(path.join(MUS, "template.html"), "utf8")
+  .replace("{{SHELL}}",layout.head).replace("{{NAV}}",layout.header("History Museum")).replace("{{FOOT}}",layout.footer);
 const ROOMS = roomsNav();
 function page(file, o) {
   const html = tpl.replace("{{HEAD}}", () => head(o)).replace("{{WALLTITLE}}", () => o.wallTitle).replace("{{STATIC}}", () => o.body).replace("{{ROOMS}}", () => ROOMS);
@@ -166,12 +170,13 @@ function page(file, o) {
 // remove decade folders from an earlier build, so a deleted exhibit leaves no orphan page
 for (const d of DECADES) fs.rmSync(path.join(MUS, d + "s"), { recursive: true, force: true });
 
-const WALL_P = '<p class="h1">How the game got here</p>', WALL_H1 = "<h1>How the game got here</h1>";
+const WALL_H1 = '<h1 class="sj-title">History <em>Museum</em></h1>';
+const WALL_P = '<p class="sj-title">History <em>Museum</em></p>';
 page(path.join(MUS, "index.html"), { title: INDEX_TITLE, desc: INDEX_DESC, url: "/museum/", type: "website", wallTitle: WALL_H1, body: indexBody(),
   ld: [WEBSITE, crumbs([[SITE_NAME, "/"], ["The Museum", "/museum/"]])] });
 
 const PD = {}, PT = {}, urls = ["/", "/map.html", "/about.html", "/museum/"];
-const films = require("./films.js"); films.generate();
+films.generate();
 for (const d of DECADES) {
   const title = decadeTitle(d), desc = decadeDesc(d), url = decPath(d), first = EV.filter(e => decOf(e) === d).map(imageOf).find(Boolean);
   PD[d] = [url, title]; urls.push(url);

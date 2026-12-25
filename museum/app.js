@@ -33,7 +33,7 @@ function vis(e){ const v = V[e.id]; let h = "";
 const state = {tracks:{world:true,imm:true,soc:true,rr:true}, thread:"", tag:"", hl:false, sel:null};
 
 /* ---------- filters ---------- */
-const match = e => state.tracks[e.tr] && (!state.thread || e.th.includes(state.thread)) && (!state.tag || e.tags.includes(state.tag)) && (!state.hl || !!e.hl);
+const match = e => chosen(e) && state.tracks[e.tr] && (!state.thread || e.th.includes(state.thread)) && (!state.tag || e.tags.includes(state.tag)) && (!state.hl || !!e.hl);
 Object.keys(TRACKS).forEach(k => { const b = el("button","", '<i style="background:' + COL[k] + '"></i>' + esc(TRACKS[k])); b.type = "button"; b.setAttribute("aria-pressed","true");
   b.onclick = () => { state.tracks[k] = !state.tracks[k]; b.setAttribute("aria-pressed", state.tracks[k]); apply(); }; $("#tracks").appendChild(b); });
 Object.keys(THREADS).forEach(k => { const o = el("option","",esc(THREADS[k])); o.value = k; $("#thread").appendChild(o); });
@@ -86,30 +86,30 @@ function drawCharts(svg, x, y0, wide){
   const fs = wide ? 12 : 10.5;
   // foreign-born share
   const h1 = 84, t1 = y0 + 26, fy = v => t1 + h1 - (v/16)*h1;
-  add("text",{x:x(1860),y:y0+14,fill:"#eef1ff","font-size":fs+0.5,"font-weight":600},"Born abroad, per 100 residents");
-  if(wide) add("text",{x:x(1860)+250,y:y0+14,fill:"#aeb6d6","font-size":fs-1},"U.S. Census Bureau");
-  add("line",{x1:x(1860),x2:x(2026),y1:fy(0),y2:fy(0),stroke:"rgba(238,241,255,.25)"});
+  add("text",{x:x(1860),y:y0+14,fill:"#17392e","font-size":fs+0.5,"font-weight":600},"Born abroad, per 100 residents");
+  if(wide) add("text",{x:x(1860)+250,y:y0+14,fill:"#465d52","font-size":fs-1},"U.S. Census Bureau");
+  add("line",{x1:x(1860),x2:x(2026),y1:fy(0),y2:fy(0),stroke:"#d4dcd3"});
   add("polyline",{points:FB.map(p => x(p[0]) + "," + fy(p[1])).join(" "),fill:"none",stroke:"#6a9fd4","stroke-width":2});
   FB.forEach((p,i) => { add("circle",{cx:x(p[0]),cy:fy(p[1]),r:3,fill:"#6a9fd4"});
-    if(wide || [1860,1890,1930,1970,2000,2024].includes(p[0])) add("text",{x:x(p[0]),y:fy(p[1]) - 8,fill:"#eef1ff","font-size":fs-1,"text-anchor":"middle"},String(p[1])); });
+    if(wide || [1860,1890,1930,1970,2000,2024].includes(p[0])) add("text",{x:x(p[0]),y:fy(p[1]) - 8,fill:"#17392e","font-size":fs-1,"text-anchor":"middle"},String(p[1])); });
   // region of birth
   const t2 = t1 + h1 + 34, h2 = 56, bw = wide ? 150 : 26;
-  add("text",{x:x(1860),y:t2 - 10,fill:"#eef1ff","font-size":fs+0.5,"font-weight":600},"Where the foreign-born were born, per 100");
+  add("text",{x:x(1860),y:t2 - 10,fill:"#17392e","font-size":fs+0.5,"font-weight":600},"Where the foreign-born were born, per 100");
   const cols = ["#6a9fd4","#d9894a","#86b36f","#6b7390"], names = ["Europe","Latin America","Asia","Other"];
-  names.forEach((n,i) => { const lx = x(1860) + (wide ? i*150 : [0,62,160,214][i]), ly = t2 + (wide ? 8 : 0); add("rect",{x:lx,y:ly,width:9,height:9,fill:cols[i]}); add("text",{x:lx+14,y:ly+9,fill:"#aeb6d6","font-size":fs-1},n); });
-  if(wide) add("text",{x:x(1860),y:t2+40,fill:"#aeb6d6","font-size":fs-1},"1850: 92 in 100 from Europe. Region tables for 1860 to 1950 are not on the wall yet.");
-  REG.forEach(r => { let bx = x(r[0]) - (wide ? 0 : bw/2), acc = 0; if(!wide){ for(let i=1;i<=4;i++){ const hh = r[i]/100*h2; add("rect",{x:bx,y:t2+18+h2-acc-hh,width:bw,height:hh,fill:cols[i-1]}); acc += hh; } add("text",{x:x(r[0]),y:t2+18+h2+12,fill:"#aeb6d6","font-size":fs-1.5,"text-anchor":"middle"},String(r[0])); }
-    else { let ax = 0; for(let i=1;i<=4;i++){ const ww = r[i]/100*bw; add("rect",{x:bx+ax,y:t2+8,width:ww,height:22,fill:cols[i-1]}); if(ww > 18) add("text",{x:bx+ax+4,y:t2+23,fill:"#0b0f1d","font-size":11,"font-weight":700},String(Math.round(r[i]))); ax += ww; } add("text",{x:bx,y:t2+46,fill:"#aeb6d6","font-size":11},String(r[0])); } });
+  names.forEach((n,i) => { const lx = x(1860) + (wide ? i*150 : [0,62,160,214][i]), ly = t2 + (wide ? 8 : 0); add("rect",{x:lx,y:ly,width:9,height:9,fill:cols[i]}); add("text",{x:lx+14,y:ly+9,fill:"#465d52","font-size":fs-1},n); });
+  if(wide) add("text",{x:x(1860),y:t2+40,fill:"#465d52","font-size":fs-1},"1850: 92 in 100 from Europe. Region tables for 1860 to 1950 are not on the wall yet.");
+  REG.forEach(r => { let bx = x(r[0]) - (wide ? 0 : bw/2), acc = 0; if(!wide){ for(let i=1;i<=4;i++){ const hh = r[i]/100*h2; add("rect",{x:bx,y:t2+18+h2-acc-hh,width:bw,height:hh,fill:cols[i-1]}); acc += hh; } add("text",{x:x(r[0]),y:t2+18+h2+12,fill:"#465d52","font-size":fs-1.5,"text-anchor":"middle"},String(r[0])); }
+    else { let ax = 0; for(let i=1;i<=4;i++){ const ww = r[i]/100*bw; add("rect",{x:bx+ax,y:t2+8,width:ww,height:22,fill:cols[i-1]}); if(ww > 18) add("text",{x:bx+ax+4,y:t2+23,fill:"#0b0f1d","font-size":11,"font-weight":700},String(Math.round(r[i]))); ax += ww; } add("text",{x:bx,y:t2+46,fill:"#465d52","font-size":11},String(r[0])); } });
   // registrations
   const t3 = t2 + h2 + (wide ? 34 : 64), h3 = 54, uy = v => t3 + h3 - (v/3.4)*h3;
-  add("text",{x:wide ? x(1905) : x(1860),y:wide ? t3 + 30 : t3 - 8,fill:"#eef1ff","font-size":fs+0.5,"font-weight":600},"Players registered with US Youth Soccer, millions");
-  add("line",{x1:x(1970),x2:x(2026),y1:uy(0),y2:uy(0),stroke:"rgba(238,241,255,.25)"});
+  add("text",{x:wide ? x(1905) : x(1860),y:wide ? t3 + 30 : t3 - 8,fill:"#17392e","font-size":fs+0.5,"font-weight":600},"Players registered with US Youth Soccer, millions");
+  add("line",{x1:x(1970),x2:x(2026),y1:uy(0),y2:uy(0),stroke:"#d4dcd3"});
   add("polyline",{points:USYS.map(p => x(p[0]) + "," + uy(p[1])).join(" "),fill:"none",stroke:"#e2b94f","stroke-width":2});
-  USYS.forEach(p => { add("circle",{cx:x(p[0]),cy:uy(p[1]),r:3,fill:"#e2b94f"}); if(wide || [1974,1990,2000,2025].includes(p[0])) add("text",{x:x(p[0]),y:uy(p[1]) - 8,fill:"#eef1ff","font-size":fs-1,"text-anchor":"middle"},p[1].toFixed(2)); });
+  USYS.forEach(p => { add("circle",{cx:x(p[0]),cy:uy(p[1]),r:3,fill:"#e2b94f"}); if(wide || [1974,1990,2000,2025].includes(p[0])) add("text",{x:x(p[0]),y:uy(p[1]) - 8,fill:"#17392e","font-size":fs-1,"text-anchor":"middle"},p[1].toFixed(2)); });
 }
 const svg = svgEl("svg",{id:"chart",width:W,height:total,style:"position:absolute;left:0;top:0;pointer-events:none"});
 canvas.insertBefore(svg, canvas.firstChild);
-svg.appendChild(svgEl("line",{x1:X(1860),x2:X(2027),y1:axis,y2:axis,stroke:"rgba(238,241,255,.3)"}));
+svg.appendChild(svgEl("line",{x1:X(1860),x2:X(2027),y1:axis,y2:axis,stroke:"#819687"}));
 svg.appendChild(svgEl("polyline",{points:sv.map(e => X(e.y) + "," + (axis + (e.hl === "high" ? -11 : e.hl === "low" ? 11 : 0))).join(" "),fill:"none",stroke:"#86b36f","stroke-width":1.5}));
 sv.forEach(e => svg.appendChild(svgEl("circle",{cx:X(e.y),cy:axis + (e.hl === "high" ? -11 : e.hl === "low" ? 11 : 0),r:3.5,fill:e.hl === "high" ? "#e2b94f" : e.hl === "low" ? "#d0766a" : "#86b36f"})));
 drawCharts(svg, X, laneTop.chart + 8, true);
@@ -121,12 +121,12 @@ function moreHtml(e){ const m = window.MORE && MORE[e.id]; return m ? '<p>' + es
 function srcHtml(e){ const m = window.MORE && MORE[e.id], all = e.src.concat(m ? m[1].filter(x => !e.src.some(y => y[1] === x[1])) : []); return all.map(s => s[1] ? '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener">' + esc(s[0]) + '</a>' : '<span class="none">' + esc(s[0]) + '</span>').join("<br>"); }
 function select(id, scroll, mode){ sjHit("exhibit"); sjHit("ex:" + id);
   const e = byId[id]; if(!e) return; state.sel = id;
-  document.querySelectorAll("#rooms a").forEach(b => b.classList.remove("cur"));
+
   EV.forEach(v => v._b.classList.toggle("sel", v.id === id));
   const near = EV.filter(v => v.tr !== e.tr && Math.abs(v.y - e.y) <= 4.5);
   let h = '<p class="k" style="color:' + COL[e.tr] + '">' + esc(TRACKS[e.tr]) + (e.hl ? " · " + (e.hl === "high" ? "High" : "Low") : "") + '</p><h2><span class="yr">' + esc(yr(e)) + '</span>' + esc(e.t) + '</h2>' + vis(e) + '<p>' + esc(e.d) + '</p>' + moreHtml(e);
   if(e.tags.length) h += '<div class="tags">' + e.tags.map(esc).join(" · ") + '</div>';
-  h += '<div class="src">' + srcHtml(e) + '</div>';
+  h += '<div class="src"><h3>Sources</h3>' + srcHtml(e) + '</div>';
   h += '<h3>On the wall in the same years</h3>' + (near.length ? '<ul>' + near.map(v => '<li><small>' + esc(yr(v)) + '</small><a href="' + pathOf(v.id) + '" data-go="' + v.id + '">' + esc(v.t) + '</a></li>').join("") + '</ul>' : '<p class="none">Nothing else within four years.</p>');
   if(e.th.length){ h += '<h3>Threads through this exhibit</h3>';
     e.th.forEach(t => { const line = EV.filter(v => v.th.includes(t)), i = line.indexOf(e), p = line[i-1], n = line[i+1];
@@ -139,13 +139,18 @@ function select(id, scroll, mode){ sjHit("exhibit"); sjHit("ex:" + id);
 function apply(jump){
   let n = 0, first = null;
   EV.forEach(e => { const m = match(e); if(m){ n++; first = first || e; } e._b.classList.toggle("dim", !m); if(e._s) e._s.classList.toggle("dim", !m); if(e._d) e._d.hidden = !m; });
-  $("#count").textContent = n + " of " + EV.length + " exhibits";
+  renderGallery();
   document.querySelectorAll("#list h2").forEach(h => { let s = h.nextElementSibling, any = false; while(s && s.tagName !== "H2"){ if(s.tagName === "DETAILS" && !s.hidden) any = true; s = s.nextElementSibling; } h.hidden = !any; });
+  document.querySelectorAll("#list h2").forEach(h=>{ let next=h.nextElementSibling;while(next&&next.tagName==="P"){next.hidden=h.hidden;next=next.nextElementSibling;} });
   if(jump && first) $("#wall").scrollTo({left: Math.max(0, X(first.y) - 220), behavior:"smooth"});
 }
 document.querySelectorAll("#nudge button").forEach(b => b.onclick = () => $("#wall").scrollBy({left: +b.dataset.d * $("#wall").clientWidth * 0.7, behavior:"smooth"}));
-addEventListener("keydown", ev => { if((ev.key === "ArrowRight" || ev.key === "ArrowLeft") && state.sel && !/SELECT|INPUT/.test(ev.target.tagName)){ const vis = EV.filter(match), i = vis.findIndex(e => e.id === state.sel), n = vis[i + (ev.key === "ArrowRight" ? 1 : -1)]; if(n){ ev.preventDefault(); select(n.id, true, "replace"); n._b.focus({preventScroll:true}); } } });
-
+addEventListener("keydown", ev => {
+ if(reading && state.sel && ["ArrowLeft","ArrowRight"].includes(ev.key)){
+  ev.preventDefault();
+  reader.querySelector(ev.key==="ArrowLeft"?'[data-step="-1"]':'[data-step="1"]').click();
+ }
+});
 /* ---------- phone list ---------- */
 const list = $("#list");
 const mc = svgEl("svg",{id:"mchart",viewBox:"0 0 360 350",width:"100%",role:"img","aria-label":"Charts: share of residents born abroad 1860 to 2024, where the foreign-born were born 1960 to 2024, and US Youth Soccer registrations 1974 to 2025."});
@@ -155,6 +160,7 @@ EV.forEach(e => { const d10 = Math.floor(e.y/10)*10; if(d10 !== curDec){ curDec 
     ERAS.filter(a => Math.floor(a.a/10)*10 === d10).forEach(a => list.appendChild(el("p","era",esc(a.t) + ", " + Math.floor(a.a) + " to " + Math.floor(a.b)))); }
   const d = el("details", e.hl || ""); d.style.setProperty("--c", COL[e.tr]); d.id = "m-" + e.id;
   d.innerHTML = "<summary><b>" + esc(yr(e)) + " · " + esc(TRACKS[e.tr]) + (e.hl ? "<u>" + (e.hl === "high" ? "High" : "Low") + "</u>" : "") + "</b>" + esc(e.t) + '</summary><div class="in">' + vis(e) + '<p>' + esc(e.d) + "</p>" + moreHtml(e) + (e.tags.length ? '<p class="tags">' + e.tags.map(esc).join(" · ") + "</p>" : "") + srcHtml(e).replace(/<br>/g,"") + "</div>";
+  d.querySelector(".in").insertAdjacentHTML("afterbegin",'<a href="'+pathOf(e.id)+'" data-go="'+e.id+'">Full exhibit and related stories →</a>');
   list.appendChild(d); e._d = d; });
 
 const decOf = e => Math.floor(e.y/10)*10;
@@ -168,29 +174,143 @@ function decade(d, mode){
   document.querySelectorAll("#rooms a").forEach(b => b.classList.toggle("cur", +b.dataset.dec === d));
   if(PD[d]) setUrl(PD[d][0], PD[d][1], mode || "push");
 }
-function openDecade(d, mode){ if(getComputedStyle(list).display !== "none"){ const h = document.getElementById("d-" + d); if(h) h.scrollIntoView({behavior:"smooth"}); if(PD[d]) setUrl(PD[d][0], PD[d][1], mode || "push"); } else { decade(d, mode); $("#wall").scrollTo({left: Math.max(0, X(d) - 150), behavior:"smooth"}); } }
-$("#rooms").innerHTML = "";
-for(let d = 1860; d <= 2020; d += 10){ const ev = EV.filter(e => decOf(e) === d), hi = ev.filter(e => e.hl === "high").length, lo = ev.filter(e => e.hl === "low").length, im = ev.find(e => V[e.id] && V[e.id].k === "img" && !V[e.id].rec) || ev.find(e => V[e.id] && V[e.id].k === "img");
-  const b = el("a","", '<span class="hl">' + '<i style="height:' + Math.min(26, 3 + hi*3) + 'px"></i><i class="lo" style="height:' + Math.min(26, 3 + lo*3) + 'px"></i></span><strong>' + d + 's</strong><span class="n">' + ev.length + ' exhibits</span><span class="n">' + hi + ' highs, ' + lo + ' lows</span>'); b.href = (PD[d] || ["/museum/" + d + "s/"])[0]; b.dataset.dec = d;
-  if(im) b.style.backgroundImage = "url(/museum/img/" + V[im.id].f + ")";
-  $("#rooms").appendChild(b); }
 function sourcesRoom(){ const m = new Map(); EV.forEach(e => { const mm = window.MORE && MORE[e.id]; e.src.concat(mm ? mm[1] : []).forEach(x => { const k = x[1] || x[0]; if(!m.has(k)) m.set(k, {n:x[0], u:x[1], c:0}); m.get(k).c++; }); });
   const rows = [...m.values()].sort((a,b) => b.c - a.c);
   state.sel = null; EV.forEach(v => v._b.classList.remove("sel"));
   panel.innerHTML = '<p class="k">Reading room</p><h2>Sources</h2><p>' + rows.length + ' sources stand behind ' + EV.length + ' exhibits. The number beside each is how many exhibits lean on it. The collection is built from published histories, federation timelines and reference works. Each exhibit names its sources so any claim can be checked.</p><p>Pictures come in two kinds. Archive photographs and prints carry a link to their record. Pictures marked Illustration are modern recreations drawn for this museum with an AI image tool. They are not evidence of how any match or person looked.</p><ul>' + rows.map(r => '<li><small>' + r.c + '</small>' + (r.u ? '<a href="' + esc(r.u) + '" target="_blank" rel="noopener">' + esc(r.n) + '</a>' : esc(r.n)) + '</li>').join("") + '</ul>'; panel.scrollTop = 0; }
-$("#srcbtn").onclick = () => { sourcesRoom(); if(getComputedStyle(list).display !== "none"){ const d = document.getElementById("msrc"); d.innerHTML = panel.innerHTML; d.scrollIntoView({behavior:"smooth"}); } };
-list.appendChild(Object.assign(el("div",""), {id:"msrc"}));
-/* ---------- real links, intercepted: fill the panel, keep the address in step ---------- */
-document.addEventListener("click", ev => { const a = ev.target.closest && ev.target.closest("a[data-go],a[data-dec]");
-  if(!a || ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
-  ev.preventDefault(); if(a.dataset.go){ select(a.dataset.go, a.dataset.scroll !== "0", "push"); phone(a.dataset.go, a.dataset.scroll !== "0"); } else openDecade(+a.dataset.dec, "push"); });
-function phone(id, scroll){ const m = document.getElementById("m-" + id); if(m && getComputedStyle(list).display !== "none"){ m.open = true; if(scroll) m.scrollIntoView(); } }
-function route(){ const h0 = location.hash.slice(1), p = location.pathname.replace(/\/?$/, "/"), dm = p.match(/^\/museum\/(\d{4})s\/$/);
-  if(byId[h0]){ select(h0, true, "replace"); phone(h0, true); }
-  else if(idByPath[p]){ if(state.sel !== idByPath[p]){ select(idByPath[p], true, "none"); phone(idByPath[p], true); } }
-  else if(dm && PD[+dm[1]]) openDecade(+dm[1], "none");
-  else { state.sel = null; EV.forEach(v => v._b.classList.remove("sel")); document.querySelectorAll("#rooms a").forEach(b => b.classList.remove("cur")); welcome(); document.title = HOME_TITLE; } }
-welcome(); apply(); route();
-addEventListener("popstate", route); addEventListener("hashchange", route);
-
+/* The collection and timeline share one set of filters and exhibit URLs. */
+const gallery = $("#gallery"), collection = $("#collection"), reader = $("#reader");
+const rooms = $("#rooms"), query = $("#search-wall");
+const featured = ["s-1914","r-1974","s-1985","r-2004","r-1926","r-1945","r-1893w","r-2021","r-2015"];
+const normalize = s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const searchIndex = new Map(EV.map(e=>[e.id,normalize([yr(e),e.t,e.d,window.MORE?.[e.id]?.[0], ...e.tags,...e.th.map(k=>THREADS[k]),TRACKS[e.tr]].join(" "))]));
+let decadeFilter=0, terms=[], limit=9, timeline=false, result=[], reading=false;
+const browsePath=()=>PD[decadeFilter]?.[0]||"/museum/";
+const browseTitle=()=>PD[decadeFilter]?.[1]||"History Museum · Soccer’s Journey";
+const reduce=matchMedia("(prefers-reduced-motion: reduce)");
+const scrollMode=()=>reduce.matches?"instant":"smooth";
+function item(e){
+  const art=V[e.id], pic=art?.k==="img", href=pathOf(e.id);
+  const a=el("a","exhibit");
+  a.dataset.go=e.id; a.href=href; a.style.setProperty('--accent',COL[e.tr]);
+  const media=pic?`<img loading="lazy" src="/museum/img/${art.f}" alt="${esc(art.alt)}"><small>${art.rec?"Illustration":"Archive"}</small>`:`<span class="year-art">${esc(yr(e))}</span>`;
+  a.innerHTML=`<div class="frame">${media}</div><div class="ex-label"><span>${esc(yr(e))}</span> · ${esc(TRACKS[e.tr])}</div><h3>${esc(e.t)} <span aria-hidden="true">↗</span></h3>`;
+  return a;
+}
+function chosen(e){return (!decadeFilter||decOf(e)===decadeFilter) && terms.every(term=>searchIndex.get(e.id).includes(term))}
+function renderGallery(){
+  result=EV.filter(match);
+  const unfiltered=!decadeFilter && !terms.length && result.length===EV.length;
+  if(unfiltered&&!timeline) result=[...featured.map(k=>byId[k]).filter(Boolean),...result.filter(e=>!featured.includes(e.id))];
+  $("#wall-heading").textContent=timeline?"The timeline":decadeFilter?"The "+decadeFilter+"s":unfiltered&&limit===9?"Featured exhibits":"Exhibits";
+  $("#count").textContent=(result.length===EV.length?"":result.length+" of ")+EV.length+" exhibits";
+  $("#empty").hidden=result.length>0;
+  $("#decade-intro").textContent=decadeFilter?DEC[decadeFilter]||"":"";
+  $("#filters").classList.toggle('filtered',!!(state.tag||state.thread||state.hl||Object.values(state.tracks).includes(false)));
+  $("#show-more").hidden=limit>=result.length;
+  if(!timeline)collection.replaceChildren(...result.slice(0,limit).map(item));
+  rooms.querySelectorAll("a").forEach(a=>{
+    const active=+a.dataset.dec===decadeFilter;
+    a.classList.toggle("cur",active);
+    if(active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+  });
+}
+function chooseDecade(d,mode){
+  decadeFilter=d;limit=9;state.sel=null;
+  if(timeline && d) decade(d,"none"); else welcome();
+  apply();
+  const active=rooms.querySelector(".cur");
+  if(active)rooms.scrollLeft=active.offsetLeft-(rooms.clientWidth-active.clientWidth)/2;
+  if(timeline)$("#wall").scrollLeft=d?Math.max(0,X(d)-150):0;
+  setUrl(browsePath(),browseTitle(),mode);
+}
+function resetFilters(){
+  query.value=$("#thread").value=$("#tag").value=state.thread=state.tag="";
+  terms=[];state.hl=false;Object.keys(state.tracks).forEach(k=>state.tracks[k]=true);
+  document.querySelectorAll('#tracks button').forEach(b=>b.setAttribute("aria-pressed","true"));
+  $("#hl").setAttribute("aria-pressed","false");
+  chooseDecade(0,"push");
+}
+function view(wall){
+  timeline=wall;gallery.hidden=wall;$("#hall").hidden=!wall;
+  $("#show-gallery").setAttribute("aria-pressed",!wall);
+  $("#show-wall").setAttribute("aria-pressed",wall);
+  chooseDecade(decadeFilter,"none");
+}
+$("#show-gallery").onclick=()=>view(false);
+$("#show-wall").onclick=()=>view(true);
+$("#clear-filter").onclick=$("#empty button").onclick=resetFilters;
+$("#filters").onclick=()=>{
+ const bar=$("#bar");bar.hidden=!bar.hidden;$("#filters").setAttribute("aria-expanded",!bar.hidden);
+};
+query.oninput=()=>{terms=normalize(query.value.trim()).split(/\s+/).filter(Boolean);limit=9;apply(true)};
+$("#show-more").onclick=()=>{
+ const last=limit;limit+=12;renderGallery();
+ collection.children[last]?.focus({preventScroll:true});
+ collection.children[last]?.scrollIntoView({block:'nearest'});
+};
+function updateArrows(){
+ $("#earlier").disabled=rooms.scrollLeft<2;
+ $("#later").disabled=rooms.scrollLeft+rooms.clientWidth>=rooms.scrollWidth-2;
+}
+rooms.replaceChildren();
+for(const d of [0,...Object.keys(PD).map(Number)]){
+ const a=el("a","",d?d+"s":"All decades");
+ a.href=d?PD[d][0]:"/museum/";a.dataset.dec=d;rooms.append(a);
+}
+rooms.addEventListener('scroll',updateArrows);
+addEventListener('resize',updateArrows);
+$("#earlier").onclick=()=>rooms.scrollBy({left:-rooms.clientWidth*.72,behavior:scrollMode()});
+$("#later").onclick=()=>rooms.scrollBy({left:rooms.clientWidth*.72,behavior:scrollMode()});
+function returnPanel(){
+ if(!reader.open)return;
+ reader.close();
+ $("#hall").insertBefore(panel,list);
+ reading=false;
+}
+function dismiss(){
+ returnPanel();
+ state.sel=null;
+ setUrl(browsePath(),browseTitle(),"replace");
+ if(timeline&&decadeFilter)decade(decadeFilter,"none");else welcome();
+ EV.forEach(e=>e._b.classList.remove("sel"));
+}
+function showReader(id,mode){
+ if(id)select(id,false,mode);else sourcesRoom();
+ reading=true;$("#reading").appendChild(panel);
+ if(!reader.open)reader.showModal();
+ reader.scrollTop=panel.scrollTop=0;
+ $(".reader-tools").hidden=!id;
+ const i=result.findIndex(e=>e.id===id);
+ reader.querySelectorAll("[data-step]").forEach(b=>{
+   const next=i>=0?result[i+Number(b.dataset.step)]:null;
+   b.disabled=!next;
+   b.onclick=()=>{if(next)showReader(next.id,"replace")};
+ });
+ panel.querySelectorAll("[data-thread]").forEach(b=>b.onclick=()=>{
+    resetFilters();state.thread=b.dataset.thread;$("#thread").value=state.thread;
+    $("#bar").hidden=false;$("#filters").setAttribute('aria-expanded','true');dismiss();apply(true);
+    $("#museum-ui").scrollIntoView();
+ });
+}
+reader.addEventListener("cancel",e=>{e.preventDefault();dismiss()});
+reader.onclick=e=>{if(e.target===reader)dismiss()};
+$(".reader-head button").onclick=dismiss;
+$("#srcbtn").onclick=()=>showReader(null,"none");
+document.addEventListener("click",ev=>{
+ const a=ev.target.closest?.("a[data-go],a[data-dec]");
+ if(!a||ev.defaultPrevented||ev.button||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;
+ ev.preventDefault();
+ if(a.dataset.go)showReader(a.dataset.go,"push");
+ else chooseDecade(Number(a.dataset.dec),"push");
+});
+function route(){
+ const id=byId[location.hash.slice(1)]?.id || idByPath[location.pathname.replace(/\/?$/, "/")];
+ const d=Number(location.pathname.match(/\/museum\/(\d{4})s\/?$/)?.[1])||0;
+ if(id){showReader(id,location.hash?"replace":"none");return}
+ returnPanel();chooseDecade(PD[d]?d:0,"none");
+}
+document.documentElement.classList.add('js');
+apply();route();updateArrows();document.fonts.ready.then(updateArrows);
+addEventListener('popstate',route);addEventListener('hashchange',route);
 })();

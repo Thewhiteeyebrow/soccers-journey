@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Soccer's Journey: The Five Functions</title>
 <meta name="copyright" content="© 2026 White Sports Ventures. The Five Functions framework and the Soccer's Journey map are the work of Jeremiah White III.">
 <meta name="description" content="Soccer's Journey: an explorable map of Jeremiah White III's Five Functions system and the handoffs between them, and every road that leads off the field.">
@@ -20,11 +20,7 @@
 <meta name="twitter:description" content="An explorable map of where the game goes. Five functions, the handoffs between them, and every road off the field.">
 <meta name="twitter:image" content="https://soccersjourney.com/og.jpg">
 <meta name="theme-color" content="#070b18">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23070b18'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23ffffff' stroke-opacity='.25' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23ffffff'/%3E%3Ccircle cx='47' cy='46' r='8' fill='%23ffd34d'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="/icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,500,50,0;9..144,600,50,0;9..144,700,50,0&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="apple-touch-icon" href="/assets/home/touch-icon.png">
 <style>
 :root{
   --tilt:52deg; --zoom:0.62; --px:0px; --py:0px;
@@ -942,18 +938,22 @@ body.paper #dec .dwarn,body.paper #dec .dchip{background:#fff;color:#15192b}body
 #toast .tbtns button{min-height:40px;padding:0 16px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font:600 14px/1 var(--font);cursor:pointer}
 #toast .tbtns button[data-y]{background:#9fd1ff;color:#0a0e20;border-color:#9fd1ff}
 </style>
+<link rel="icon" type="image/svg+xml" href="/assets/home/ball.svg">
+<link rel="stylesheet" href="/assets/journey/site.css">
+<script defer src="/assets/journey/site.js"></script>
+<link rel="stylesheet" href="/assets/journey/map.css">
 </head>
 <body class="no-select">
 <div id="bg"></div>
 
 <header id="hud">
-  <div class="brand"><b>Soccer's Journey</b><span class="attr">A map of the roads through American soccer</span></div>
+  <a class="map-logo" href="/" aria-label="Soccer’s Journey home"><img src="/assets/home/ball.svg" width="42" height="48" alt=""><span>Soccer’s <em>Journey</em></span></a>
   <div class="tools">
     <button class="btn icon" id="journeyBtn" data-s="Journey" title="Build my journey">Journey</button>
     <button class="btn icon" id="shareBtn" data-s="Share" title="Share my journey">Share</button>
     <button class="btn icon" id="mineBtn" data-s="Pass" title="Your passport: where you have been, what you carry">Passport</button>
     <button class="btn icon" id="sndBtn" data-s="♪" title="Sound on / off">Sound</button>
-    <button class="btn icon" id="helpBtn" data-s="Help" title="How this works">Help</button>
+    <button class="btn icon" id="helpBtn" data-s="Start" title="Choose your starting point">Start here</button>
     <a class="btn icon" id="aboutBtn" data-s="About" href="about.html" title="Who made this and where the numbers come from">About</a>
   </div>
 </header>
@@ -964,6 +964,7 @@ body.paper #dec .dwarn,body.paper #dec .dchip{background:#fff;color:#15192b}body
     <div id="board"></div>
     <svg id="roads" data-pen="1" width="3300" height="2380" viewBox="0 0 3300 2380" preserveAspectRatio="none"><defs><filter id="pen" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="2" seed="7" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
       <defs>
+        <pattern id="stripes" width="134" height="134" patternUnits="userSpaceOnUse" patternTransform="rotate(23)"><rect width="134" height="134" fill="#b3d995"/><rect width="67" height="134" fill="#a2cc87"/></pattern>
         <radialGradient id="fieldGrad" cx="50%" cy="45%" r="60%">
           <stop offset="0%" stop-color="#36448a"/>
           <stop offset="70%" stop-color="#1f2858"/>
@@ -981,20 +982,20 @@ body.paper #dec .dwarn,body.paper #dec .dchip{background:#fff;color:#15192b}body
 </div>
 
 <div id="tip" aria-hidden="true"></div>
-<div id="hint">Drag to move · scroll or pinch to zoom · click anywhere and you travel there · gold = an institution bears the risk</div>
+<div id="hint">Drag to move · Scroll to zoom · Select a place to explore</div>
 <nav id="regions" aria-label="Territories"></nav>
-<div id="ask"><div class="askeye">Ask the map <span>· answers from the evidence, level shown</span></div><form id="askForm" autocomplete="off"><input id="askIn" type="text" placeholder="Ask the map anything: my 11 year old got cut, what usually happens next?" aria-label="Ask the map"><button class="go" type="submit">ASK</button></form><div class="chips" id="askChips"></div></div>
+<div id="ask"><div class="askeye">Ask the map <span>· answers from the evidence, level shown</span></div><form id="askForm" autocomplete="off"><input id="askIn" type="text" placeholder="Ask the map a question" aria-label="Ask the map"><button class="go" type="submit">Ask</button></form><div class="chips" id="askChips"></div></div>
 <div id="tbanner"><b id="tbannerB">EVIDENCE</b> <span id="tbannerT">17 roads carry published or modeled numbers · the other 61 are unknown and drawn as such</span></div>
 <div id="tlegend"><div class="tmode"><button data-m="evidence" class="on">Evidence</button><button data-m="demo">Illustrative</button></div><div class="l3"><i style="border-top-color:rgba(255,236,180,.7)"></i> Measured road (evidence)</div><div class="l3"><i></i> Heavier traffic</div><div class="l2"><i></i> Moderate</div><div class="l1"><i></i> Lighter</div><div class="l0"><i></i> Unknown: no evidence yet</div><div class="lk">Flow is annual movement, not live tracking</div></div>
 <div id="grain" aria-hidden="true"></div>
-<div id="place" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="ptitle"><div class="pdim"></div><div class="pframe"><img class="pimg" alt="" decoding="async"><div class="ptop"><div class="peye"></div><div class="ptitle" id="ptitle"></div><div class="pshort"></div></div><div class="pfig"></div><button class="pclose" aria-label="Close">×</button><div class="pbottom"><div class="plens"><div class="plbtns"></div><p class="pltext"></p></div><div class="proads"><span class="plab">Roads from here</span><div class="pchips"></div></div><div class="pact"><button class="ppb" data-pp-stamp>Were you here? · stamp it</button><button class="ppb ghost" data-read>Read more</button><span class="pfine">Zoom out or press Esc to go back to the map</span></div></div></div></div>
+<div id="place" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="ptitle"><div class="pdim"></div><div class="pframe"><img class="pimg" alt="" decoding="async"><button class="pclose" aria-label="Close">×</button><div class="pcontent"><div class="ptop"><div class="peye"></div><div class="ptitle" id="ptitle"></div><div class="pshort"></div></div><div class="pfig"></div><div class="pbottom"><div class="plens"><div class="plbtns"></div><p class="pltext"></p></div><div class="proads"><span class="plab">Roads from here</span><div class="pchips"></div></div><div class="pact"><button class="ppb" data-pp-stamp>Were you here? · stamp it</button><button class="ppb ghost" data-read>Read more</button><span class="pfine">Zoom out or press Esc to go back to the map</span></div></div></div></div></div>
 <div id="dec" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Decide at this fork"><div class="dpanel"><div class="dbody"></div></div></div>
 <footer id="credits"><a class="cr" href="https://www.whitesportventures.com" target="_blank" rel="noopener" title="The Five Functions framework and the Soccer's Journey map are the work of Jeremiah White III. All rights reserved.">© 2026 White Sports Ventures</a> <span class="cnt" id="counterFoot" hidden>· <b data-n="journeys">0</b> journeys mapped</span> · <a href="forum.html">The Crossroads forum</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy</a></footer>
 
 <button id="carry" title="Your passport"></button>
 <div id="ppissue" aria-live="polite"><div class="ppi-l"><div class="ppi-t">Your passport is ready</div><div class="ppi-n" id="ppiNum"></div><div class="ppi-m" id="ppiMsg"></div></div><div class="ppi-r"><button class="ppb" id="ppiOpen">Open it</button><button class="ppb ghost" id="ppiOk">Got it</button></div></div>
 
-<div id="viewtools">
+<div id="viewtools"><button id="view-options" aria-expanded="false" type="button">View ▴</button>
   <button class="btn icon" id="trafficBtn" data-w="Traffic" title="Traffic: how people move through the map, and ask it questions"><span class="tlight"><i class="r"></i><i class="y"></i><i class="g"></i></span></button>
   <button class="btn icon" id="trailBtn" data-w="Trail" title="Show or hide your trail">≈</button>
   <button class="btn icon" id="paperBtn" data-w="Paper" title="Paper: white reading panels">▢</button>
@@ -1032,17 +1033,45 @@ body.paper #dec .dwarn,body.paper #dec .dchip{background:#fff;color:#15192b}body
     <p class="tiny">On a phone, press and hold the image to save it, then post it.</p>
   </div>
 </div>
-<div id="intro" class="onguide" role="dialog" aria-modal="true" aria-labelledby="introH">
+<div id="intro" class="onguide" role="dialog" aria-modal="true" aria-label="Player map guide">
   <div class="slides">
-    <div class="slide on guide">
-      <p class="gwhat"><b>This is a map of youth soccer:</b> every place a player can be, and the roads between them. Tell it where the player is. It walks you there and shows what's around.</p>
-      <h2 id="introH">Where is the player right now?</h2>
-      <p class="glead">Pick one. Thirty seconds. Change it any time.</p>
-      <div class="gtiles"><button class="gtile" data-guide="play" style="--img:url(env/t/play.webp)"><b>Playing for fun</b><span>Rec, pickup, the backyard.</span></button><button class="gtile" data-guide="test" style="--img:url(env/t/test.webp)"><b>Competing</b><span>A team, a league, games that count.</span></button><button class="gtile" data-guide="learn" style="--img:url(env/t/learn.webp)"><b>Training to get better</b><span>Sessions, reps, a trainer.</span></button><button class="gtile" data-guide="choose" style="--img:url(env/t/choose.webp)"><b>Trying out</b><span>Tryouts, ID camps, recruiting.</span></button><button class="gtile" data-guide="bridge" style="--img:url(env/t/bridge.webp)"><b>Backed</b><span>A club or school covers the cost.</span></button><button class="gtile" data-guide="notpicked" style="--img:url(env/t/notpicked.webp)"><b>Not picked</b><span>Cut, or no offer came.</span></button></div>
-      <div class="gask"><span class="geye">Or ask the map a question</span><form id="gaskForm" autocomplete="off"><input id="gaskIn" type="text" placeholder="My 11 year old got cut. What usually happens next?" aria-label="Ask the map"><button class="go" type="submit">ASK</button></form><span class="gfine">Answers come from the map's evidence, with the level shown.</span></div>
-      <div class="waysin"><button class="btn" id="wayExplore">Just explore</button><button class="btn" id="wayAsk">Ask the map a question</button><button class="btn" id="wayDot">Build my journey</button></div>
-      <p class="devicenote">Works best on a desktop or tablet. Works on your phone too, with a smaller view.</p>
-      <div class="counter" id="counterIntro" hidden><i></i><span><b data-n="journeys">0</b> journeys mapped <small id="counterToday"></small></span></div>
+    <div class="slide on guide"><header class="sj-head">
+  <div class="sj-width">
+    <a href="/" class="sj-logo"><img src="/assets/home/ball.svg" width="42" height="48" alt=""><span>Soccer’s <em>Journey</em></span></a>
+    <button class="sj-menu" type="button" hidden aria-label="Open menu" aria-controls="sj-links" aria-expanded="false"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h22M3 14h22M3 21h22"/><path d="M5 5l18 18M5 23 23 5"/></svg></button>
+    <nav id="sj-links" aria-label="Main"><a href="/">Home</a><a href="/films/">Films</a><a href="/map.html" aria-current="page">Player Map</a><a href="/museum/">History Museum</a><a href="/about.html">About</a></nav>
+  </div>
+</header>
+      <main>
+      <div class="sj-banner map-cover">
+        <img src="/assets/home/player-map.webp" alt="An illustrated town with a route leading to a soccer field.">
+        <div class="sj-width">
+          <h1 class="sj-title" id="introH">The Player <em>Map</em></h1>
+          <p class="sj-lead">Explore the paths through American soccer, from a first pickup game to college, coaching and beyond.</p>
+          <div class="start-buttons"><button class="sj-button" id="wayExplore">Explore the map <span aria-hidden="true">→</span></button>
+          <button class="sj-button secondary" id="wayDot">Build my journey</button></div>
+        </div>
+      </div>
+      <div class="sj-width wayfinder">
+        <h2>Where are you in the game?</h2>
+        <p class="glead">Choose a starting point to see where it leads.</p>
+        <div class="gtiles">
+          <button class="gtile" data-guide="play"><img src="assets/journey/starts/play.webp" alt=""><span><b>Playing for fun</b><small>Pickup, rec or the backyard</small></span><i aria-hidden="true">→</i></button>
+          <button class="gtile" data-guide="test"><img src="assets/journey/starts/test.webp" alt=""><span><b>Competing</b><small>Team and league games</small></span><i aria-hidden="true">→</i></button>
+          <button class="gtile" data-guide="learn"><img src="assets/journey/starts/learn.webp" alt=""><span><b>Training</b><small>Practice and coaching</small></span><i aria-hidden="true">→</i></button>
+          <button class="gtile" data-guide="choose"><img src="assets/journey/starts/choose.webp" alt=""><span><b>Trying out</b><small>Tryouts, camps or recruiting</small></span><i aria-hidden="true">→</i></button>
+          <button class="gtile" data-guide="bridge"><img src="assets/journey/starts/bridge.webp" alt=""><span><b>Getting support</b><small>A club or school pays the cost</small></span><i aria-hidden="true">→</i></button>
+          <button class="gtile" data-guide="notpicked"><img src="assets/journey/starts/notpicked.webp" alt=""><span><b>After a setback</b><small>A cut or a missed offer</small></span><i aria-hidden="true">→</i></button>
+        </div>
+        <div class="gask">
+          <label for="gaskIn">Ask the map</label>
+          <form id="gaskForm" autocomplete="off"><input id="gaskIn" required type="text" placeholder="What can I do after a tryout?"><button class="go" type="submit">Ask</button></form>
+          <button id="wayAsk" hidden>Ask a question</button>
+          <button id="mapTour" type="button">How the map works</button>
+        </div>
+        <div class="counter" id="counterIntro" hidden><span><b data-n="journeys">0</b> journeys mapped <small id="counterToday"></small></span></div>
+      </div>
+      </main><footer class="sj-foot"><div class="sj-width"><span>Based on the <a href="/about.html">Five Functions</a> model by Jeremiah&nbsp;White&nbsp;III.</span><span><a href="/privacy.html">Privacy</a> &nbsp; &nbsp; © 2026 White Sports Ventures</span></div></footer>
     </div>
     <div class="slide">
       <div class="art"><div class="ring"><b></b></div><div class="arcline"></div></div>
@@ -1565,7 +1594,7 @@ const roadGeom = {}, adj = {};
 const rkey = (a,b) => a < b ? a+"|"+b : b+"|"+a;
 
 const state = {
-  tilt: isMobile() ? 44 : 52, zoom: isMobile() ? 0.42 : 0.62, px: 0, py: 0,
+  tilt: isMobile() ? 44 : 52, zoom: isMobile() ? 0.49 : 0.62, px: 0, py: 0,
   visited: new Set(), attrs: new Set(), path: [], pov: "player", sound: true, hist: [], current: null, flat: false, at: "you", trail: [], trailOn: true, journey: null
 };
 document.addEventListener("keydown", e => { if(e.key === "Tab") window.__kbd = true; }); document.addEventListener("mousedown", () => { window.__kbd = false; });
@@ -1653,7 +1682,7 @@ function build(){
   });
   // field disc
   const ps = $("#plates-svg");
-  ps.innerHTML = `<circle class="fieldDisc" cx="${FIELD.x}" cy="${FIELD.y}" r="${FIELD.r}"/><circle class="fieldRing" cx="${FIELD.x}" cy="${FIELD.y}" r="${FIELD.r-70}"/><circle class="fieldRing" cx="${FIELD.x}" cy="${FIELD.y}" r="${FIELD.r-160}"/>`;
+  ps.innerHTML = `<circle class="fieldDisc" cx="${FIELD.x}" cy="${FIELD.y}" r="${FIELD.r}"/><path d="M970 850h660M1300 520v660" class="fieldRing"/><circle cx="1300" cy="850" r="76" class="fieldRing"/><circle class="fieldRing" cx="${FIELD.x}" cy="${FIELD.y}" r="${FIELD.r-70}"/><circle class="fieldRing" cx="${FIELD.x}" cy="${FIELD.y}" r="${FIELD.r-160}"/>`;
   const fieldSign = document.createElement("div"); fieldSign.className = "sign"; fieldSign.style.cssText = `left:${FIELD.x}px;top:${FIELD.y - FIELD.r - 40}px;--c:#fff`;
   fieldSign.innerHTML = `<span class="board-t">The Field</span><span class="board-s">Five functions around the player</span>`; $("#signs").appendChild(fieldSign);
   const fieldHit = document.createElement("div"); fieldHit.className="plate"; fieldHit.style.cssText = `left:${FIELD.x}px;top:${FIELD.y}px;width:${FIELD.r*2}px;height:${FIELD.r*2}px;border-radius:50%;background:transparent;box-shadow:none;--c:#fff;opacity:0;`;
@@ -1757,7 +1786,7 @@ $("#homeBtn").addEventListener("click", ()=>{ Snd.whoosh(); flyTo(FIELD.x, FIELD
 $("#trailBtn").addEventListener("click", ()=>{ Snd.click(); state.trailOn = !state.trailOn; $("#trailBtn").style.opacity = state.trailOn ? 1 : .5; lightRoads(); persist(); });
 $("#tiltBtn").addEventListener("click", ()=>{ Snd.click(); state.flat = !state.flat; world.classList.add("fly"); applyCam(); setTimeout(()=> world.classList.remove("fly"), 800); });
 addEventListener("keydown", e => {
-  if(e.target.tagName==="INPUT") return;
+  if(e.target.tagName==="INPUT" || e.target.closest?.("#place, #intro")) return;
   const step = 60/state.zoom;
   if(e.key==="ArrowLeft") state.px += step; if(e.key==="ArrowRight") state.px -= step; if(e.key==="ArrowUp") state.py += step; if(e.key==="ArrowDown") state.py -= step;
   if(e.key==="+"||e.key==="=") state.zoom*=1.15; if(e.key==="-") state.zoom/=1.15;
@@ -1954,17 +1983,18 @@ function renderSnd(){ $("#sndBtn").textContent = state.sound ? "Sound" : "Sound 
 $("#sndBtn").addEventListener("click", ()=>{ state.sound = !state.sound; renderSnd(); if(state.sound) Snd.click(); persist(); });
 /* phone View legend: tap the title to open, tap anywhere else to fold */
 (function(){ const vt = $("#viewtools"); if(!vt) return;
-  vt.addEventListener("click", (e) => { if(e.target === vt){ vt.classList.toggle("open"); } });
+  vt.addEventListener("click", (e) => { if(e.target === vt||e.target.id==="view-options"){ vt.classList.toggle("open"); } });
   document.addEventListener("pointerdown", (e) => { if(vt.classList.contains("open") && !vt.contains(e.target)) vt.classList.remove("open"); }, { capture: true, passive: true });
-  vt.addEventListener("click", (e) => { if(e.target !== vt && matchMedia("(max-width:760px)").matches) setTimeout(() => vt.classList.remove("open"), 150); });
+  vt.addEventListener("click", (e) => { if(e.target !== vt && e.target.id!=="view-options" && matchMedia("(max-width:760px)").matches) setTimeout(() => vt.classList.remove("open"), 150); });
 })();
 
+new MutationObserver(()=>$("#view-options").setAttribute("aria-expanded",$("#viewtools").classList.contains("open"))).observe($("#viewtools"),{attributes:true,attributeFilter:["class"]});
 /* ---------- intro ---------- */
 let slideI = 0; const slides = document.querySelectorAll(".slide");
 (function(){ const intro = $("#intro"); let was = null;
   function sync(){ const open = document.body.contains(intro) && !intro.classList.contains("hide"); if(open === was) return; was = open;
     [...document.body.children].forEach(c => { if(c !== intro && c.tagName !== "SCRIPT" && c.tagName !== "STYLE"){ if(open) c.setAttribute("inert", ""); else c.removeAttribute("inert"); } });
-    if(open){ const f = intro.querySelector(".slide.on [data-guide], .slide.on button, .slide.on input"); if(f) setTimeout(() => f.focus({ preventScroll: true }), 50); } }
+    if(open){ intro.scrollTop=0; const f = intro.querySelector(".slide.on [data-guide], .slide.on button, .slide.on input"); if(f && window.__kbd) setTimeout(() => f.focus({ preventScroll: true }), 50); } }
   new MutationObserver(sync).observe(intro, { attributes: true, attributeFilter: ["class"] }); new MutationObserver(sync).observe(document.body, { childList: true }); sync(); })();
 function showSlide(i){ slideI = i; $("#intro").classList.toggle("onguide", i===0); slides.forEach((s,j)=> s.classList.toggle("on", j===i)); document.querySelectorAll("#dots i").forEach((d,j)=> d.classList.toggle("on", j===i)); const last = i===slides.length-1; $("#nextSlide").textContent = last ? "Build my journey" : "Next"; $("#skipIntro").textContent = last ? "Just explore" : "Skip"; }
 function hideIntro(){ $("#intro").classList.add("hide"); store.set("introOff", !!$("#introOff").checked); Snd.whoosh(); }
@@ -1992,10 +2022,10 @@ function hereCall(n){
   const phone = document.body.classList.contains("phone");
   let c = $("#herecall"); if(!c){ c = document.createElement("div"); c.id = "herecall"; (phone ? document.body : $("#nodes")).appendChild(c); }
   c.classList.toggle("fixed", phone);
-  if(phone){ c.style.left = ""; c.style.top = ""; c.style.setProperty("--call-top", (($("#ask").getBoundingClientRect().bottom || 0) + 10) + "px"); c.innerHTML = `<b>You're here, at ${n.t}.</b> Tap the puck to look inside, or a road to follow it.`; }
+  if(phone){ c.style.left = ""; c.style.top = ""; c.style.setProperty("--call-top", (($("#ask").getBoundingClientRect().bottom || 0) + 10) + "px"); c.innerHTML = `<b>You're here, at ${n.t}.</b> Select this spot to look inside, or follow a road.`; }
   else { const flip = n.x > 2200; c.classList.toggle("flip", flip);
   c.style.left = (n.x + (flip ? -70 : 70)) + "px"; c.style.top = (n.y - 10) + "px";
-  c.innerHTML = `<b>You're here.</b> Tap the puck to look inside, or a road to follow it.`; }
+  c.innerHTML = `<b>You're here.</b> Select this spot to look inside, or follow a road.`; }
   requestAnimationFrame(() => c.classList.add("on"));
   const off = () => { c.classList.remove("on"); document.removeEventListener("sjplace:open", off, true); scene.removeEventListener("pointerdown", off2); };
   const off2 = e => { if(e.target.closest("#herecall")) return; setTimeout(off, 250); };
@@ -2003,6 +2033,7 @@ function hereCall(n){
   c.onclick = () => openNode(n.id);
 }
 document.querySelectorAll("[data-guide]").forEach(b => b.addEventListener("click", () => { Snd.click(); guideGo(b.dataset.guide); }));
+$("#mapTour").addEventListener("click",()=>{showSlide(1);$("#nextSlide").focus()});
 $("#nextSlide").addEventListener("click", ()=>{ Snd.click(); if(slideI < slides.length-1) showSlide(slideI+1); else { hideIntro(); openJourney(); } });
 $("#skipIntro").addEventListener("click", ()=>{ Snd.click(); hideIntro(); });
 $("#helpBtn").addEventListener("click", ()=>{ Snd.click(); showSlide(0); $("#intro").classList.remove("hide"); });
@@ -2012,7 +2043,13 @@ function persist(){ store.set("state", { visited:[...state.visited], attrs:[...s
 function restore(){
   const s = store.get("state", null);
   if(s){ if(s.guided && byId[s.guided]) window.sjGuided = s.guided; if(s.current && byId[s.current]) state.current = s.current; state.visited = new Set(s.visited||[]); state.attrs = new Set(s.attrs||[]); state.path = s.path||[]; state.pov = s.pov||"player"; state.sound = s.sound!==false; state.at = byId[s.at] ? s.at : "you"; state.trail = Array.isArray(s.trail) ? s.trail : []; state.trailOn = s.trailOn !== false; state.journey = (s.journey && s.journey.derived && byId[s.journey.derived.pos]) ? s.journey : null; }
-  if(typeof PHONE !== "undefined" && PHONE){ state.flat = true; state.px = W/2 - FIELD.x; state.py = H/2 - FIELD.y - 40; } // phones start flat and centred on the Field
+  if(!PHONE){
+    state.flat=true;
+    const origin = byId[state.at]||FIELD;
+    state.px=W/2-origin.x; state.py=H/2-origin.y+53;
+    state.zoom=Math.max(.46,Math.min(.85,(innerHeight-285)/830, innerWidth/1120));
+  }
+  if(typeof PHONE !== "undefined" && PHONE){ state.flat = true; state.px = W/2 - FIELD.x; state.py = H/2 - FIELD.y + 55; } // phones start flat and centred on the Field
   restAvatar(state.at); avatarColor(state.at);
   state.visited.forEach(id => { const el = $("#n_"+id); if(el) el.classList.add("visited"); });
   renderCarry(); lightRoads(); if(state.current && byId[state.current]) showRoadsFor(state.current); setPov(state.pov); renderSnd(); $("#trailBtn").style.opacity = state.trailOn ? 1 : .5;
@@ -2027,7 +2064,7 @@ let lastTap = 0; document.addEventListener("touchend", e => { const now = Date.n
 
 /* ---------- go ---------- */
 const LITE = isMobile() || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || /iPhone|iPad|Android/i.test(navigator.userAgent);
-if(PHONE){ document.body.classList.add("phone"); const im = document.getElementById("boardImg"); if(im && !im.src) im.src = "img/board.webp?v=2"; }
+if(PHONE){ document.body.classList.add("phone"); const im = document.getElementById("boardImg"); if(im && !im.src) im.src = "assets/journey/board.webp"; }
 if(LITE) document.body.classList.add("lite");
 build(); restore(); applyCam();
 addEventListener("resize", ()=>{ clampCam(); applyCam(); });
@@ -3020,7 +3057,7 @@ async function recordJourney(a, pos){ try{ const t = await sjCall("sj_journey", 
     const sig = [z.toFixed(4), ox.toFixed(1), oy.toFixed(1), ax, ay, hop, ac, ver, img.complete].join("|");
     if(sig === lastSig && !dirty && !(live && now - lastT >= 33)) return;   /* idle motion at 30fps, gestures at full rate */
     lastSig = sig; dirty = false; lastT = now;
-    ctx.setTransform(1,0,0,1,0,0); ctx.fillStyle = "#070b18"; ctx.fillRect(0,0,cv.width,cv.height);
+    ctx.setTransform(1,0,0,1,0,0); ctx.fillStyle = "#f4f0dc"; ctx.fillRect(0,0,cv.width,cv.height);
     ctx.setTransform(DPR*z, 0, 0, DPR*z, DPR*ox, DPR*oy);
     if(img.complete && img.naturalWidth) ctx.drawImage(img, 0, 0, 3300, 2380);
     // roads that are lit
@@ -3029,9 +3066,9 @@ async function recordJourney(a, pos){ try{ const t = await sjCall("sj_journey", 
     document.querySelectorAll("#roads path.road").forEach(el => {
       const c = el.classList; let stroke = null, width = 3, dash = null;
       if(c.contains("season") || c.contains("trail")){ stroke = "rgba(226,185,79,.85)"; width = 4; }
-      else if(c.contains("show")){ stroke = "rgba(236,228,206,.28)"; width = 2.5; }
-      else if(c.contains("lit")){ stroke = "rgba(255,255,255,.14)"; width = 2; }
-      else if(traffic && c.contains("tr")){ stroke = c.contains("hit") ? "rgba(255,211,77,.9)" : "rgba(255,255,255,.28)"; width = c.contains("t3") ? 5 : c.contains("t2") ? 4 : c.contains("t1") ? 3 : 2; if(c.contains("t0")) dash = [6, 10]; }
+      else if(c.contains("show")){ stroke = "rgba(30,102,68,.6)"; width = 2.5; }
+      else if(c.contains("lit")){ stroke = "rgba(56,101,68,.33)"; width = 2; }
+      else if(traffic && c.contains("tr")){ stroke = c.contains("hit") ? "rgba(255,211,77,.9)" : "rgba(33,103,72,.6)"; width = c.contains("t3") ? 5 : c.contains("t2") ? 4 : c.contains("t1") ? 3 : 2; if(c.contains("t0")) dash = [6, 10]; }
       if(!stroke) return;
       ctx.strokeStyle = stroke; ctx.lineWidth = width/Math.max(z, 0.25)*0.6; ctx.setLineDash(dash || []); ctx.stroke(path2d(el));
     });
@@ -3074,7 +3111,7 @@ async function recordJourney(a, pos){ try{ const t = await sjCall("sj_journey", 
   const IMG = {}; "play test learn choose bridge g1 g2 g3 g4 notpicked injury money geo burnout academy scholar pro released trials recruit divisions walkon clubintra transfer degree draft pickup futsal semipro masters coachkid coaching referee analysis scouting media clubops agency medical league owner hobby markets training hiring backing sunday medicine building finance law teaching".split(" ").forEach(id => IMG[id] = "env/p/" + id + ".webp");
   const EYE = {};
   const el = $("#place"); if(!el) return;
-  Object.keys(IMG).forEach(id => { const d = $("#n_"+id); if(d){ d.classList.add("opens"); d.style.setProperty("--thumb", `url(env/t/${id}.webp)`); } });
+  Object.keys(IMG).forEach(id => { const d = $("#n_"+id); if(d){ d.classList.add("opens"); d.style.setProperty("--thumb", `url("${new URL("env/t/" + id + ".webp", document.baseURI).href}")`); } });
   let openId = null;
   function figFor(id){ for(const k in EV){ const [a,b] = k.split("|"); if(a === id || b === id){ const e = EV[k]; const o = byId[a === id ? b : a]; const v = e.rate != null ? fmtRate(e.rate) : e.range ? `${fmtRate(e.range[0])} to ${fmtRate(e.range[1])}` : e.men != null ? `${fmtRate(e.men)} / ${fmtRate(e.women)}` : null; if(v){ const src = String(e.src || "").split(",").filter(x => !/^https?:/.test(x.trim())).map(x => x.trim()).filter(Boolean).slice(0,2).join(" · "); return `<b>${v} of 100</b>${e.pop} take the road ${a === id ? "to" : "from"} ${o ? o.t : "here"}.${src ? " " + src + "." : ""} <span style="color:#9aa3c4">Level ${e.lvl || "D"} · ${e.period || ""}</span>`; } } } return ""; }
   function render(n){
@@ -3088,16 +3125,24 @@ async function recordJourney(a, pos){ try{ const t = await sjCall("sj_journey", 
     const sb = $("#place [data-pp-stamp]"); const have = window.sjPassport && sjPassport.get() && sjPassport.get().stamps.some(s => s.ref === n.id);
     sb.textContent = have ? "In your passport ✓" : (window.sjGuided === n.id ? "You're here · stamp it" : "Were you here? · stamp it"); sb.disabled = !!have;
     sb.onclick = async () => { if(!window.sjPassport) return; await sjPassport.stamp({ ref: n.id, kind: "place", season: (() => { const d = new Date(); const y = d.getMonth() >= 7 ? d.getFullYear() : d.getFullYear() - 1; return y + "/" + String(y + 1).slice(2); })(), claim: n.t }); sb.textContent = "In your passport ✓"; sb.disabled = true; };
-    $("#place [data-read]").onclick = () => { close(false); card.classList.add("open"); document.body.classList.add("cardopen"); };
+    $("#place [data-read]").onclick = () => { close(false); card.classList.add("open"); document.body.classList.add("cardopen"); $("#closeCard").focus({preventScroll:true}); };
     { let f = $("#place [data-forum]"); if(!f){ f = document.createElement("a"); f.className = "ppb"; f.setAttribute("data-forum", ""); f.target = "_blank"; f.rel = "noopener"; $("#place .pact").insertBefore(f, $("#place .pfine")); } if(n.r === "cross"){ f.href = "forum.html#" + n.id; f.textContent = "Talk about this road"; f.style.display = ""; } else f.style.display = "none"; }
   }
-  function open(id){ const n = byId[id]; if(!n || !(IMG[id] || n.k === "attr")) return; openId = id; render(n); el.dispatchEvent(new CustomEvent("sjplace:open", { detail: id })); closeCard(false); setTimeout(() => closeCard(false), 60); setTimeout(() => closeCard(false), 700); el.classList.add("on"); el.setAttribute("aria-hidden", "false"); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("in"))); Snd.whoosh && Snd.whoosh(); }
-  function close(restoreRoads){ if(!openId) return; armed = false; el.classList.remove("in"); openId = null; setTimeout(() => { if(openId) return; el.classList.remove("on"); el.setAttribute("aria-hidden", "true"); }, 420); if(restoreRoads !== false) showRoadsFor(state.current); }
+  let returnTo;
+  function open(id){ const n = byId[id]; if(!n || !(IMG[id] || n.k === "attr")) return; if(!openId)returnTo=document.activeElement;openId = id; render(n); el.dispatchEvent(new CustomEvent("sjplace:open", { detail: id })); closeCard(false); [60,700].forEach(delay=>setTimeout(() => {if(openId===id)closeCard(false)},delay)); el.classList.add("on"); el.setAttribute("aria-hidden", "false"); el.querySelector(".pcontent").scrollTop=0; el.querySelector(".pclose").focus({preventScroll:true}); requestAnimationFrame(() => requestAnimationFrame(() => {if(openId===id)el.classList.add("in")})); Snd.whoosh && Snd.whoosh(); }
+  function close(restoreRoads){ if(!openId) return; armed = false; el.classList.remove("in"); openId = null; if(returnTo?.isConnected && !el.contains(returnTo))returnTo.focus({preventScroll:true}); setTimeout(() => { if(openId) return; el.classList.remove("on"); el.setAttribute("aria-hidden", "true"); }, 420); if(restoreRoads !== false) showRoadsFor(state.current); }
   $("#place .pdim").addEventListener("click", () => close()); $("#place .pclose").addEventListener("click", () => close());
   document.addEventListener("keydown", e => { if(e.key === "Escape" && openId) close(); });
   // zoom out while open closes it; zoom in on a puck that opens, opens it
   scene.addEventListener("wheel", e => { if(openId && e.deltaY > 0) close(); }, { passive: true });
-  el.addEventListener("wheel", e => { if(e.deltaY > 0) close(); }, { passive: true });
+  el.addEventListener("wheel", e => { const area=el.querySelector(".pcontent");if(e.deltaY > 0 && area.scrollHeight<=area.clientHeight) close(); }, { passive: true });
+  el.addEventListener("keydown",e=>{
+    if(e.key!=="Tab"||!openId)return;
+    const controls=[...el.querySelectorAll("button:not(:disabled),a[href]")].filter(b=>b.getClientRects().length);
+    const first=controls[0],last=controls[controls.length-1];
+    if(e.shiftKey&&e.target===first){e.preventDefault();last?.focus()}
+    else if(!e.shiftKey&&e.target===last){e.preventDefault();first?.focus()}
+  });
   // zoom-in opens a puck only when you push into it: wheel toward it, past the threshold, once per approach
   const THR = () => isMobile() ? 0.75 : 0.95; let armed = true;
   const _applyCamNow = window.applyCamNow; window.applyCamNow = function(){ _applyCamNow.apply(this, arguments); if(state.zoom < THR() * 0.85) armed = true; };
@@ -3182,7 +3227,7 @@ async function recordJourney(a, pos){ try{ const t = await sjCall("sj_journey", 
   /* ----- strip ----- */
   function renderStrip(){
     const el = $("#carry"); if(!el) return;
-    if(!pp){ el.innerHTML = `<div class="pps"><span class="ppslot"></span><span class="ppslot"></span><span class="ppslot"></span></div><div class="txt"><b>No passport yet</b><span class="cw"> · put yourself on the map to get one</span></div>`; return; }
+    if(!pp){ el.innerHTML = `<div class="pps"><span class="ppslot"></span><span class="ppslot"></span><span class="ppslot"></span></div><div class="txt"><b>My passport</b><span class="cw"> · put yourself on the map to get one</span></div>`; return; }
     const last = pp.stamps.slice(-5); const n = pp.stamps.length;
     el.innerHTML = `<div class="pps">${last.map(s => `<span class="ppst ${s.grade}" title="${s.claim}">${ICON[s.kind] || ICON.place}</span>`).join("")}${n < 3 ? "<span class='ppslot'></span>".repeat(3 - n) : ""}</div><div class="txt"><b>${n}</b> stamp${n === 1 ? "" : "s"}<span class="cw"> · ${pp.num || "recording…"}</span></div>`;
   }
@@ -3493,7 +3538,7 @@ async function recordJourney(a, pos){ try{ const t = await sjCall("sj_journey", 
     let r = el.querySelector("[data-replay]"); if(!r){ r = document.createElement("button"); r.className = "ppb ghost"; r.setAttribute("data-replay", ""); r.textContent = "Play it again"; $("#place .pact").insertBefore(r, $("#place .pfine")); r.onclick = () => { r.style.display = "none"; play(n); }; } r.style.display = "none"; }
   el.addEventListener("sjplace:open", e => { const n = byId[e.detail]; const r = el.querySelector("[data-replay]"); if(n && n.k === "attr" && attrOf(n.id)){ still(n); play(n); } else { end(); if(r) r.style.display = "none"; } });
   const _close = sjPlace.close; window.sjPlace.close = function(){ end(); return _close.apply(this, arguments); };
-  ATTRS.forEach(a => { const d = $("#n_a_" + a.id); const p = earnedAt(a.id)[0]; if(d && p){ d.classList.add("opens"); d.style.setProperty("--thumb", `url(env/t/${p.id}.webp)`); } });
+  ATTRS.forEach(a => { const d = $("#n_a_" + a.id); const p = earnedAt(a.id)[0]; if(d && p){ d.classList.add("opens"); d.style.setProperty("--thumb", `url("${new URL("env/t/" + p.id + ".webp", document.baseURI).href}")`); } });
 })();
 
 /* ---------- Paper: white reading surfaces ---------- */
@@ -3501,7 +3546,7 @@ async function recordJourney(a, pos){ try{ const t = await sjCall("sj_journey", 
   const k = "sj.paper"; const b = $("#paperBtn"); if(!b) return;
   function apply(on){ document.body.classList.toggle("paper", on); b.setAttribute("data-w", on ? "Ink" : "Paper"); b.title = on ? "Back to ink: dark reading panels" : "Paper: white reading panels"; }
   let saved = null; try{ saved = localStorage.getItem(k); }catch(e){}
-  apply(saved === "1");
+  apply(saved !== "0");
   b.addEventListener("click", () => { const on = !document.body.classList.contains("paper"); try{ localStorage.setItem(k, on ? "1" : "0"); }catch(e){} apply(on); Snd.click && Snd.click(); });
 })();
 </script>

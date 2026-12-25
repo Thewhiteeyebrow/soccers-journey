@@ -1,87 +1,140 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<script>if(location.search||(location.hash&&location.hash.length>1)){location.replace("map.html"+location.search+location.hash);}</script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Soccer's Journey: three ways in</title>
-<meta name="copyright" content="© 2026 White Sports Ventures. The Five Functions framework and the Soccer's Journey map are the work of Jeremiah White III.">
-<meta name="description" content="Soccer's Journey: a different way of looking at American soccer, a map of the player's journey built on Jeremiah White III's Five Functions system, and a history museum of the game in the United States.">
-<link rel="canonical" href="https://soccersjourney.com/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Soccer's Journey">
-<meta property="og:title" content="Soccer's Journey: three ways in">
-<meta property="og:description" content="A different way of looking at American soccer, the player's journey map, and a history museum of the game in the United States.">
-<meta property="og:url" content="https://soccersjourney.com/">
-<meta property="og:image" content="https://soccersjourney.com/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Soccer's Journey: three ways in">
-<meta name="twitter:description" content="A different way of looking at American soccer, the player's journey map, and a history museum of the game.">
-<meta name="twitter:image" content="https://soccersjourney.com/og.jpg">
-<meta name="theme-color" content="#070b18">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23070b18'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23ffffff' stroke-opacity='.25' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23ffffff'/%3E%3Ccircle cx='47' cy='46' r='8' fill='%23ffd34d'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="/icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#0b0f1d;--bg2:#0d1120;--paper:#f3ead7;--mute:#a9b0c4;--line:rgba(243,234,215,.22);--path:#e2b94f}
-*{box-sizing:border-box}html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--paper);font:400 16px/1.5 "IBM Plex Sans",system-ui,sans-serif}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--path);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+  <meta charset="utf-8">
+  <!-- Old links to the player map use both query parameters and fragments. -->
+  <script>if(location.search||(location.hash&&location.hash.length>1)){location.replace("map.html"+location.search+location.hash);}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soccer’s Journey | One game. Many paths.</title>
+  <meta name="copyright" content="© 2026 White Sports Ventures. The Five Functions framework and the Soccer's Journey map are the work of Jeremiah White III.">
+  <meta name="description" content="Find your place in American soccer. Watch short films by Jeremiah White III, explore the interactive player map, and visit the history museum.">
+  <link rel="canonical" href="https://soccersjourney.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Soccer’s Journey">
+  <meta property="og:title" content="Soccer’s Journey | One game. Many paths.">
+  <meta property="og:description" content="Explore American soccer through short films, an interactive player map, and a history museum.">
+  <meta property="og:url" content="https://soccersjourney.com/">
+  <meta property="og:image" content="https://soccersjourney.com/assets/home/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Soccer’s Journey | One game. Many paths.">
+  <meta name="twitter:description" content="Explore American soccer through short films, an interactive player map, and a history museum.">
+  <meta name="twitter:image" content="https://soccersjourney.com/assets/home/share.jpg">
+  <meta name="theme-color" content="#fffbf1">
+  <link rel="icon" type="image/svg+xml" href="assets/home/ball.svg">
+  <link rel="apple-touch-icon" href="/assets/home/touch-icon.png">
+  <link rel="preload" as="font" href="assets/home/fonts/fraunces.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/home/home.css">
+  <script src="count.js" defer></script>
+  <script src="assets/home/home.js" defer></script>
 </head>
 <body>
-<style>
-#doors{min-height:100%;display:flex;flex-direction:column;padding:clamp(20px,4vw,48px);max-width:1280px;margin:0 auto}
-.k{font:600 12px/1 "IBM Plex Sans",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin:0 0 14px}
-h1{font:700 clamp(34px,5.4vw,64px)/1.02 "Fraunces",Georgia,serif;margin:0 0 14px;letter-spacing:-.01em}
-.lead{max-width:60ch;color:#e4dccb;font-weight:500;font-size:clamp(16px,1.5vw,19px);margin:0 0 clamp(22px,3vw,38px)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;flex:1;min-height:0}
-.door{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(240px,46vh,460px);padding:22px;border:1px solid var(--line);background:var(--bg2) center/cover no-repeat;color:var(--paper);text-decoration:none;text-align:left;font:inherit;cursor:pointer;overflow:hidden;transition:border-color .2s,transform .2s}
-.door::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,15,29,.62) 0%,rgba(11,15,29,.86) 45%,rgba(11,15,29,.98) 100%)}
-.door>*{position:relative}
-.door:hover{border-color:var(--paper);transform:translateY(-2px)}
-.door .n{font:600 13px/1 "IBM Plex Sans",sans-serif;letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px}
-.door h2{font:700 clamp(22px,2.3vw,30px)/1.1 "Fraunces",Georgia,serif;margin:0 0 8px}
-.door p{margin:0 0 14px;color:#f3ead7;font-size:16.5px;font-weight:500;line-height:1.45}
-.door h2,.door p,.door .n,.door .go{text-shadow:0 1px 2px rgba(0,0,0,.9),0 0 14px rgba(11,15,29,.9)}
-.door .go{font-weight:600;font-size:15.5px;border-bottom:1px solid currentColor;align-self:flex-start;padding-bottom:2px}
-.door .tag{position:absolute;top:14px;left:14px;background:var(--bg);border:1px solid var(--line);font:600 11px/1 "IBM Plex Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:6px 8px}
-.d1 .n{color:#8fbdec}.d2 .n{color:#a6d18f}.d3 .n{color:var(--path)}
-.foot{margin-top:18px;color:#c3c8d6;font-size:13px}
-@media (max-width:860px){.grid{grid-template-columns:1fr}.door{min-height:210px;padding-top:54px}}
-</style>
-<main id="doors">
-  <p class="k">Soccer's Journey</p>
-  <h1>Three ways in.</h1>
-  <p class="lead">American soccer is bigger than the ladder most people picture. Pick where you want to start.</p>
-  <div class="grid">
-    <a class="door d1" href="films/" style="background-image:url(img/door1.webp)">
-      <span class="n">Watch · three films</span>
-      <h2>A different way of looking at American soccer</h2>
-      <p>The pyramid, the field, and the 35 million people the pyramid leaves out.</p>
-      <span class="go">Play the film</span>
-    </a>
-    <a class="door d2" href="map.html" style="background-image:url(img/door2.webp)">
-      <span class="n">Explore · your player</span>
-      <h2>The player's journey</h2>
-      <p>Tell the map where your player is. It shows what is around them and where the roads go.</p>
-      <span class="go">Open the map</span>
-    </a>
-    <a class="door d3" href="museum/" style="background-image:url(museum/img/rec-s-1924.webp)">
-      <span class="n">Visit · 1860s to today</span>
-      <h2>The history museum</h2>
-      <p>254 exhibits on one wall: the game's highs and lows beside who was arriving in the country.</p>
-      <span class="go">Walk in</span>
-    </a>
-  </div>
-  <p class="foot">Built on Jeremiah White III's Five Functions model · <a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · © 2026 White Sports Ventures</p>
-</main>
-<script src="count.js"></script><script>sjHit("door");</script>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M3 12h17m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="rays" viewBox="0 0 38 40">
+      <path fill="currentColor" d="M13 1Q15 0 18 2L34 15Q32 17 30 16L12 6Q10 3 13 1M2 19Q3 17 7 18L29 21Q32 23 29 24L4 24Q0 23 2 19M10 35L33 28Q36 28 34 30L14 40Q9 40 10 35"/>
+    </symbol>
+  </svg>
+
+  <header class="masthead">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="Soccer’s Journey home">
+        <img src="assets/home/ball.svg" width="42" height="48" alt=""><span>Soccer’s <em>Journey</em></span>
+      </a>
+      <button hidden class="menu-switch" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 6.5h22M3 14h22M3 21.5h22"/><path d="m5 5 18 18M5 23 23 5"/>
+        </svg>
+      </button>
+      <nav id="main-nav" aria-label="Main">
+        <a href="./" aria-current="page">Home</a>
+        <a href="films/">Films</a>
+        <a href="map.html">Player Map</a>
+        <a href="museum/">History Museum</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="welcome">
+      <img class="landscape" src="assets/home/walk-to-the-field.webp" width="2061" height="763" fetchpriority="high" alt="A young player carrying a soccer ball follows friends down a sunny path to the neighborhood fields.">
+      <div class="wrap">
+        <h1 id="welcome">One game.<br><em>Many <span>paths.<svg viewBox="0 0 298 24" preserveAspectRatio="none" aria-hidden="true">
+          <path fill="currentColor" d="M1 17C37 4 172-6 261 6l-4 1c24 1 41 9 40 10-8-1-26-3-31-2l8 2c-66-6-188-6-265 6l5-3-12 2 4-3-6 1z"/>
+          <path fill="currentColor" d="M66 21Q187 8 283 21 184 12 66 21"/>
+        </svg></span></em></h1>
+        <p>Whether you play, coach, or cheer from the sidelines, find your place in American soccer.</p>
+        <div class="actions">
+          <a class="button primary" href="map.html">Explore the map<svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="button secondary" id="watch" href="films/pyramid-field-everyone/">
+            <svg width="17" height="18" viewBox="0 0 17 18" aria-hidden="true"><path d="M2 2.4c0-1.6 1.2-2.2 2.6-1.4l11 6.6c1.1.7 1.1 2.1 0 2.8L4.6 17c-1.4.8-2.6.2-2.6-1.4Z" fill="currentColor"/></svg>
+            Watch intro<span class="duration">1 min</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="explore wrap" aria-labelledby="explore-title">
+      <h2 id="explore-title">
+        <svg aria-hidden="true"><use href="#rays"/></svg>
+        Three ways to explore
+        <svg aria-hidden="true"><use href="#rays"/></svg>
+      </h2>
+      <div class="destinations">
+        <a class="destination" href="films/">
+          <div class="cover"><img src="img/frame-circle.webp" width="1920" height="1080" alt="The player at the center of the diagram in A circle, not a pyramid."></div>
+          <div class="story">
+            <h3>The Films</h3>
+            <p>A 13-year-old misses the cut. What happens next? These short films explore what keeps us in the game.</p>
+            <span class="more">Watch the films<svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
+          </div>
+        </a>
+        <a class="destination" href="map.html">
+          <div class="cover"><img src="assets/home/map-board.webp" width="1216" height="684" alt="The Field at the center of the interactive Player Map."></div>
+          <div class="story">
+            <h3>The Player Map</h3>
+            <p>Playing for fun, training, or trying out? Tell the map where you are and see where you could go next.</p>
+            <span class="more">Open the map<svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
+          </div>
+        </a>
+        <a class="destination" href="museum/">
+          <div class="cover"><img class="archive-photo" src="museum/img/polo.webp" width="900" height="593" alt="Archival photograph of the Polo Grounds in New York in 1923." title="Polo Grounds, 1923 · Wikimedia Commons"></div>
+          <div class="story">
+            <h3>The History Museum</h3>
+            <p>Meet the people and communities who shaped American soccer in 254 exhibits from the 1860s to today.</p>
+            <span class="more">Visit the museum<svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <p>Based on the <a href="about.html">Five Functions</a> model by Jeremiah&nbsp;White&nbsp;III.</p>
+      <p><a href="privacy.html">Privacy</a><span>© 2026 White Sports Ventures</span></p>
+    </div>
+  </footer>
+
+  <dialog id="film" aria-labelledby="film-title">
+    <div class="film-header">
+      <div>
+        <h2 id="film-title">Pyramid, field, everyone</h2>
+        <p>1 minute · Narrated by Jeremiah White III</p>
+      </div>
+      <form method="dialog"><button class="close" autofocus aria-label="Close film"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></form>
+    </div>
+    <video controls controlslist="nodownload noremoteplayback" disablepictureinpicture playsinline preload="none"
+      aria-labelledby="film-title" src="media/a-different-way.mp4"></video>
+    <p id="film-error" role="status" hidden>The film couldn’t load. You can read the full transcript below.</p>
+    <div class="film-links">
+      <a href="films/pyramid-field-everyone/#transcript">Read transcript</a>
+      <a class="more" href="films/">All films<svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </dialog>
 </body>
 </html>

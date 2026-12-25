@@ -9,9 +9,9 @@
   "iso": "PT1M5S",
   "secs": 65,
   "file": "a-different-way.mp4",
-  "poster": "film-poster.jpg",
-  "w": 1920,
-  "h": 1080,
+  "poster": "frame-everyone.webp",
+  "w": 1280,
+  "h": 720,
   "date": "2026-12-21T12:00:00-05:00",
   "seo": "Pyramid, Field, Everyone: American Soccer in One Minute",
   "desc": "A one-minute film by Jeremiah White III. American soccer is drawn as a pyramid. Five questions for every player show the 35 million people it leaves out.",
@@ -47,11 +47,14 @@
   ],
   "note": {
    "h": "About the number",
-   "html": "<p><b>More than 35 million</b> is an estimate and a floor. It adds about 30 million adults who said they played soccer growing up (PRRI survey, 2016) to 5.5 million children playing now (SFIA, 2025).</p>\n    <p>The figures in the film each stand for many people and the shapes are not drawn to scale. <a href=\"american-soccer-animation.html\">The animated version</a> shows each number with its source and marks it as a published count, a survey, an estimate or a model.</p>"
+   "html": "<p><b>More than 35 million</b> is an estimate and a floor. It adds about 30 million adults who said they played soccer growing up (PRRI survey, 2016) to 5.5 million children playing now (SFIA, 2025).</p>\n    <p>The figures in the film each stand for many people and the shapes are not drawn to scale. <a href=\"/american-soccer-animation.html\">The animated version</a> shows each number with its source and marks it as a published count, a survey, an estimate or a model.</p>"
   },
   "by": "<b>Narrated by Jeremiah White III</b>, former professional player and creator of the Five Functions model. The film has sound, and every word is also shown on screen.",
   "pw": 1280,
-  "ph": 720
+  "ph": 720,
+  "topic": "The game",
+  "summary": "What does a soccer pyramid leave out? Meet the people who make up the game at every level.",
+  "frameTime": 9.8
  },
  {
   "slug": "a-circle-not-a-pyramid",
@@ -63,7 +66,7 @@
   "iso": "PT4M54S",
   "secs": 294,
   "file": "a-circle-not-a-pyramid.mp4",
-  "poster": "film2-poster.jpg",
+  "poster": "frame-circle.webp",
   "w": 1920,
   "h": 1080,
   "date": "2026-12-24T00:05:00-05:00",
@@ -116,8 +119,11 @@
    "html": "<p><b>$1,188 a season</b> is the average a family spent on one child in soccer (Project Play and Utah State University parent survey, 2022). <b>Quits by 11</b> is the average age a child stops playing a sport, across all sports (same survey series, 2019).</p>\n    <p><b>Born early, picked more</b> is the relative age effect (Cobley, Baker, Wattie and McKenna, Sports Medicine, 2009). <b>5.9% of high school boys and 7.9% of high school girls</b> go on to play NCAA soccer (<a href=\"https://www.ncaa.org/about/resources/research/estimated-probability-competing-college-sports\">NCAA</a>, 2024-25 data).</p>\n    <p><b>More than 35 million</b> is the same estimate and floor as in film one. Nobody publishes a count of players who move sideways or back, and the film says so. The shapes are not drawn to scale.</p>"
   },
   "by": "<b>Written and narrated by Jeremiah White III.</b> One kid, followed up the pyramid to thirteen and then redrawn on a circle. The kid is drawn from many players and is not a real person. The film has sound, and every word is also shown on screen.",
-  "pw": 1600,
-  "ph": 900
+  "pw": 1920,
+  "ph": 1080,
+  "topic": "Player development",
+  "summary": "At thirteen, a player misses the cut. What if we kept the camera on that kid?",
+  "frameTime": 100
  },
  {
   "slug": "a-sport-you-grow-old-in",
@@ -129,7 +135,7 @@
   "iso": "PT4M50S",
   "secs": 290,
   "file": "a-sport-you-grow-old-in.mp4",
-  "poster": "film3-poster.jpg",
+  "poster": "frame-lifetime.webp",
   "w": 1280,
   "h": 720,
   "date": "2026-12-24T01:10:00-05:00",
@@ -185,6 +191,9 @@
   },
   "by": "<b>Written and narrated by Jeremiah White III.</b> A painted film about one Saturday parking lot and the people in it. The pictures are illustrations made for the film and the people in them are not real, apart from one painting of the narrator as a player. The film has sound, and every word is also shown on screen.",
   "pw": 1280,
-  "ph": 720
+  "ph": 720,
+  "topic": "Community",
+  "summary": "A referee, a parent, a coach. They share a sideline every Saturday. What would happen if they met?",
+  "frameTime": 1
  }
 ]
