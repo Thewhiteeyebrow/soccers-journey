@@ -48,3 +48,4 @@
 :root body main>footer,:root body>footer:not(.sj-foot){color:#56665f;border-top-color:#deded0}
 :root body .paperToggle{display:none}
 :root body .sj-foot{margin-top:40px}
+:root body #list .post{background:none}
