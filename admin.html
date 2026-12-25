@@ -6,7 +6,6 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Admin · Soccer's Journey</title>
 <link rel="apple-touch-icon" href="/icon.png">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b0f1d;--paper:#eef1ff;--muted:#aeb6d6;--line:rgba(238,241,255,.22);--path:#e2b94f;--bad:#f1b3ba;--good:#9ddba9}
 *{box-sizing:border-box}
@@ -34,8 +33,19 @@ details{margin-top:18px;max-width:560px}summary{cursor:pointer;font-weight:600;f
 .st{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}.st.approved{color:var(--good)}.st.removed{color:var(--bad)}.st.held{color:#ffe49a}
 [hidden]{display:none!important}
 </style>
+<link rel="icon" type="image/svg+xml" href="/assets/home/ball.svg">
+<link rel="stylesheet" href="/assets/journey/site.css">
+<link rel="stylesheet" href="/assets/journey/pages.css">
+<script defer src="/assets/journey/site.js"></script>
 </head>
 <body>
+<header class="sj-head">
+  <div class="sj-width">
+    <a href="/" class="sj-logo"><img src="/assets/home/ball.svg" width="42" height="48" alt=""><span>Soccer’s <em>Journey</em></span></a>
+    <button class="sj-menu" type="button" hidden aria-label="Open menu" aria-controls="sj-links" aria-expanded="false"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h22M3 14h22M3 21h22"/><path d="M5 5l18 18M5 23 23 5"/></svg></button>
+    <nav id="sj-links" aria-label="Main"><a href="/">Home</a><a href="/films/">Films</a><a href="/map.html">Player Map</a><a href="/museum/">History Museum</a><a href="/about.html">About</a></nav>
+  </div>
+</header>
 <main>
   <div class="top"><a href="./">← Soccer's Journey</a><span id="whoami"></span></div>
   <h1>Admin</h1>
@@ -182,5 +192,6 @@ $("#f-pw").addEventListener("submit", async e => { e.preventDefault(); say("#m-p
 
 show(); if(S) api("me").then(load).catch(() => {});
 </script>
+<footer class="sj-foot"><div class="sj-width"><span>Based on the <a href="/about.html">Five Functions</a> model by Jeremiah&nbsp;White&nbsp;III.</span><span><a href="/privacy.html">Privacy</a> &nbsp; &nbsp; © 2026 White Sports Ventures</span></div></footer>
 </body>
 </html>

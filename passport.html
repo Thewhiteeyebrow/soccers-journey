@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Passport · Soccer's Journey</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,500,50,0;9..144,600,50,0&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0d1120;--panel:#10152a;--ink:#f3f5fb;--muted:#9aa3c4;--gold:#e2b94f;--green:#8fc38a;--red:#e38a8a;--line:rgba(255,255,255,.12);--font:"IBM Plex Sans",system-ui,sans-serif;--head:"Fraunces",Georgia,serif}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
@@ -43,10 +42,20 @@ body.paper .cell p,body.paper .cell li{color:#2a2f45}body.paper .ed,body.paper .
 body.paper .grade,body.paper .ppg{color:#5b6278;border-color:rgba(0,0,0,.15)}body.paper .grade.att{color:#8a6a10}body.paper .grade.sig{color:#2f7a35}body.paper .grade.plat{color:#1d3a8a}
 .paperToggle{cursor:pointer;text-decoration:underline}
 </style>
+<link rel="icon" type="image/svg+xml" href="/assets/home/ball.svg">
+<link rel="stylesheet" href="/assets/journey/site.css">
+<link rel="stylesheet" href="/assets/journey/pages.css">
+<script defer src="/assets/journey/site.js"></script>
 </head>
 <body>
+<header class="sj-head">
+  <div class="sj-width">
+    <a href="/" class="sj-logo"><img src="/assets/home/ball.svg" width="42" height="48" alt=""><span>Soccer’s <em>Journey</em></span></a>
+    <button class="sj-menu" type="button" hidden aria-label="Open menu" aria-controls="sj-links" aria-expanded="false"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h22M3 14h22M3 21h22"/><path d="M5 5l18 18M5 23 23 5"/></svg></button>
+    <nav id="sj-links" aria-label="Main"><a href="/">Home</a><a href="/films/">Films</a><a href="/map.html">Player Map</a><a href="/museum/">History Museum</a><a href="/about.html">About</a></nav>
+  </div>
+</header>
 <main>
-  <a href="map.html" style="font-size:13px">← Back to the map</a>
   <div class="k" style="margin-top:14px">Soccer's Journey · The Passport</div>
   <h1>A record of where you went and what you did, confirmed by the people who were there.</h1>
   <p class="lead">Youth soccer has no memory. Every tryout starts from zero. The passport is the player's own record, kept by the player, confirmed by others, readable by anyone they choose.</p>
@@ -164,9 +173,8 @@ body.paper .grade,body.paper .ppg{color:#5b6278;border-color:rgba(0,0,0,.15)}bod
       <div class="rule"><b>The trait groupings</b><span>The six traits above are a first cut. They should be yours, in your words, and tied to the Five Functions language.</span></div>
     </div>
   </section>
-
-  <footer><a class="paperToggle" href="#">Paper</a> · © 2026 White Sports Ventures · Soccer's Journey · <a href="privacy.html">Privacy</a></footer>
 </main>
 <script>(function(){var k="sj.paper";function ap(on){document.body.classList.toggle("paper",on);document.querySelectorAll(".paperToggle").forEach(function(t){t.textContent=on?"Ink":"Paper"});}ap(localStorage.getItem(k)==="1");document.addEventListener("click",function(e){var t=e.target.closest(".paperToggle");if(!t)return;e.preventDefault();var on=!document.body.classList.contains("paper");localStorage.setItem(k,on?"1":"0");ap(on);});})();</script>
+<footer class="sj-foot"><div class="sj-width"><span>Based on the <a href="/about.html">Five Functions</a> model by Jeremiah&nbsp;White&nbsp;III.</span><span><a href="/privacy.html">Privacy</a> &nbsp; &nbsp; © 2026 White Sports Ventures</span></div></footer>
 </body>
 </html>

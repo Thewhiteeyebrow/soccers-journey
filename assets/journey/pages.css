@@ -1,0 +1,50 @@
+/* Cream, green and gold for the smaller pages (privacy, forum, passport, shared passport, stamp check, moderation, admin).
+   Loaded after each page's own styles. Selectors start with :root body so they also win over the old body.paper rules. */
+:root body{--bg:#fffbf1;--ink:#112f29;--paper:#112f29;--muted:#56665f;--gold:#f6b637;--path:#0f5943;--cross:#a8434f;--green:#167450;--red:#b3372f;--good:#167450;--bad:#b3372f;
+  --line:#deded0;--panel:#fff;--font:"DM Sans",system-ui,sans-serif;--head:Fraunces,Georgia,serif;
+  background:#fffbf1;color:#112f29;font-family:"DM Sans",system-ui,sans-serif;font-weight:450}
+:root{background:#fffbf1}
+:root body main{padding-top:34px}
+:root body :is(h1,h2,h3){font-family:Fraunces,Georgia,serif;font-weight:660;letter-spacing:-.025em;color:#112f29;font-variation-settings:normal}
+:root body main a{color:#0f5943;font-weight:600;text-underline-offset:.18em}
+:root body main a:hover{color:#167450}
+:root body :is(p,li,td){color:#354640}
+:root body :is(.k,.eye){color:#0f5943;font-weight:770;letter-spacing:.13em}
+:root body .eye[style*="gold"]{color:#0f5943!important}
+:root body .ed{color:#56665f}
+:root body :is(.big,.lead,.seed,.vh,.t){color:#112f29}
+:root body :is(.big,.lead){border-left-color:#f6b637}
+:root body .seed{border-left-color:#a8434f}
+:root body :is(td:first-child,.pair .b,.rule b,.cell h3,.thr b){color:#112f29}
+:root body :is(.cell p,.cell li,.vr){color:#354640}
+:root body .pair .ar{color:#0f5943}
+:root body .not b{color:#b3372f}
+:root body :is(.cell,.card,.box,.tile,.post,.thr){background:#fff;border-color:#deded0}
+:root body .post.reply,:root body .st:first-child{background:none}
+:root body .thr{color:#112f29}
+:root body .thr.on{border-color:#a8434f;background:#fbeeee}
+:root body .rules{background:#fbf1ee;border-color:#e3bcc0}
+:root body .tile.h{border-color:#f6b637;background:#fff8e6}
+:root body form.w{background:#fff8e6;border-color:#deded0}
+:root body :is(textarea,input:not([type=range]):not([type=checkbox])){background:#fff;color:#112f29;border-color:#c9cdbd}
+:root body :is(textarea,input)::placeholder{color:#7b877f}
+:root body :is(.btn,.btn.sm){background:#fff;color:#112f29;border:1px solid #c9cdbd;border-radius:100px;font-family:"DM Sans",system-ui,sans-serif;font-weight:700;text-transform:none;letter-spacing:0;font-size:14px;padding:11px 18px;min-height:44px}
+:root body .btn.sm{padding:7px 13px;min-height:36px;font-size:13px}
+:root body .btn:hover{border-color:#0f5943}
+:root body :is(.btn.primary,.btn.ok,.btn.go,#go.btn){background:#0f5943;color:#fff;border-color:#0f5943}
+:root body :is(.btn.primary,.btn.ok,.btn.go,#go.btn):hover{background:#083f2f}
+:root body .btn.no{color:#b3372f;border-color:#e0aaa5}
+:root body .post .act button{color:#0f5943}
+:root body .note{color:#56665f}:root body :is(.note.bad,#msg,.msg){color:#b3372f}:root body :is(.note.good,.msg.ok){color:#167450}
+:root body .grade{color:#56665f;border-color:#c9cdbd;background:#fff}
+:root body .grade.plat{color:#1d4f8a;border-color:#a9c0dc}:root body .grade.att{color:#8a5a00;border-color:#e8c877}:root body .grade.sig{color:#167450;border-color:#9ccdb4}
+:root body .st.approved{color:#167450}:root body .st.removed{color:#b3372f}:root body .st.held{color:#8a5a00}
+:root body .post .thr{color:#a8434f;background:none;border:0}
+:root body .fun :is(th,td){border-bottom-color:#deded0}
+:root body .cover{background:linear-gradient(160deg,#fff7e0,#fdeec4);border-color:#f0cf7c}
+:root body .ic{background:#eef5ee;color:#0f5943;border-color:#cfe0d2}
+:root body .trail{background:#112f29;border-color:#deded0}
+:root body :is(a,button,input,textarea,summary):focus-visible{outline:3px solid #1f6feb;outline-offset:3px}
+:root body main>footer,:root body>footer:not(.sj-foot){color:#56665f;border-top-color:#deded0}
+:root body .paperToggle{display:none}
+:root body .sj-foot{margin-top:40px}

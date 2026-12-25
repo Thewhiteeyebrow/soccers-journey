@@ -5,7 +5,6 @@
 <title>Moderation · The Crossroads</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="icon.png">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,600,50,0&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0d1120;--ink:#f3f5fb;--muted:#9aa3c4;--gold:#e2b94f;--cross:#c9606c;--line:rgba(255,255,255,.12);--font:"IBM Plex Sans",system-ui,sans-serif;--head:"Fraunces",Georgia,serif}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font)}
@@ -22,10 +21,20 @@ p{line-height:1.5;font-size:14.5px}.muted{color:var(--muted)}
 #msg{color:#f1b3ba}
 .fun{border-collapse:collapse;font-size:13px;margin-top:8px}.fun th,.fun td{padding:5px 10px;border-bottom:1px solid rgba(255,255,255,.1);text-align:right}.fun th:first-child,.fun td:first-child{text-align:left}
 </style>
+<link rel="icon" type="image/svg+xml" href="/assets/home/ball.svg">
+<link rel="stylesheet" href="/assets/journey/site.css">
+<link rel="stylesheet" href="/assets/journey/pages.css">
+<script defer src="/assets/journey/site.js"></script>
 </head>
 <body>
+<header class="sj-head">
+  <div class="sj-width">
+    <a href="/" class="sj-logo"><img src="/assets/home/ball.svg" width="42" height="48" alt=""><span>Soccer’s <em>Journey</em></span></a>
+    <button class="sj-menu" type="button" hidden aria-label="Open menu" aria-controls="sj-links" aria-expanded="false"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h22M3 14h22M3 21h22"/><path d="M5 5l18 18M5 23 23 5"/></svg></button>
+    <nav id="sj-links" aria-label="Main"><a href="/">Home</a><a href="/films/">Films</a><a href="/map.html">Player Map</a><a href="/museum/">History Museum</a><a href="/about.html">About</a></nav>
+  </div>
+</header>
 <main>
-  <a href="map.html" style="font-size:13px;color:#dfe5ff">← Back to the map</a>
   <h1>The Crossroads · moderation</h1>
   <p class="muted" id="who">Checking your passport…</p>
   <p id="msg"></p>
@@ -68,5 +77,6 @@ async function loadFunnel(){ try{ const ts = Date.now(); const s = await sign(`c
 async function loadRecent(){ try{ const r = await mod("recent"); $("#recent").innerHTML = r.length ? r.map(x => `<div class="post"><div class="who"><span class="thr">${T[x.thread]||x.thread}</span> · ${esc(x.handle)} · ${esc(x.at)} <span class="st ${x.status}">${x.status}</span></div><div class="body">${esc(x.body)}</div></div>`).join("") : `<p class="muted">No posts yet.</p>`; }catch(e){} }
 load(); loadFunnel();
 </script>
+<footer class="sj-foot"><div class="sj-width"><span>Based on the <a href="/about.html">Five Functions</a> model by Jeremiah&nbsp;White&nbsp;III.</span><span><a href="/privacy.html">Privacy</a> &nbsp; &nbsp; © 2026 White Sports Ventures</span></div></footer>
 </body>
 </html>
