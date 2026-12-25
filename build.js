@@ -175,7 +175,7 @@ const WALL_P = '<p class="sj-title">History <em>Museum</em></p>';
 page(path.join(MUS, "index.html"), { title: INDEX_TITLE, desc: INDEX_DESC, url: "/museum/", type: "website", wallTitle: WALL_H1, body: indexBody(),
   ld: [WEBSITE, crumbs([[SITE_NAME, "/"], ["The Museum", "/museum/"]])] });
 
-const PD = {}, PT = {}, urls = ["/", "/map.html", "/about.html", "/museum/"];
+const PD = {}, PT = {}, urls = ["/", "/map.html", "/about.html", "/rate.html", "/museum/"];
 films.generate();
 for (const d of DECADES) {
   const title = decadeTitle(d), desc = decadeDesc(d), url = decPath(d), first = EV.filter(e => decOf(e) === d).map(imageOf).find(Boolean);
