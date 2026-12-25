@@ -243,6 +243,8 @@ video { display: block; width: 100%; background: #090e14; aspect-ratio: 16/9; ma
 }
 @media (max-width: 1020px) {
   .header-inner { flex-wrap: wrap; min-height: 68px; }
+  .js .menu-switch[hidden] { display: grid !important; }
+  .js .menu-switch[hidden] + #main-nav { display: none; }
   .brand { font-size: 1.45rem; }
   .menu-switch { margin-right: -6px; }
   .menu-switch[aria-expanded="false"] path:last-child,
@@ -291,3 +293,11 @@ video { display: block; width: 100%; background: #090e14; aspect-ratio: 16/9; ma
   *, *::before, *::after { transition: none !important; }
   a:hover .arrow, .destination:hover, .destination:hover img, .button:active { transform: none; }
 }
+
+/* smooth page changes: one background everywhere, a short cross-fade, the header holds still */
+html{background:#fffbf1}
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s;animation-timing-function:ease-out}
+::view-transition-group(sj-head){animation-duration:0s}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+.masthead{view-transition-name:sj-head}

@@ -54,6 +54,8 @@
 }
 @media(max-width:1020px){
  .sj-head .sj-width{min-height:68px;flex-wrap:wrap}
+ .js .sj-head .sj-menu[hidden]{display:grid!important}
+ .js .sj-menu[hidden]+#sj-links{display:none}
  #sj-links{width:100%;flex-direction:column;align-items:stretch;gap:0;padding-block:5px 16px}
  .sj-menu:not([hidden])+#sj-links{position:absolute;left:0;top:100%;padding-inline:5%;background:var(--cream);box-shadow:0 14px 15px #102e261a}
  .sj-menu[aria-expanded=false]:not([hidden])+#sj-links{display:none}
@@ -71,3 +73,12 @@
 }
 @media(max-width:360px){.sj-head a.sj-logo{font-size:1.3rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* smooth page changes: one background everywhere, a short cross-fade, the header holds still */
+html{background:#fffbf1}
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s;animation-timing-function:ease-out}
+::view-transition-group(sj-head){animation-duration:0s}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+.sj-head{view-transition-name:sj-head}
+.js #static{display:none}

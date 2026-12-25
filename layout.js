@@ -8,7 +8,10 @@ const header = current => `<header class="sj-head">
   </div>
 </header>`;
 const footer = `<footer class="sj-foot"><div class="sj-width"><span>Based on the <a href="/about.html">Five Functions</a> model by Jeremiah&nbsp;White&nbsp;III.</span><span><a href="/privacy.html">Privacy</a> &nbsp; &nbsp; © 2026 White Sports Ventures</span></div></footer>`;
-const head = `<link rel="icon" type="image/svg+xml" href="/assets/home/ball.svg">
+const head = `<script>document.documentElement.classList.add("js")</script>
+<link rel="preload" as="font" href="/assets/home/fonts/fraunces.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="/assets/home/fonts/dm-sans.woff2" type="font/woff2" crossorigin>
+<link rel="icon" type="image/svg+xml" href="/assets/home/ball.svg">
 <link rel="stylesheet" href="/assets/journey/site.css">
 <script defer src="/assets/journey/site.js"></script>`;
 module.exports={head,header,footer};

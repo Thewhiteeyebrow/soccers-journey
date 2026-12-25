@@ -22,6 +22,9 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The 2000s in American soccer","description":"A quarterfinal, three million registered children, and two women's leagues launched and lost.","url":"https://soccersjourney.com/museum/2000s/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Soccer's Journey","url":"https://soccersjourney.com/"},"image":"https://soccersjourney.com/museum/img/rec-r-2004.webp"}</script>
 <link rel="apple-touch-icon" href="/assets/home/touch-icon.png">
 <link rel="stylesheet" href="/museum/museum.css">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preload" as="font" href="/assets/home/fonts/fraunces.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="/assets/home/fonts/dm-sans.woff2" type="font/woff2" crossorigin>
 <link rel="icon" type="image/svg+xml" href="/assets/home/ball.svg">
 <link rel="stylesheet" href="/assets/journey/site.css">
 <script defer src="/assets/journey/site.js"></script>
@@ -51,10 +54,10 @@
     <button type="button" id="show-wall" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h16M2 10h16M2 16h16M5 2v4M15 8v4M8 14v4"/></svg>Timeline</button>
    </div>
    <label class="sj-search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search-wall" type="search" placeholder="Search exhibits" aria-label="Search exhibits"></label>
-   <button type="button" id="filters" aria-expanded="false" aria-controls="bar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6h16M2 14h16M6 3v6M14 11v6"/></svg>Filters</button>
+   <button type="button" id="filters" aria-expanded="true" aria-controls="bar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6h16M2 14h16M6 3v6M14 11v6"/></svg>Filters</button>
    <button type="button" id="srcbtn">Sources</button>
  </div>
- <nav id="bar" aria-label="Filter the collection" hidden>
+ <nav id="bar" aria-label="Filter the collection">
   <div class="grp" id="tracks"></div>
   <div class="grp"><label for="thread">Topic</label><select id="thread"><option value="">All topics</option></select></div>
   <div class="grp"><label for="tag">Show</label><select id="tag"><option value="">Everyone</option></select></div>

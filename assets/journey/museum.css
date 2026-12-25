@@ -101,3 +101,13 @@ body:has(#reader[open]){overflow:hidden}
 }
 @media(max-width:540px){#collection{grid-template-columns:1fr}.frame{aspect-ratio:1.85}.ex-label{margin-top:11px}}
 @media(max-width:365px){.museum-toolbar .view-mode button{padding-inline:8px;font-size:.85rem}.museum-toolbar button{padding-inline:12px}.museum-toolbar #srcbtn{font-size:.86rem}}
+#tracks:empty{min-height:40px}
+@media(max-width:720px){#tracks:empty{min-height:128px}}
+@media(max-width:720px){
+ #bar{padding:12px;gap:8px 10px}
+ #bar #tracks{gap:6px}
+ #bar #tracks button{font-size:.82rem;padding:7px 10px}
+ #bar .grp:has(select){width:calc(50% - 5px);flex-direction:column;align-items:stretch;gap:3px}
+ #bar .grp:has(select) select{width:100%}
+ #tracks:empty{min-height:78px}
+}
