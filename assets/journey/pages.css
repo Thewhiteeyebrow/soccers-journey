@@ -49,3 +49,4 @@
 :root body .paperToggle{display:none}
 :root body .sj-foot{margin-top:40px}
 :root body #list .post{background:none}
+:root body main a.btn{text-decoration:none}:root body main a.btn.primary{color:#fff}
