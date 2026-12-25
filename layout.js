@@ -1,5 +1,5 @@
 // Static site chrome for generated pages. Keep navigation available without JS.
-const navigation = [['Home', '/'], ['Films', '/films/'], ['Player Map','/map.html'], ['History Museum','/museum/'], ['About','/about.html']];
+const navigation = [['Home', '/'], ['Films', '/films/'], ['Player Map','/map.html'], ['History Museum','/museum/'], ['Forum','/forum.html'], ['Passport','/passport.html'], ['About','/about.html']];
 const header = current => `<header class="sj-head">
   <div class="sj-width">
     <a href="/" class="sj-logo"><img src="/assets/home/ball.svg" width="42" height="48" alt=""><span>Soccer’s <em>Journey</em></span></a>

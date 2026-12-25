@@ -3,7 +3,7 @@
 
   const header = document.querySelector(".masthead");
   const toggle = header.querySelector(".menu-switch");
-  const compact = matchMedia("(max-width: 800px)");
+  const compact = matchMedia("(max-width: 1020px)");
 
   function setMenu(open) {
     toggle.setAttribute("aria-expanded", String(open));

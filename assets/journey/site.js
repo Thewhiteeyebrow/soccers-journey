@@ -1,7 +1,7 @@
 (() => {
   const header = document.querySelector('.sj-head');
   const menu = header.querySelector('.sj-menu');
-  const small = matchMedia('(max-width:800px)');
+  const small = matchMedia('(max-width:1020px)');
   const set = open => {
     menu.setAttribute('aria-expanded', String(open));
     menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');

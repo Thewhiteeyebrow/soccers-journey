@@ -46,16 +46,16 @@ footer{text-align:center;font-size:11.5px;color:var(--muted);padding:20px;border
   <div class="sj-width">
     <a href="/" class="sj-logo"><img src="/assets/home/ball.svg" width="42" height="48" alt=""><span>Soccer’s <em>Journey</em></span></a>
     <button class="sj-menu" type="button" hidden aria-label="Open menu" aria-controls="sj-links" aria-expanded="false"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h22M3 14h22M3 21h22"/><path d="M5 5l18 18M5 23 23 5"/></svg></button>
-    <nav id="sj-links" aria-label="Main"><a href="/">Home</a><a href="/films/">Films</a><a href="/map.html">Player Map</a><a href="/museum/">History Museum</a><a href="/about.html">About</a></nav>
+    <nav id="sj-links" aria-label="Main"><a href="/">Home</a><a href="/films/">Films</a><a href="/map.html">Player Map</a><a href="/museum/">History Museum</a><a href="/forum.html" aria-current="page">Forum</a><a href="/passport.html">Passport</a><a href="/about.html">About</a></nav>
   </div>
 </header>
 <main>
   <div class="eye" style="margin-top:16px">The Crossroads · When the field says no</div>
   <h1>Five ways a player stops. Roads out of each.</h1>
-  <p class="ed">A forum for families. Anonymous, signed by your passport, read before it is posted.</p>
+  <p class="ed">A forum for families. Share what happened and what you did next. Signed by your passport, checked before it is posted.</p>
 
-  <div class="rules"><b>Keep it on the map.</b>
-    <p style="margin:0">No names, no clubs, no schools, no towns with ages, no links, no contact details. Say "my club" and "our coach". Every post is read by a person before it appears. You need a passport to post; you do not need one to read.</p>
+  <div class="rules"><b>Stories only. Kids read this.</b>
+    <p style="margin:0">No foul language. No racism or slurs. No attacks or blame on any person, club or group. No names, no clubs, no schools, no towns with ages, no links, no contact details. Say "my club" and "our coach". Every post is checked by an AI filter against these rules before it appears, and a post that breaks them is refused. Anything that slips through can be removed. You need a passport to post; you do not need one to read.</p>
   </div>
 
   <div class="threads" id="threads"></div>
@@ -114,7 +114,7 @@ $("#write").onsubmit = async e => {
   $("#send").disabled = true; st.textContent = "Reading your post…";
   try{ const ts = Date.now(); const bh = await sha(body); const s = await sign(`forum|post|${cur}|${replyTo||""}|${ts}|${bh}`); if(!s) throw new Error("no passport");
     await call("post", { thread: cur, parent: replyTo || "", body, ts, number: s.number, sig: s.sig });
-    st.className = "note good"; st.textContent = "Held for a person to read. It appears on the road once approved, usually within a day."; $("#body").value = ""; $("#cancelReply").click();
+    st.className = "note good"; st.textContent = "Posted. It is on the road now."; $("#body").value = ""; $("#cancelReply").click(); load();
   }catch(e){ st.className = "note bad"; st.textContent = e.why || (e.status === 429 ? "That is enough posts for today. Come back tomorrow." : "It did not go through. " + e.message); }
   finally{ $("#send").disabled = false; }
 };

@@ -1039,7 +1039,7 @@ body.paper #dec .dwarn,body.paper #dec .dchip{background:#fff;color:#15192b}body
   <div class="sj-width">
     <a href="/" class="sj-logo"><img src="/assets/home/ball.svg" width="42" height="48" alt=""><span>Soccer’s <em>Journey</em></span></a>
     <button class="sj-menu" type="button" hidden aria-label="Open menu" aria-controls="sj-links" aria-expanded="false"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h22M3 14h22M3 21h22"/><path d="M5 5l18 18M5 23 23 5"/></svg></button>
-    <nav id="sj-links" aria-label="Main"><a href="/">Home</a><a href="/films/">Films</a><a href="/map.html" aria-current="page">Player Map</a><a href="/museum/">History Museum</a><a href="/about.html">About</a></nav>
+    <nav id="sj-links" aria-label="Main"><a href="/">Home</a><a href="/films/">Films</a><a href="/map.html" aria-current="page">Player Map</a><a href="/museum/">History Museum</a><a href="/forum.html">Forum</a><a href="/passport.html">Passport</a><a href="/about.html">About</a></nav>
   </div>
 </header>
       <main>
@@ -3280,7 +3280,7 @@ async function recordJourney(a, pos){ try{ const t = await sjCall("sj_journey", 
       html += `<p class="ppm" style="margin:10px 0 0">Where you've been on this map, season by season. You press the stamps, your phone signs them, and the public record keeps their fingerprints. A club can confirm them later, and the passport always shows which is which.</p>`;
       html += `<div class="pplegend"><span class="ppg self">You said it</span><span class="ppg email">Club confirmed by email</span><span class="ppg person">Club confirmed in person</span></div>`;
       html += pp.stamps.length ? `<div class="pplist">${pp.stamps.slice().reverse().map((s,i) => `<div class="ppitem" data-i="${pp.stamps.length-1-i}"><span class="ppst ${s.grade}">${ICON[s.kind] || ICON.place}</span><div><b>${s.claim}</b><span>${s.season} · ${GRADE[s.grade]}${s.visibility === "private" ? " · private" : ""}${s.synced === "rejected" ? " · not recorded" : ""}</span></div><span class="ppmore">›</span></div>`).join("")}</div>` : `<p class="ppm">No stamps yet. Open any place on the map and answer the question at the bottom of its card.</p>`;
-      html += `<div class="pprow" style="margin-top:14px"><button class="ppb" data-pp="share">Share a link</button><button class="ppb" data-pp="recovery">Recovery code</button><a class="ppb ghost" href="passport.html">What a passport is for</a></div>`;
+      html += `<div class="pprow" style="margin-top:14px"><button class="ppb" data-pp="share">Share a link</button><button class="ppb" data-pp="recovery">Recovery code</button><a class="ppb" href="passport.html#mine">Download passport</a><a class="ppb ghost" href="passport.html">What a passport is for</a></div>`;
       html += `<div id="ppextra"></div>`;
     } else {
       html += `<div class="ppcover empty"><div class="ppcrest">${CREST}</div><div class="pped">No passport yet</div><div class="ppm" style="margin-top:6px">Put yourself on the map and it issues one. Or open any place and answer the question at the bottom of its card.</div><div class="pprow"><button class="ppb ghost" data-pp="restore">Restore a passport</button></div></div><div id="ppextra"></div>`;

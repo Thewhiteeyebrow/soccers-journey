@@ -52,13 +52,24 @@ body.paper .grade,body.paper .ppg{color:#5b6278;border-color:rgba(0,0,0,.15)}bod
   <div class="sj-width">
     <a href="/" class="sj-logo"><img src="/assets/home/ball.svg" width="42" height="48" alt=""><span>Soccer’s <em>Journey</em></span></a>
     <button class="sj-menu" type="button" hidden aria-label="Open menu" aria-controls="sj-links" aria-expanded="false"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h22M3 14h22M3 21h22"/><path d="M5 5l18 18M5 23 23 5"/></svg></button>
-    <nav id="sj-links" aria-label="Main"><a href="/">Home</a><a href="/films/">Films</a><a href="/map.html">Player Map</a><a href="/museum/">History Museum</a><a href="/about.html">About</a></nav>
+    <nav id="sj-links" aria-label="Main"><a href="/">Home</a><a href="/films/">Films</a><a href="/map.html">Player Map</a><a href="/museum/">History Museum</a><a href="/forum.html">Forum</a><a href="/passport.html" aria-current="page">Passport</a><a href="/about.html">About</a></nav>
   </div>
 </header>
 <main>
   <div class="k" style="margin-top:14px">Soccer's Journey · The Passport</div>
   <h1>A record of where you went and what you did, confirmed by the people who were there.</h1>
   <p class="lead">Youth soccer has no memory. Every tryout starts from zero. The passport is the player's own record, kept by the player, confirmed by others, readable by anyone they choose.</p>
+
+  <section class="sec" id="mine" style="margin-top:30px">
+    <div class="k">Your passport</div>
+    <div class="cell" id="mineBox">
+      <h3 id="mineH">Checking this device…</h3>
+      <p id="mineP"></p>
+      <div id="mineCard" hidden style="margin-top:14px"><img id="mineImg" alt="" style="display:block;width:100%;max-width:300px;border-radius:14px;border:1px solid #deded0"></div>
+      <div id="mineAct" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"></div>
+      <p class="m" id="mineNote"></p>
+    </div>
+  </section>
 
   <section class="sec">
     <div class="k">1 · The function</div>
@@ -163,18 +174,59 @@ body.paper .grade,body.paper .ppg{color:#5b6278;border-color:rgba(0,0,0,.15)}bod
       <div class="cell not"><b>Not a reference letter.</b> It replaces "trust me" with "check it". The reader still does the judging.</div>
     </div>
   </section>
-
-  <section class="sec">
-    <div class="k">10 · Open questions for Jeremiah</div>
-    <div class="cell" style="padding:4px 16px">
-      <div class="rule"><b>Off-field entries</b><span>Soccer-born passport that accepts school, job and service stamps, or a general credential system? I'd keep it soccer-first with one "off the field" category. Going general makes it everyone's problem and nobody's product.</span></div>
-      <div class="rule"><b>Games played</b><span>Counting games needs the coach to confirm per game or per season. Per season is realistic. Per game is not, outside the products we own.</span></div>
-      <div class="rule"><b>Product confirmations</b><span>FootyEye and Futbol Island can sign stamps automatically. Which other products get a signing key, and on what terms?</span></div>
-      <div class="rule"><b>The trait groupings</b><span>The six traits above are a first cut. They should be yours, in your words, and tied to the Five Functions language.</span></div>
-    </div>
-  </section>
 </main>
 <script>(function(){var k="sj.paper";function ap(on){document.body.classList.toggle("paper",on);document.querySelectorAll(".paperToggle").forEach(function(t){t.textContent=on?"Ink":"Paper"});}ap(localStorage.getItem(k)==="1");document.addEventListener("click",function(e){var t=e.target.closest(".paperToggle");if(!t)return;e.preventDefault();var on=!document.body.classList.contains("paper");localStorage.setItem(k,on?"1":"0");ap(on);});})();</script>
+<script>
+/* The passport card: a picture of the passport kept on this device, made on this device. It never shows the passport number or private stamps, and nothing is sent anywhere. */
+(function(){
+  var $=function(i){return document.getElementById(i)}, pp=null;
+  try{ pp=JSON.parse(localStorage.getItem("sj.pp"))||null }catch(e){}
+  var H=$("mineH"),P=$("mineP"),A=$("mineAct"),N=$("mineNote");
+  if(!pp||!Array.isArray(pp.stamps)){ H.textContent="No passport on this device yet"; P.textContent="Put yourself on the map and it issues one. No email, no account."; A.innerHTML='<a class="btn primary" href="/map.html#passport">Open the map</a>'; return; }
+  var GRADE={self:"You said it",product:"Product confirmed",email:"Confirmed by email",person:"Confirmed in person"};
+  var shown=pp.stamps.filter(function(s){return s&&s.visibility!=="private"}), hidden=pp.stamps.length-shown.length;
+  H.textContent="Your passport is on this device"; P.textContent=pp.stamps.length+" stamp"+(pp.stamps.length===1?"":"s")+(pp.issued?" · issued "+pp.issued:"")+". Save it as a picture to keep on your phone or show a coach.";
+  N.textContent="The picture leaves out your passport number and any stamp you marked private. It is a copy to carry. The passport itself stays on this device.";
+  function fit(c,t,w){ if(c.measureText(t).width<=w) return t; while(t.length>1&&c.measureText(t+"…").width>w) t=t.slice(0,-1); return t+"…"; }
+  function draw(){
+    var W=1080,HH=1920,cv=document.createElement("canvas"); cv.width=W; cv.height=HH; var c=cv.getContext("2d");
+    c.fillStyle="#fffbf1"; c.fillRect(0,0,W,HH);
+    c.fillStyle="#0f5943"; c.fillRect(0,0,W,520);
+    c.fillStyle="#f6b637"; c.fillRect(0,520,W,14);
+    c.textBaseline="alphabetic"; c.fillStyle="#fffbf1";
+    c.font="700 34px 'DM Sans',sans-serif"; c.fillText("SOCCER’S JOURNEY",84,150);
+    c.font="660 124px Fraunces,Georgia,serif"; c.fillText("Passport",80,300);
+    c.font="500 40px 'DM Sans',sans-serif"; c.fillStyle="#d6e7dc";
+    c.fillText((pp.issued?"Issued "+pp.issued+"  ·  ":"")+pp.stamps.length+" stamp"+(pp.stamps.length===1?"":"s"),84,380);
+    c.fillText("A record kept by the player",84,440);
+    c.beginPath(); c.arc(W-170,210,84,0,7); c.strokeStyle="#f6b637"; c.lineWidth=8; c.stroke();
+    c.beginPath(); c.arc(W-170,210,30,0,7); c.fillStyle="#f6b637"; c.fill();
+    var y=640, list=shown.slice().reverse().slice(0,8);
+    c.fillStyle="#0f5943"; c.font="700 30px 'DM Sans',sans-serif"; c.fillText(list.length?"WHERE I’VE BEEN":"NO STAMPS TO SHOW YET",84,y); y+=40;
+    list.forEach(function(s){
+      c.strokeStyle="#deded0"; c.lineWidth=2; c.beginPath(); c.moveTo(84,y); c.lineTo(W-84,y); c.stroke();
+      c.fillStyle="#112f29"; c.font="640 46px Fraunces,Georgia,serif"; c.fillText(fit(c,String(s.claim||"A stamp"),W-168),84,y+70);
+      c.fillStyle="#56665f"; c.font="500 32px 'DM Sans',sans-serif"; c.fillText(fit(c,[s.season,GRADE[s.grade]||""].filter(Boolean).join("  ·  "),W-168),84,y+118);
+      y+=140;
+    });
+    var more=shown.length-list.length; c.fillStyle="#56665f"; c.font="500 30px 'DM Sans',sans-serif";
+    if(more>0||hidden>0) c.fillText([more>0?"+ "+more+" more":"",hidden>0?hidden+" private, not shown":""].filter(Boolean).join("  ·  "),84,y+50);
+    c.fillStyle="#112f29"; c.font="700 34px 'DM Sans',sans-serif"; c.fillText("soccersjourney.com",84,HH-136);
+    c.fillStyle="#56665f"; c.font="500 28px 'DM Sans',sans-serif"; c.fillText("Stamps can be checked at soccersjourney.com/check.html",84,HH-84);
+    return cv;
+  }
+  function ready(){ return (document.fonts&&document.fonts.load)?Promise.all([document.fonts.load("660 124px Fraunces"),document.fonts.load("500 40px 'DM Sans'")]).catch(function(){}):Promise.resolve(); }
+  ready().then(function(){
+    var cv=draw(); $("mineImg").src=cv.toDataURL("image/png"); $("mineImg").alt="Your passport card with "+shown.length+" stamps shown"; $("mineCard").hidden=false;
+    A.innerHTML='<button class="btn primary" id="mineDl" type="button">Download passport</button><a class="btn" href="/map.html#passport">Open it on the map</a>';
+    $("mineDl").onclick=function(){ cv.toBlob(function(b){
+      var f=null; try{ f=new File([b],"soccers-journey-passport.png",{type:"image/png"}) }catch(e){}
+      if(f&&navigator.canShare&&navigator.canShare({files:[f]})&&/Mobi|Android|iPhone|iPad/.test(navigator.userAgent)){ navigator.share({files:[f],title:"My Soccer's Journey passport"}).catch(function(){}); return; }
+      var u=URL.createObjectURL(b),a=document.createElement("a"); a.href=u; a.download="soccers-journey-passport.png"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){URL.revokeObjectURL(u)},4000);
+    },"image/png"); };
+  });
+})();
+</script>
 <footer class="sj-foot"><div class="sj-width"><span>Based on the <a href="/about.html">Five Functions</a> model by Jeremiah&nbsp;White&nbsp;III.</span><span><a href="/privacy.html">Privacy</a> &nbsp; &nbsp; © 2026 White Sports Ventures</span></div></footer>
 </body>
 </html>

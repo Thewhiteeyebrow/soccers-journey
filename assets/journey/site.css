@@ -20,7 +20,7 @@
 .sj-logo img{width:1.36em;height:auto}
 .sj-logo span,.map-logo span{letter-spacing:-.045em}
 .sj-logo em,.map-logo em{margin-left:.045em;font-weight:625;color:#167450}
-#sj-links{gap:clamp(25px,3.2vw,52px)}
+#sj-links{gap:clamp(18px,2.3vw,44px)}
 #sj-links a{display:grid;position:relative;align-items:center;min-height:46px;font-size:clamp(.96rem,1.16vw,1.1rem);font-weight:640;letter-spacing:-.015em}
 #sj-links a:hover,.sj-foot a:hover{color:var(--leaf)}
 #sj-links a[aria-current]{color:var(--emerald);font-weight:740}
@@ -52,7 +52,7 @@
  .sj-banner>img{width:57%}
  .sj-banner .sj-lead{max-width:42vw}
 }
-@media(max-width:800px){
+@media(max-width:1020px){
  .sj-head .sj-width{min-height:68px;flex-wrap:wrap}
  #sj-links{width:100%;flex-direction:column;align-items:stretch;gap:0;padding-block:5px 16px}
  .sj-menu:not([hidden])+#sj-links{position:absolute;left:0;top:100%;padding-inline:5%;background:var(--cream);box-shadow:0 14px 15px #102e261a}

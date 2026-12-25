@@ -65,7 +65,7 @@ img, svg { display: block; }
 .brand img { width: 1.36em; height: auto; }
 .brand span { letter-spacing: -.045em; }
 .brand em { margin-left: .045em; font-weight: 625; color: #167450; }
-#main-nav { gap: clamp(25px, 3.2vw, 52px); }
+#main-nav { gap: clamp(18px, 2.3vw, 44px); }
 #main-nav a {
   display: grid;
   position: relative;
@@ -241,7 +241,7 @@ video { display: block; width: 100%; background: #090e14; aspect-ratio: 16/9; ma
   h3 { font-size: min(1.31rem, 2.4vw); }
   #main-nav { gap: 2.2vw; }
 }
-@media (max-width: 800px) {
+@media (max-width: 1020px) {
   .header-inner { flex-wrap: wrap; min-height: 68px; }
   .brand { font-size: 1.45rem; }
   .menu-switch { margin-right: -6px; }
