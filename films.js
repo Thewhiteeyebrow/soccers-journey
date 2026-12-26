@@ -67,6 +67,7 @@ const head = o => `<!DOCTYPE html>
 <meta name="twitter:image" content="${SITE}/img/${o.poster}">
 ${layout.head}
 <link rel="stylesheet" href="/assets/journey/films.css">
+<link rel="stylesheet" href="/assets/journey/sharepost.css">
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": o.ld }).replace(/</g,"\\u003c")}</script>
 </head>
 <body class="sj-page">
@@ -86,8 +87,9 @@ const player = (f, eager) => `<video id="${esc(f.id)}" controls controlslist="no
     <source src="/media/${f.file}" type="video/mp4">${track(f)}
     Your browser cannot play this film.
   </video>`;
-const share = f => `<div class="share" data-url="${SITE + url(f)}" data-title="${esc(f.title)}">
+const share = f => `<div class="share" data-url="${SITE + url(f)}" data-title="${esc(f.title)}" data-slug="${esc(f.slug)}" data-len="${esc(f.len)}" data-desc="${esc(f.desc)}" data-poster="/img/${esc(f.poster)}">
     <button type="button" class="go" data-act="copy">Copy link</button>
+    <button type="button" data-act="card">Instagram picture</button>
     <button type="button" data-act="native" hidden>Share</button>
     <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(SITE + url(f))}" target="_blank" rel="noopener">Facebook</a>
     <a href="https://twitter.com/intent/tweet?url=${encodeURIComponent(SITE + url(f))}&amp;text=${encodeURIComponent(f.title + ", a film by Jeremiah White III")}" target="_blank" rel="noopener">X</a>
@@ -96,6 +98,7 @@ const share = f => `<div class="share" data-url="${SITE + url(f)}" data-title="$
     <output aria-live="polite"></output>
   </div>`;
 const SCRIPT = `<script src="/count.js"></script>
+<script src="/assets/journey/sharepost.js"></script>
 <script>
 (function(){
   document.querySelectorAll("video[data-ev]").forEach(function(v){ var e = v.getAttribute("data-ev");
@@ -106,6 +109,10 @@ const SCRIPT = `<script src="/count.js"></script>
   if(t > 0) seek(t);
   document.querySelectorAll("ol.ch a").forEach(function(a){ a.addEventListener("click", function(ev){ ev.preventDefault(); seek(+a.getAttribute("data-t")); v.play().catch(function(){}); v.scrollIntoView({ block:"center" }); history.replaceState(null, "", a.getAttribute("href")); }); });
   document.querySelectorAll(".share").forEach(function(box){ var u = box.getAttribute("data-url"), ti = box.getAttribute("data-title"), out = box.querySelector("output"), nat = box.querySelector('[data-act="native"]');
+    var card = box.querySelector('[data-act="card"]');
+    if(card) card.addEventListener("click", function(){ var d = box.dataset, short = u.replace(/^https?:\\/\\//, "").replace(/\\/$/, ""); var dm = box.closest("details"); if(dm) dm.open = false;
+      window.SJPost.film({ slug: d.slug, title: ti, len: d.len, text: d.desc, poster: d.poster, url: u, short: short,
+        caption: ti + ". " + d.desc + "\\n\\nWatch free: " + short + "\\n\\n#youthsoccer #americansoccer #soccersjourney" }); });
     if(navigator.share){ nat.hidden = false; nat.addEventListener("click", function(){ navigator.share({ title: ti, url: u }).catch(function(){}); }); }
     box.querySelector('[data-act="copy"]').addEventListener("click", function(){ var done = function(){ out.textContent = "Link copied"; setTimeout(function(){ out.textContent = ""; }, 2500); };
       if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done, function(){ out.textContent = u; }); else out.textContent = u; }); });

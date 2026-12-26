@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="/assets/journey/site.css">
 <script defer src="/assets/journey/site.js"></script>
 <link rel="stylesheet" href="/assets/journey/films.css">
+<link rel="stylesheet" href="/assets/journey/sharepost.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://soccersjourney.com/films/","url":"https://soccersjourney.com/films/","name":"Films about American soccer","description":"Browse films about American soccer, by Jeremiah White III. Watch the films, jump to chapters, and read the transcripts.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Soccer's Journey","url":"https://soccersjourney.com/"},"author":{"@id":"https://soccersjourney.com/about#jeremiah-white-iii"},"mainEntity":{"@type":"ItemList","numberOfItems":3,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://soccersjourney.com/films/a-sport-you-grow-old-in/","name":"A sport you grow old in"},{"@type":"ListItem","position":2,"url":"https://soccersjourney.com/films/a-circle-not-a-pyramid/","name":"A circle, not a pyramid"},{"@type":"ListItem","position":3,"url":"https://soccersjourney.com/films/pyramid-field-everyone/","name":"Pyramid, field, everyone"}]}},{"@type":"Person","@id":"https://soccersjourney.com/about#jeremiah-white-iii","name":"Jeremiah White III","jobTitle":"Managing Director, White Sports Ventures","description":"Former professional soccer player who played in seven countries and earned a cap for the United States. Creator of the Five Functions model of youth soccer.","url":"https://soccersjourney.com/about","sameAs":["https://www.instagram.com/jeremiahwhiteiii/"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Soccer's Journey","item":"https://soccersjourney.com/"},{"@type":"ListItem","position":2,"name":"Films","item":"https://soccersjourney.com/films/"}]}]}</script>
 </head>
 <body class="sj-page">
@@ -70,6 +71,7 @@
   <p id="no-films" role="status" hidden>No matching films. <button>Clear filters</button></p>
   <button class="sj-button" type="button" hidden id="more-films">Show more films</button>
 </section></main><footer class="sj-foot"><div class="sj-width"><span>Based on the <a href="/about">Five Functions</a> model by Jeremiah&nbsp;White&nbsp;III.</span><span><a href="/privacy">Privacy</a> &nbsp; &nbsp; © 2026 White Sports Ventures</span></div></footer><script defer src="/assets/journey/films-ui.js"></script><script src="/count.js"></script>
+<script src="/assets/journey/sharepost.js"></script>
 <script>
 (function(){
   document.querySelectorAll("video[data-ev]").forEach(function(v){ var e = v.getAttribute("data-ev");
@@ -80,6 +82,10 @@
   if(t > 0) seek(t);
   document.querySelectorAll("ol.ch a").forEach(function(a){ a.addEventListener("click", function(ev){ ev.preventDefault(); seek(+a.getAttribute("data-t")); v.play().catch(function(){}); v.scrollIntoView({ block:"center" }); history.replaceState(null, "", a.getAttribute("href")); }); });
   document.querySelectorAll(".share").forEach(function(box){ var u = box.getAttribute("data-url"), ti = box.getAttribute("data-title"), out = box.querySelector("output"), nat = box.querySelector('[data-act="native"]');
+    var card = box.querySelector('[data-act="card"]');
+    if(card) card.addEventListener("click", function(){ var d = box.dataset, short = u.replace(/^https?:\/\//, "").replace(/\/$/, ""); var dm = box.closest("details"); if(dm) dm.open = false;
+      window.SJPost.film({ slug: d.slug, title: ti, len: d.len, text: d.desc, poster: d.poster, url: u, short: short,
+        caption: ti + ". " + d.desc + "\n\nWatch free: " + short + "\n\n#youthsoccer #americansoccer #soccersjourney" }); });
     if(navigator.share){ nat.hidden = false; nat.addEventListener("click", function(){ navigator.share({ title: ti, url: u }).catch(function(){}); }); }
     box.querySelector('[data-act="copy"]').addEventListener("click", function(){ var done = function(){ out.textContent = "Link copied"; setTimeout(function(){ out.textContent = ""; }, 2500); };
       if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done, function(){ out.textContent = u; }); else out.textContent = u; }); });
