@@ -2277,6 +2277,7 @@ async function shareJourney(){
 document.querySelectorAll("#sharefmt button").forEach(b => b.addEventListener("click", () => { Snd.tick(); shareFmt = b.dataset.fmt; store.set("sj.cardfmt", shareFmt); renderShareImage(); }));
 $("#shareClose").addEventListener("click", () => { Snd.click(); $("#share").classList.add("hide"); });
 $("#shareDl").addEventListener("click", () => track("share_done", { how:"download", fmt: shareFmt }));
+[["#shareDl","jcard_saved"],["#shareNative","jcard_shared"],["#shareCopy","jcard_copy"]].forEach(p => $(p[0]).addEventListener("click", () => { try{ window.sjHit && window.sjHit(p[1]); }catch(e){} }));
 
 /* ---------- entry points ---------- */
 $("#journeyBtn").addEventListener("click", () => { Snd.click(); if(state.journey){ const d = state.journey.derived; openNode(d.pos); setTimeout(() => { if(state.current === d.pos) renderJourneyCard(); }, 2600); } else openJourney(); });
@@ -3568,5 +3569,6 @@ async function recordJourney(a, pos){ try{ const t = await sjCall("sj_journey", 
   b.addEventListener("click", () => { const on = !document.body.classList.contains("paper"); try{ localStorage.setItem(k, on ? "1" : "0"); }catch(e){} apply(on); Snd.click && Snd.click(); });
 })();
 </script>
+<script src="/count.js"></script>
 </body>
 </html>

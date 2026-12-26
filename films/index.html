@@ -86,8 +86,9 @@
     if(card) card.addEventListener("click", function(){ var d = box.dataset, short = u.replace(/^https?:\/\//, "").replace(/\/$/, ""); var dm = box.closest("details"); if(dm) dm.open = false;
       window.SJPost.film({ slug: d.slug, title: ti, len: d.len, text: d.desc, poster: d.poster, url: u, short: short,
         caption: ti + ". " + d.desc + "\n\nWatch free: " + short + "\n\n#youthsoccer #americansoccer #soccersjourney" }); });
-    if(navigator.share){ nat.hidden = false; nat.addEventListener("click", function(){ navigator.share({ title: ti, url: u }).catch(function(){}); }); }
-    box.querySelector('[data-act="copy"]').addEventListener("click", function(){ var done = function(){ out.textContent = "Link copied"; setTimeout(function(){ out.textContent = ""; }, 2500); };
+    box.querySelectorAll("a[href]").forEach(function(a){ var h = a.getAttribute("href"), k = /facebook/.test(h) ? "fb" : /linkedin/.test(h) ? "li" : /twitter/.test(h) ? "x" : /^mailto/.test(h) ? "email" : ""; if(k) a.addEventListener("click", function(){ window.sjHit?.("link_" + k); }); });
+    if(navigator.share){ nat.hidden = false; nat.addEventListener("click", function(){ window.sjHit?.("link_native"); navigator.share({ title: ti, url: u }).catch(function(){}); }); }
+    box.querySelector('[data-act="copy"]').addEventListener("click", function(){ window.sjHit?.("link_copy"); var done = function(){ out.textContent = "Link copied"; setTimeout(function(){ out.textContent = ""; }, 2500); };
       if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done, function(){ out.textContent = u; }); else out.textContent = u; }); });
 })();
 </script>

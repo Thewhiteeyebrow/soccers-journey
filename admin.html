@@ -169,7 +169,9 @@ async function loadCounts(){ try{ const j = await api("counts", { days: 30 });
     return `<div><table class="fun"><tr><th>${title}</th><th>opens</th></tr>` + (rows.length ? rows.map(r => `<tr><td>${esc(names[r[0]] || r[0])}</td><td>${r[1]}</td></tr>`).join("") : `<tr><td class="muted">Nothing counted yet</td><td></td></tr>`) + `</table></div>`; };
   let places = {}; try{ const nj = await (await fetch("nodes.json")).json(); Object.keys(nj).forEach(k => { places[k] = (nj[k] && nj[k].t) || k; }); }catch(e){}
   const exn = {}; try{ Object.keys(window.PT || {}).forEach(k => exn[k] = String(window.PT[k][1]).replace(/ \| Soccer.s Journey$/, "")); }catch(e){}
-  $("#tops").innerHTML = top("ex:", exn, "Exhibits") + top("pl:", places, "Places on the map");
+  const SH = [["post_made","Museum post made"],["post_shared","Museum post: Share tapped"],["post_saved","Museum post: pictures saved"],["post_caption","Museum post: caption copied"],["card_made","Film picture made"],["card_shared","Film picture: Share tapped"],["card_saved","Film picture: saved"],["card_caption","Film picture: caption copied"],["link_fb","Facebook link"],["link_li","LinkedIn link"],["link_x","X link"],["link_email","Email link"],["link_copy","Film link copied"],["link_native","Film link: Share tapped"],["jcard_shared","Journey card: Share tapped"],["jcard_saved","Journey card: saved"],["jcard_copy","Journey card: link copied"]];
+  const shares = `<div><table class="fun"><tr><th>Sharing</th><th>visits</th></tr>` + SH.map(r => `<tr><td>${r[1]}</td><td>${g(r[0])}</td></tr>`).join("") + `</table></div>`;
+  $("#tops").innerHTML = top("ex:", exn, "Exhibits") + top("pl:", places, "Places on the map") + shares;
   const L = g("landed"), pct = n => L ? Math.round(100*n/L) + "%" : "";
   let h = `<table class="fun"><tr><th></th>${EV.map(e => `<th>${e}</th>`).join("")}</tr><tr><td><b>30 days</b></td>${EV.map(e => `<td><b>${g(e)}</b> <span class="muted">${e === "landed" ? "" : pct(g(e))}</span></td>`).join("")}</tr>`;
   for(const d of Object.keys(days).sort().reverse().slice(0,14)) h += `<tr><td>${esc(d)}</td>${EV.map(e => `<td>${days[d][e]||0}</td>`).join("")}</tr>`;

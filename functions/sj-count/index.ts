@@ -3,7 +3,9 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 const ORIGINS = new Set(["https://soccersjourney.com", "https://www.soccersjourney.com"]);
-const EVENTS = new Set(["landed", "placed", "opened", "stamped", "printed", "returned", "door", "film_play", "film_done", "film2_play", "film2_done", "film3_play", "film3_done", "museum", "exhibit", "asked"]);
+const EVENTS = new Set(["landed", "placed", "opened", "stamped", "printed", "returned", "door", "film_play", "film_done", "film2_play", "film2_done", "film3_play", "film3_done", "museum", "exhibit", "asked",
+  // sharing, added Dec 26, 2026
+  "post_made", "post_shared", "post_saved", "post_caption", "card_made", "card_shared", "card_saved", "card_caption", "link_fb", "link_li", "link_x", "link_email", "link_copy", "link_native", "jcard_shared", "jcard_saved", "jcard_copy"]);
 // Per-item counts: ex:<exhibit id> and pl:<place id>. The shapes are fixed so the table cannot be filled with junk.
 const ITEM = /^(ex:[a-z]-(18[6-9]\d|19\d\d|20[0-2]\d)[a-z]?|pl:[a-z0-9]{1,16})$/;
 function cors(origin: string | null) {

@@ -97,6 +97,7 @@ function filmSlide(f, fmt, logo, pic){
 
 /* ---------- the box that shows the pictures and the ways to take them ---------- */
 var dlg, state;
+function hit(e){ try{ if(window.sjHit) window.sjHit(e); }catch(_){ } }
 function build(){
   dlg = document.createElement("dialog"); dlg.id = "sjpost"; dlg.setAttribute("aria-labelledby", "sjpost-h");
   dlg.innerHTML = '<div class="sjp-head"><h2 id="sjpost-h"></h2><button type="button" class="sjp-x" aria-label="Close">×</button></div>' +
@@ -109,7 +110,8 @@ function build(){
   dlg.querySelector(".sjp-x").onclick = function(){ dlg.close(); };
   dlg.addEventListener("click", function(e){ if(e.target === dlg) dlg.close(); });
   dlg.querySelectorAll("[data-fmt]").forEach(function(b){ b.onclick = function(){ state.fmt = b.dataset.fmt; dlg.querySelectorAll("[data-fmt]").forEach(function(o){ o.setAttribute("aria-pressed", o === b); }); render(); }; });
-  dlg.querySelector('[data-act="copy"]').onclick = function(){ copy().then(function(ok){ note(ok ? "Caption copied." : "Select the caption and copy it."); }); };
+  dlg.querySelectorAll('a[data-act]').forEach(function(a){ a.addEventListener("click", function(){ hit("link_" + a.dataset.act); }); });
+  dlg.querySelector('[data-act="copy"]').onclick = function(){ hit(state.ev + "_caption"); copy().then(function(ok){ note(ok ? "Caption copied." : "Select the caption and copy it."); }); };
   dlg.querySelector('[data-act="save"]').onclick = save;
   dlg.querySelector('[data-act="share"]').onclick = share;
 }
@@ -117,15 +119,15 @@ function note(t){ dlg.querySelector(".sjp-note").textContent = t; }
 function copy(){ var t = state.caption; if(navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t).then(function(){ return true; }, function(){ return false; });
   var ta = dlg.querySelector("textarea"); ta.focus(); ta.select(); try{ return Promise.resolve(document.execCommand("copy")); }catch(_){ return Promise.resolve(false); } }
 function blobs(){ return Promise.all(state.canvases.map(function(cv, i){ return new Promise(function(res){ cv.toBlob(function(b){ res(new File([b], state.name + (state.canvases.length > 1 ? "-" + (i + 1) : "") + ".jpg", { type:"image/jpeg" })); }, "image/jpeg", .92); }); })); }
-function save(){ blobs().then(function(files){ files.forEach(function(f, i){ setTimeout(function(){ var a = document.createElement("a"), u = URL.createObjectURL(f); a.href = u; a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); }, 4000); }, i * 350); });
+function save(){ hit(state.ev + "_saved"); blobs().then(function(files){ files.forEach(function(f, i){ setTimeout(function(){ var a = document.createElement("a"), u = URL.createObjectURL(f); a.href = u; a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); }, 4000); }, i * 350); });
   copy().then(function(ok){ note((files.length > 1 ? files.length + " pictures saved" : "Picture saved") + (ok ? " and the caption is copied." : ".")); }); if(state.onDone) state.onDone("save"); }); }
-function share(){ blobs().then(function(files){ copy().then(function(){ navigator.share({ files: files }).then(function(){ note("Shared. The caption is copied, paste it into your post."); if(state.onDone) state.onDone("share"); }, function(){ note("The caption is copied. Tap Share again, or save the pictures."); }); }); }); }
+function share(){ hit(state.ev + "_shared"); blobs().then(function(files){ copy().then(function(){ navigator.share({ files: files }).then(function(){ note("Shared. The caption is copied, paste it into your post."); if(state.onDone) state.onDone("share"); }, function(){ note("The caption is copied. Tap Share again, or save the pictures."); }); }); }); }
 function render(){ var strip = dlg.querySelector(".sjp-strip"); strip.textContent = ""; strip.setAttribute("aria-busy", "true");
   return state.draw(state.fmt).then(function(list){ state.canvases = list; list.forEach(function(cv, i){ cv.setAttribute("role", "img"); cv.setAttribute("aria-label", state.alts[i] || "Picture " + (i + 1)); strip.appendChild(cv); });
     strip.dataset.n = list.length; strip.dataset.fmt = state.fmt; strip.removeAttribute("aria-busy");
     var probe = new File([""], "a.jpg", { type:"image/jpeg" }), can = false; try{ can = !!(navigator.canShare && navigator.canShare({ files:[probe] })); }catch(_){ }
     dlg.querySelector('[data-act="share"]').hidden = !can; }); }
-function open(o){ if(!dlg) build(); state = { fmt:"post", draw:o.draw, caption:o.caption, name:o.name, alts:o.alts || [], onDone:o.onDone };
+function open(o){ if(!dlg) build(); state = { fmt:"post", draw:o.draw, caption:o.caption, name:o.name, alts:o.alts || [], onDone:o.onDone, ev:o.ev }; hit(o.ev + "_made");
   dlg.querySelector("#sjpost-h").textContent = o.heading; dlg.querySelector("textarea").value = o.caption; note("");
   dlg.querySelector('[data-act="save"]').textContent = o.count > 1 ? "Save " + o.count + " pictures" : "Save picture";
   dlg.querySelectorAll("[data-fmt]").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.fmt === "post"); });
@@ -135,11 +137,11 @@ function open(o){ if(!dlg) build(); state = { fmt:"post", draw:o.draw, caption:o
 var LOGO = "/assets/home/ball.svg";
 window.SJPost = {
   exhibits: function(items, opt){ opt = opt || {};
-    return open({ heading: items.length > 1 ? "Your post: " + items.length + " exhibits" : "Your post", count: items.length, name: "soccers-journey-museum", caption: opt.caption, link: opt.link, onDone: opt.onDone,
+    return open({ heading: items.length > 1 ? "Your post: " + items.length + " exhibits" : "Your post", count: items.length, name: "soccers-journey-museum", ev: "post", caption: opt.caption, link: opt.link, onDone: opt.onDone,
       alts: items.map(function(it){ return it.year + ": " + it.title; }),
       draw: function(fmt){ return Promise.all([fonts(), loadImg(LOGO)].concat(items.map(function(it){ return loadImg(it.img); }))).then(function(r){ return items.map(function(it, i){ return exhibitSlide(it, i, items.length, fmt, r[1], r[2 + i]); }); }); } }); },
   film: function(f, opt){ opt = opt || {};
-    return open({ heading: "Picture for Instagram", count: 1, name: "soccers-journey-" + f.slug, caption: f.caption, link: f.url, onDone: opt.onDone, alts: ["Film card: " + f.title],
+    return open({ heading: "Picture for Instagram", count: 1, name: "soccers-journey-" + f.slug, ev: "card", caption: f.caption, link: f.url, onDone: opt.onDone, alts: ["Film card: " + f.title],
       draw: function(fmt){ return Promise.all([fonts(), loadImg(LOGO), loadImg(f.poster)]).then(function(r){ return [filmSlide(f, fmt, r[1], r[2])]; }); } }); }
 };
 })();
