@@ -1,5 +1,5 @@
 // Static site chrome for generated pages. Keep navigation available without JS.
-const navigation = [['Home', '/'], ['Films', '/films/'], ['Player Map','/map.html'], ['History Museum','/museum/'], ['Forum','/forum.html'], ['Passport','/passport.html'], ['About','/about.html']];
+const navigation = [['Home', '/'], ['Films', '/films/'], ['Player Map','/player-map'], ['History Museum','/museum/'], ['Forum','/forum'], ['Passport','/passport'], ['About','/about']];
 const header = current => `<header class="sj-head">
   <div class="sj-width">
     <a href="/" class="sj-logo"><img src="/assets/home/ball.svg" width="42" height="48" alt=""><span>Soccer’s <em>Journey</em></span></a>
@@ -7,7 +7,7 @@ const header = current => `<header class="sj-head">
     <nav id="sj-links" aria-label="Main">${navigation.map(([name,href])=>`<a href="${href}"${current===name?' aria-current="page"':''}>${name}</a>`).join('')}</nav>
   </div>
 </header>`;
-const footer = `<footer class="sj-foot"><div class="sj-width"><span>Based on the <a href="/about.html">Five Functions</a> model by Jeremiah&nbsp;White&nbsp;III.</span><span><a href="/privacy.html">Privacy</a> &nbsp; &nbsp; © 2026 White Sports Ventures</span></div></footer>`;
+const footer = `<footer class="sj-foot"><div class="sj-width"><span>Based on the <a href="/about">Five Functions</a> model by Jeremiah&nbsp;White&nbsp;III.</span><span><a href="/privacy">Privacy</a> &nbsp; &nbsp; © 2026 White Sports Ventures</span></div></footer>`;
 const head = `<script>document.documentElement.classList.add("js")</script>
 <link rel="preload" as="font" href="/assets/home/fonts/fraunces.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="/assets/home/fonts/dm-sans.woff2" type="font/woff2" crossorigin>

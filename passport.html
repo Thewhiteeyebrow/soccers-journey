@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><script>document.documentElement.classList.add("js")</script><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Passport · Soccer's Journey</title>
+<title>The Passport: a player's record of where they've been | Soccer's Journey</title>
+<meta name="description" content="The Soccer's Journey passport is a record kept by the player. Stamp where you've been, save it to your phone and rate the places along the way.">
+<link rel="canonical" href="https://soccersjourney.com/passport">
 <style>
 :root{--bg:#0d1120;--panel:#10152a;--ink:#f3f5fb;--muted:#9aa3c4;--gold:#e2b94f;--green:#8fc38a;--red:#e38a8a;--line:rgba(255,255,255,.12);--font:"IBM Plex Sans",system-ui,sans-serif;--head:"Fraunces",Georgia,serif}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
@@ -54,7 +56,7 @@ body.paper .grade,body.paper .ppg{color:#5b6278;border-color:rgba(0,0,0,.15)}bod
   <div class="sj-width">
     <a href="/" class="sj-logo"><img src="/assets/home/ball.svg" width="42" height="48" alt=""><span>Soccer’s <em>Journey</em></span></a>
     <button class="sj-menu" type="button" hidden aria-label="Open menu" aria-controls="sj-links" aria-expanded="false"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h22M3 14h22M3 21h22"/><path d="M5 5l18 18M5 23 23 5"/></svg></button>
-    <nav id="sj-links" aria-label="Main"><a href="/">Home</a><a href="/films/">Films</a><a href="/map.html">Player Map</a><a href="/museum/">History Museum</a><a href="/forum.html">Forum</a><a href="/passport.html" aria-current="page">Passport</a><a href="/about.html">About</a></nav>
+    <nav id="sj-links" aria-label="Main"><a href="/">Home</a><a href="/films/">Films</a><a href="/player-map">Player Map</a><a href="/museum/">History Museum</a><a href="/forum">Forum</a><a href="/passport" aria-current="page">Passport</a><a href="/about">About</a></nav>
   </div>
 </header>
 <main>
@@ -78,7 +80,7 @@ body.paper .grade,body.paper .ppg{color:#5b6278;border-color:rgba(0,0,0,.15)}bod
     <div class="cell">
       <h3>How was the club, the facility, the league, the tournament?</h3>
       <p>Four taps from 1 to 5. Places only, never people. Adults only, and your full name stands behind your rating. A place's score appears once it has 20 ratings.</p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><a class="btn primary" href="/rate.html">Rate a place</a></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><a class="btn primary" href="/ratings">Rate a place</a></div>
     </div>
   </section>
 
@@ -193,7 +195,7 @@ body.paper .grade,body.paper .ppg{color:#5b6278;border-color:rgba(0,0,0,.15)}bod
   var $=function(i){return document.getElementById(i)}, pp=null;
   try{ pp=JSON.parse(localStorage.getItem("sj.pp"))||null }catch(e){}
   var H=$("mineH"),P=$("mineP"),A=$("mineAct"),N=$("mineNote");
-  if(!pp||!Array.isArray(pp.stamps)){ H.textContent="No passport on this device yet"; P.textContent="Put yourself on the map and it issues one. No email, no account."; A.innerHTML='<a class="btn primary" href="/map.html#passport">Open the map</a>'; return; }
+  if(!pp||!Array.isArray(pp.stamps)){ H.textContent="No passport on this device yet"; P.textContent="Put yourself on the map and it issues one. No email, no account."; A.innerHTML='<a class="btn primary" href="/player-map#passport">Open the map</a>'; return; }
   var GRADE={self:"You said it",product:"Product confirmed",email:"Confirmed by email",person:"Confirmed in person"};
   var shown=pp.stamps.filter(function(s){return s&&s.visibility!=="private"}), hidden=pp.stamps.length-shown.length;
   H.textContent="Your passport is on this device"; P.textContent=pp.stamps.length+" stamp"+(pp.stamps.length===1?"":"s")+(pp.issued?" · issued "+pp.issued:"")+". Save it as a picture to keep on your phone or show a coach.";
@@ -223,13 +225,13 @@ body.paper .grade,body.paper .ppg{color:#5b6278;border-color:rgba(0,0,0,.15)}bod
     var more=shown.length-list.length; c.fillStyle="#56665f"; c.font="500 30px 'DM Sans',sans-serif";
     if(more>0||hidden>0) c.fillText([more>0?"+ "+more+" more":"",hidden>0?hidden+" private, not shown":""].filter(Boolean).join("  ·  "),84,y+50);
     c.fillStyle="#112f29"; c.font="700 34px 'DM Sans',sans-serif"; c.fillText("soccersjourney.com",84,HH-136);
-    c.fillStyle="#56665f"; c.font="500 28px 'DM Sans',sans-serif"; c.fillText("Stamps can be checked at soccersjourney.com/check.html",84,HH-84);
+    c.fillStyle="#56665f"; c.font="500 28px 'DM Sans',sans-serif"; c.fillText("Stamps can be checked at soccersjourney.com/check",84,HH-84);
     return cv;
   }
   function ready(){ return (document.fonts&&document.fonts.load)?Promise.all([document.fonts.load("660 124px Fraunces"),document.fonts.load("500 40px 'DM Sans'")]).catch(function(){}):Promise.resolve(); }
   ready().then(function(){
     var cv=draw(); $("mineImg").src=cv.toDataURL("image/png"); $("mineImg").alt="Your passport card with "+shown.length+" stamps shown"; $("mineCard").hidden=false;
-    A.innerHTML='<button class="btn primary" id="mineDl" type="button">Download passport</button><a class="btn" href="/map.html#passport">Open it on the map</a>';
+    A.innerHTML='<button class="btn primary" id="mineDl" type="button">Download passport</button><a class="btn" href="/player-map#passport">Open it on the map</a>';
     $("mineDl").onclick=function(){ cv.toBlob(function(b){
       var f=null; try{ f=new File([b],"soccers-journey-passport.png",{type:"image/png"}) }catch(e){}
       if(f&&navigator.canShare&&navigator.canShare({files:[f]})&&/Mobi|Android|iPhone|iPad/.test(navigator.userAgent)){ navigator.share({files:[f],title:"My Soccer's Journey passport"}).catch(function(){}); return; }
@@ -238,6 +240,6 @@ body.paper .grade,body.paper .ppg{color:#5b6278;border-color:rgba(0,0,0,.15)}bod
   });
 })();
 </script>
-<footer class="sj-foot"><div class="sj-width"><span>Based on the <a href="/about.html">Five Functions</a> model by Jeremiah&nbsp;White&nbsp;III.</span><span><a href="/privacy.html">Privacy</a> &nbsp; &nbsp; © 2026 White Sports Ventures</span></div></footer>
+<footer class="sj-foot"><div class="sj-width"><span>Based on the <a href="/about">Five Functions</a> model by Jeremiah&nbsp;White&nbsp;III.</span><span><a href="/privacy">Privacy</a> &nbsp; &nbsp; © 2026 White Sports Ventures</span></div></footer>
 </body>
 </html>

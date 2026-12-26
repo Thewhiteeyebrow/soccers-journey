@@ -5,7 +5,7 @@
   <script>document.documentElement.classList.add("js")</script>
   <link rel="preload" as="font" href="assets/home/fonts/dm-sans.woff2" type="font/woff2" crossorigin>
   <!-- Old links to the player map use both query parameters and fragments. -->
-  <script>if(location.search||(location.hash&&location.hash.length>1)){location.replace("map.html"+location.search+location.hash);}</script>
+  <script>/* links from before the home page existed opened the map at this address: forward those, and nothing else */(function(){var q=location.search,h=location.hash;if(/[?&](guide|j|unsub)\b/.test(q)||(h&&h.length>1&&h!=="#top")){location.replace("/player-map"+q+h);}})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Soccer’s Journey | One game. Many paths.</title>
   <meta name="copyright" content="© 2026 White Sports Ventures. The Five Functions framework and the Soccer's Journey map are the work of Jeremiah White III.">
@@ -54,11 +54,11 @@
       <nav id="main-nav" aria-label="Main">
         <a href="./" aria-current="page">Home</a>
         <a href="films/">Films</a>
-        <a href="map.html">Player Map</a>
+        <a href="/player-map">Player Map</a>
         <a href="museum/">History Museum</a>
-        <a href="forum.html">Forum</a>
-        <a href="passport.html">Passport</a>
-        <a href="about.html">About</a>
+        <a href="/forum">Forum</a>
+        <a href="/passport">Passport</a>
+        <a href="/about">About</a>
       </nav>
     </div>
   </header>
@@ -73,7 +73,7 @@
         </svg></span></em></h1>
         <p>Whether you play, coach, or cheer from the sidelines, find your place in American soccer.</p>
         <div class="actions">
-          <a class="button primary" href="map.html">Explore the map<svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="button primary" href="/player-map">Explore the map<svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
           <a class="button secondary" id="watch" href="films/pyramid-field-everyone/">
             <svg width="17" height="18" viewBox="0 0 17 18" aria-hidden="true"><path d="M2 2.4c0-1.6 1.2-2.2 2.6-1.4l11 6.6c1.1.7 1.1 2.1 0 2.8L4.6 17c-1.4.8-2.6.2-2.6-1.4Z" fill="currentColor"/></svg>
             Watch intro<span class="duration">1 min</span>
@@ -97,7 +97,7 @@
             <span class="more">Watch the films<svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
           </div>
         </a>
-        <a class="destination" href="map.html">
+        <a class="destination" href="/player-map">
           <div class="cover"><img src="assets/home/map-board.webp" width="1216" height="684" alt="The Field at the center of the interactive Player Map."></div>
           <div class="story">
             <h3>The Player Map</h3>
@@ -119,8 +119,8 @@
 
   <footer>
     <div class="wrap footer-inner">
-      <p>Based on the <a href="about.html">Five Functions</a> model by Jeremiah&nbsp;White&nbsp;III.</p>
-      <p><a href="privacy.html">Privacy</a><span>© 2026 White Sports Ventures</span></p>
+      <p>Based on the <a href="/about">Five Functions</a> model by Jeremiah&nbsp;White&nbsp;III.</p>
+      <p><a href="/privacy">Privacy</a><span>© 2026 White Sports Ventures</span></p>
     </div>
   </footer>
 

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><script>document.documentElement.classList.add("js")</script><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A shared passport · Soccer's Journey</title>
+<title>A shared passport | Soccer's Journey</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="icon.png">
 <style>
@@ -42,14 +42,14 @@ footer a{color:var(--muted)}
   <div class="sj-width">
     <a href="/" class="sj-logo"><img src="/assets/home/ball.svg" width="42" height="48" alt=""><span>Soccer’s <em>Journey</em></span></a>
     <button class="sj-menu" type="button" hidden aria-label="Open menu" aria-controls="sj-links" aria-expanded="false"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h22M3 14h22M3 21h22"/><path d="M5 5l18 18M5 23 23 5"/></svg></button>
-    <nav id="sj-links" aria-label="Main"><a href="/">Home</a><a href="/films/">Films</a><a href="/map.html">Player Map</a><a href="/museum/">History Museum</a><a href="/forum.html">Forum</a><a href="/passport.html">Passport</a><a href="/about.html">About</a></nav>
+    <nav id="sj-links" aria-label="Main"><a href="/">Home</a><a href="/films/">Films</a><a href="/player-map">Player Map</a><a href="/museum/">History Museum</a><a href="/forum">Forum</a><a href="/passport">Passport</a><a href="/about">About</a></nav>
   </div>
 </header>
 <main>
   <div class="k">Soccer's Journey · a shared passport</div>
   <h1 id="h">Loading the record…</h1>
   <div id="out"></div>
-  <footer>Shared by its holder from <a href="map.html">soccersjourney.com</a>. Shows only the stamps the holder marked shareable, with no name, no contact and no passport number. Each stamp was signed on the holder's own device; the check marks are this page verifying those signatures against the holder's public key, and the record dates come from the public daily log. <a href="passport.html">What a passport is</a> · <a href="privacy.html">Privacy</a></footer>
+  <footer>Shared by its holder from <a href="/player-map">soccersjourney.com</a>. Shows only the stamps the holder marked shareable, with no name, no contact and no passport number. Each stamp was signed on the holder's own device; the check marks are this page verifying those signatures against the holder's public key, and the record dates come from the public daily log. <a href="/passport">What a passport is</a> · <a href="/privacy">Privacy</a></footer>
 </main>
 <script>
 const GATE = "https://jacakuicfwclkvjzxdgh.supabase.co/functions/v1/sj-gate";
@@ -60,15 +60,15 @@ async function verify(pub, alg, sig, msg){ try{ const raw = unb64(pub), s = unb6
 function claim(kind, ref, N){ const t = (N[ref] || {}).t || ref; return kind === "handoff" ? `${t}: it happened` : kind === "crossroads" ? `Stood at ${t}` : kind === "checkin" ? `Season check-in at ${t}` : kind === "journey" ? `Journey drawn at ${t}` : t; }
 function trail(pts){
   const W = 1000, H = 720; const c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
-  const img = new Image(); img.src = "img/board.webp";
-  img.onload = () => { x.drawImage(img, 0, 0, 3300, 2380, 0, 0, W, H); x.fillStyle = "rgba(13,17,32,.45)"; x.fillRect(0,0,W,H); const sx = W/3300, sy = H/2380;
-    if(pts.length > 1){ x.strokeStyle = "#e2b94f"; x.lineWidth = 3; x.setLineDash([2,9]); x.lineCap = "round"; x.beginPath(); pts.forEach((p,i) => { const px = p[0]*sx, py = p[1]*sy; if(!i) x.moveTo(px,py); else { const q = pts[i-1]; x.quadraticCurveTo((q[0]*sx+px)/2, (q[1]*sy+py)/2 - Math.abs(px-q[0]*sx)*0.12, px, py); } }); x.stroke(); x.setLineDash([]); }
-    pts.forEach(p => { x.fillStyle = "#0d1120"; x.strokeStyle = "#e2b94f"; x.lineWidth = 2.5; x.beginPath(); x.arc(p[0]*sx, p[1]*sy, 7, 0, Math.PI*2); x.fill(); x.stroke(); }); };
+  const img = new Image(); img.src = "/assets/journey/board.webp";
+  img.onload = () => { x.drawImage(img, 0, 0, 3300, 2380, 0, 0, W, H); x.fillStyle = "rgba(255,251,241,.28)"; x.fillRect(0,0,W,H); const sx = W/3300, sy = H/2380;
+    if(pts.length > 1){ x.strokeStyle = "#0f5943"; x.lineWidth = 3.5; x.setLineDash([2,9]); x.lineCap = "round"; x.beginPath(); pts.forEach((p,i) => { const px = p[0]*sx, py = p[1]*sy; if(!i) x.moveTo(px,py); else { const q = pts[i-1]; x.quadraticCurveTo((q[0]*sx+px)/2, (q[1]*sy+py)/2 - Math.abs(px-q[0]*sx)*0.12, px, py); } }); x.stroke(); x.setLineDash([]); }
+    pts.forEach(p => { x.fillStyle = "#f6b637"; x.strokeStyle = "#112f29"; x.lineWidth = 2.5; x.beginPath(); x.arc(p[0]*sx, p[1]*sy, 7, 0, Math.PI*2); x.fill(); x.stroke(); }); };
   const w = document.createElement("div"); w.className = "trail"; w.appendChild(c); return w;
 }
 (async () => {
   const tok = new URLSearchParams(location.search).get("s"); const h = document.getElementById("h"), out = document.getElementById("out");
-  if(!tok){ h.textContent = "No link here."; out.innerHTML = '<p class="m">A shared passport opens from a link its holder made. <a href="map.html">Open the map</a>.</p>'; return; }
+  if(!tok){ h.textContent = "No link here."; out.innerHTML = '<p class="m">A shared passport opens from a link its holder made. <a href="/player-map">Open the map</a>.</p>'; return; }
   let r, N = {};
   try{ [r, N] = await Promise.all([call("sj_pp_share_get", { token: tok }), fetch("nodes.json").then(x => x.json())]); }catch(e){ h.textContent = "Couldn't load this link."; return; }
   if(!r){ h.textContent = "This link has been turned off or has expired."; out.innerHTML = '<p class="m">Ask the holder for a new one.</p>'; return; }
@@ -85,9 +85,9 @@ function trail(pts){
     d.innerHTML = `<div class="ic">${ICON[s.kind] || ICON.place}</div><div><div class="t">${claim(s.kind, s.ref, N)}</div><div class="s">${(N[s.ref]||{}).r || ""} · ${s.season} · pressed ${(s.ts||s.created_at||"").slice(0,10)}<br><span class="${sigOk === false ? "bad" : sigOk ? "ok" : ""}">${sigOk === null ? "No signature" : sigOk ? "✓ Signed by the holder" : "✕ Signature does not match"}</span> · ${rec}</div></div><span class="grade">You said it</span>`;
     list.appendChild(d);
   }
-  const p = document.createElement("p"); p.className = "m"; p.style.marginTop = "18px"; p.innerHTML = 'Every stamp here is the holder\'s own word. Club confirmation, which upgrades a stamp\'s grade, is the next release. <a class="btn" href="map.html" style="margin-top:12px">Open the map</a>'; out.appendChild(p);
+  const p = document.createElement("p"); p.className = "m"; p.style.marginTop = "18px"; p.innerHTML = 'Every stamp here is the holder\'s own word. Club confirmation, which upgrades a stamp\'s grade, is the next release. <a class="btn" href="/player-map" style="margin-top:12px">Open the map</a>'; out.appendChild(p);
 })();
 </script>
-<footer class="sj-foot"><div class="sj-width"><span>Based on the <a href="/about.html">Five Functions</a> model by Jeremiah&nbsp;White&nbsp;III.</span><span><a href="/privacy.html">Privacy</a> &nbsp; &nbsp; © 2026 White Sports Ventures</span></div></footer>
+<footer class="sj-foot"><div class="sj-width"><span>Based on the <a href="/about">Five Functions</a> model by Jeremiah&nbsp;White&nbsp;III.</span><span><a href="/privacy">Privacy</a> &nbsp; &nbsp; © 2026 White Sports Ventures</span></div></footer>
 </body>
 </html>

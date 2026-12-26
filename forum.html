@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><script>document.documentElement.classList.add("js")</script><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Crossroads · Soccer's Journey</title>
+<title>The Crossroads forum: when the field says no | Soccer's Journey</title>
+<link rel="canonical" href="https://soccersjourney.com/forum">
 <meta name="description" content="The Crossroads: where families talk about the five ways a player stops, and the roads out. Part of Soccer's Journey.">
-<meta name="robots" content="noindex">
 <link rel="icon" href="icon.png">
 <style>
 :root{--bg:#0d1120;--ink:#f3f5fb;--muted:#9aa3c4;--gold:#e2b94f;--cross:#c9606c;--line:rgba(255,255,255,.12);--font:"IBM Plex Sans",system-ui,sans-serif;--head:"Fraunces",Georgia,serif}
@@ -48,7 +48,7 @@ footer{text-align:center;font-size:11.5px;color:var(--muted);padding:20px;border
   <div class="sj-width">
     <a href="/" class="sj-logo"><img src="/assets/home/ball.svg" width="42" height="48" alt=""><span>Soccer’s <em>Journey</em></span></a>
     <button class="sj-menu" type="button" hidden aria-label="Open menu" aria-controls="sj-links" aria-expanded="false"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h22M3 14h22M3 21h22"/><path d="M5 5l18 18M5 23 23 5"/></svg></button>
-    <nav id="sj-links" aria-label="Main"><a href="/">Home</a><a href="/films/">Films</a><a href="/map.html">Player Map</a><a href="/museum/">History Museum</a><a href="/forum.html" aria-current="page">Forum</a><a href="/passport.html">Passport</a><a href="/about.html">About</a></nav>
+    <nav id="sj-links" aria-label="Main"><a href="/">Home</a><a href="/films/">Films</a><a href="/player-map">Player Map</a><a href="/museum/">History Museum</a><a href="/forum" aria-current="page">Forum</a><a href="/passport">Passport</a><a href="/about">About</a></nav>
   </div>
 </header>
 <main>
@@ -108,7 +108,7 @@ async function load(){
 }
 const one = (p, reply) => `<div class="post${reply?" reply":""}"><div class="who">${esc(p.handle)} · ${esc(p.at)}</div><div class="body">${esc(p.body)}</div>${reply ? "" : `<div class="act"><button type="button" data-reply="${p.id}" data-who="${esc(p.handle)}">Reply</button></div>`}</div>`;
 $("#cancelReply").onclick = () => { replyTo = null; $("#replyTo").textContent = ""; $("#cancelReply").style.display = "none"; };
-async function ppLine(){ const p = pp(); const k = await keys(); if(!p || !p.num){ $("#ppline").innerHTML = `You need a passport to post. <a href="map.html#passport">Put yourself on the map</a> and one is issued, no email, no account.`; $("#send").disabled = true; return; } if(!k){ $("#ppline").textContent = "This browser cannot sign with your passport. Open the map in an up-to-date browser."; $("#send").disabled = true; return; } $("#ppline").textContent = `Posting as ${p.num.slice(0,4)}… Your passport number is never shown; readers see a short code.`; }
+async function ppLine(){ const p = pp(); const k = await keys(); if(!p || !p.num){ $("#ppline").innerHTML = `You need a passport to post. <a href="/player-map#passport">Put yourself on the map</a> and one is issued, no email, no account.`; $("#send").disabled = true; return; } if(!k){ $("#ppline").textContent = "This browser cannot sign with your passport. Open the map in an up-to-date browser."; $("#send").disabled = true; return; } $("#ppline").textContent = `Posting as ${p.num.slice(0,4)}… Your passport number is never shown; readers see a short code.`; }
 $("#write").onsubmit = async e => {
   e.preventDefault(); const body = $("#body").value.replace(/\s+/g," ").trim(); const st = $("#status"); st.className = "note";
   if(body.length < 2){ st.textContent = "Write something first."; return; }
@@ -123,6 +123,6 @@ $("#write").onsubmit = async e => {
 window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if(THREADS[h]){ cur = h; load(); } });
 load(); ppLine();
 </script>
-<footer class="sj-foot"><div class="sj-width"><span>Based on the <a href="/about.html">Five Functions</a> model by Jeremiah&nbsp;White&nbsp;III.</span><span><a href="/privacy.html">Privacy</a> &nbsp; &nbsp; © 2026 White Sports Ventures</span></div></footer>
+<footer class="sj-foot"><div class="sj-width"><span>Based on the <a href="/about">Five Functions</a> model by Jeremiah&nbsp;White&nbsp;III.</span><span><a href="/privacy">Privacy</a> &nbsp; &nbsp; © 2026 White Sports Ventures</span></div></footer>
 </body>
 </html>

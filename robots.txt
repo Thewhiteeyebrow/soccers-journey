@@ -1,116 +1,116 @@
 # Everyone is welcome to crawl and index this site, search engines and AI assistants included.
 User-agent: *
 Allow: /
-Disallow: /admin.html
-Disallow: /mod.html
-Disallow: /check.html
+Disallow: /admin
+Disallow: /mod
+Disallow: /check
 
 User-agent: Googlebot
 Allow: /
-Disallow: /admin.html
-Disallow: /mod.html
-Disallow: /check.html
+Disallow: /admin
+Disallow: /mod
+Disallow: /check
 
 User-agent: Googlebot-Video
 Allow: /
-Disallow: /admin.html
-Disallow: /mod.html
-Disallow: /check.html
+Disallow: /admin
+Disallow: /mod
+Disallow: /check
 
 User-agent: Bingbot
 Allow: /
-Disallow: /admin.html
-Disallow: /mod.html
-Disallow: /check.html
+Disallow: /admin
+Disallow: /mod
+Disallow: /check
 
 User-agent: Google-Extended
 Allow: /
-Disallow: /admin.html
-Disallow: /mod.html
-Disallow: /check.html
+Disallow: /admin
+Disallow: /mod
+Disallow: /check
 
 User-agent: GPTBot
 Allow: /
-Disallow: /admin.html
-Disallow: /mod.html
-Disallow: /check.html
+Disallow: /admin
+Disallow: /mod
+Disallow: /check
 
 User-agent: OAI-SearchBot
 Allow: /
-Disallow: /admin.html
-Disallow: /mod.html
-Disallow: /check.html
+Disallow: /admin
+Disallow: /mod
+Disallow: /check
 
 User-agent: ChatGPT-User
 Allow: /
-Disallow: /admin.html
-Disallow: /mod.html
-Disallow: /check.html
+Disallow: /admin
+Disallow: /mod
+Disallow: /check
 
 User-agent: ClaudeBot
 Allow: /
-Disallow: /admin.html
-Disallow: /mod.html
-Disallow: /check.html
+Disallow: /admin
+Disallow: /mod
+Disallow: /check
 
 User-agent: Claude-SearchBot
 Allow: /
-Disallow: /admin.html
-Disallow: /mod.html
-Disallow: /check.html
+Disallow: /admin
+Disallow: /mod
+Disallow: /check
 
 User-agent: Claude-User
 Allow: /
-Disallow: /admin.html
-Disallow: /mod.html
-Disallow: /check.html
+Disallow: /admin
+Disallow: /mod
+Disallow: /check
 
 User-agent: PerplexityBot
 Allow: /
-Disallow: /admin.html
-Disallow: /mod.html
-Disallow: /check.html
+Disallow: /admin
+Disallow: /mod
+Disallow: /check
 
 User-agent: Perplexity-User
 Allow: /
-Disallow: /admin.html
-Disallow: /mod.html
-Disallow: /check.html
+Disallow: /admin
+Disallow: /mod
+Disallow: /check
 
 User-agent: Applebot
 Allow: /
-Disallow: /admin.html
-Disallow: /mod.html
-Disallow: /check.html
+Disallow: /admin
+Disallow: /mod
+Disallow: /check
 
 User-agent: Applebot-Extended
 Allow: /
-Disallow: /admin.html
-Disallow: /mod.html
-Disallow: /check.html
+Disallow: /admin
+Disallow: /mod
+Disallow: /check
 
 User-agent: CCBot
 Allow: /
-Disallow: /admin.html
-Disallow: /mod.html
-Disallow: /check.html
+Disallow: /admin
+Disallow: /mod
+Disallow: /check
 
 User-agent: Amazonbot
 Allow: /
-Disallow: /admin.html
-Disallow: /mod.html
-Disallow: /check.html
+Disallow: /admin
+Disallow: /mod
+Disallow: /check
 
 User-agent: DuckAssistBot
 Allow: /
-Disallow: /admin.html
-Disallow: /mod.html
-Disallow: /check.html
+Disallow: /admin
+Disallow: /mod
+Disallow: /check
 
 User-agent: Meta-ExternalAgent
 Allow: /
-Disallow: /admin.html
-Disallow: /mod.html
-Disallow: /check.html
+Disallow: /admin
+Disallow: /mod
+Disallow: /check
 
 Sitemap: https://soccersjourney.com/sitemap.xml
