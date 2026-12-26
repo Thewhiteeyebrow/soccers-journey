@@ -209,6 +209,7 @@ function renderGallery(){
   $("#filters").classList.toggle('filtered',!!(state.tag||state.thread||state.hl||Object.values(state.tracks).includes(false)));
   $("#show-more").hidden=limit>=result.length;
   if(!timeline)collection.replaceChildren(...result.slice(0,limit).map(item));
+  paintPicks();
   rooms.querySelectorAll("a").forEach(a=>{
     const active=+a.dataset.dec===decadeFilter;
     a.classList.toggle("cur",active);
@@ -301,6 +302,7 @@ document.addEventListener("click",ev=>{
  const a=ev.target.closest?.("a[data-go],a[data-dec]");
  if(!a||ev.defaultPrevented||ev.button||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;
  ev.preventDefault();
+ if(picking&&a.dataset.go&&a.closest("#collection,#canvas")){togglePick(a.dataset.go);return}
  if(a.dataset.go)showReader(a.dataset.go,"push");
  else chooseDecade(Number(a.dataset.dec),"push");
 });
@@ -309,6 +311,43 @@ function route(){
  const d=Number(location.pathname.match(/\/museum\/(\d{4})s\/?$/)?.[1])||0;
  if(id){showReader(id,location.hash?"replace":"none");return}
  returnPanel();chooseDecade(PD[d]?d:0,"none");
+}
+/* ---------- make a post: one to three exhibits become Instagram-size pictures, drawn on the visitor's device ---------- */
+const picks=[], MAXPICK=3; let picking=false;
+const tray=$("#post-tray"), pickBtn=$("#post-pick");
+function postItem(e){
+ const v=V[e.id], pic=v&&v.k==="img";
+ return {year:yr(e),track:TRACKS[e.tr],hl:e.hl?(e.hl==="high"?"High":"Low"):"",title:e.t,text:e.d,source:(e.src[0]||[])[0]||"",
+  img:pic?"/museum/img/"+v.f:"",tag:pic?(v.rec?"Illustration, not a photograph":"Archive image"):"",
+  credit:pic?(v.rec?"Illustration, not a photograph.":"Image: "+v.cap):"",big:v&&v.k==="num"?String(v.n):"",unit:v&&v.k==="num"?v.u:""};
+}
+function makePost(ids){
+ const list=ids.map(k=>byId[k]).filter(Boolean).sort((a,b)=>a.y-b.y); if(!list.length||!window.SJPost)return;
+ const caption=list.map(e=>yr(e)+": "+e.t+(/[.!?]$/.test(e.t)?"":".")+" "+e.d).join("\n\n")+
+  "\n\nFrom the History Museum at Soccer’s Journey: "+EV.length+" exhibits on American soccer since the 1860s, each with its sources. soccersjourney.com/museum\n\n#soccerhistory #americansoccer #ussoccer #soccersjourney";
+ SJPost.exhibits(list.map(postItem),{caption,link:"https://soccersjourney.com"+pathOf(list[0].id)});
+}
+function paintPicks(){
+ if(!tray)return;
+ collection.querySelectorAll(".exhibit").forEach(a=>{const i=picks.indexOf(a.dataset.go);a.classList.toggle("picked",i>=0);const f=a.querySelector(".frame");if(i>=0)f.dataset.n=i+1;else delete f.dataset.n;
+  if(picking)a.setAttribute("aria-pressed",i>=0);else a.removeAttribute("aria-pressed")});
+ EV.forEach(e=>e._b.classList.toggle("picked",picks.includes(e.id)));
+ tray.hidden=!picking;
+ $("#post-count").textContent=picks.length?picks.length+" of "+MAXPICK+" chosen":"Tap up to "+MAXPICK+" exhibits";
+ $("#post-make").disabled=!picks.length;
+}
+function togglePick(id){
+ const i=picks.indexOf(id);
+ if(i>=0)picks.splice(i,1);else if(picks.length<MAXPICK)picks.push(id);else{$("#post-count").textContent="Three is the most. Tap one to take it off.";return}
+ paintPicks();
+}
+function setPicking(on){picking=on;document.body.classList.toggle("picking",on);pickBtn.setAttribute("aria-pressed",on);if(!on)picks.length=0;paintPicks()}
+if(pickBtn){
+ pickBtn.onclick=()=>setPicking(!picking);
+ $("#post-cancel").onclick=()=>setPicking(false);
+ $("#post-make").onclick=()=>makePost(picks.slice());
+ $("#post-one").onclick=()=>{if(state.sel)makePost([state.sel])};
+ addEventListener("keydown",ev=>{if(ev.key==="Escape"&&picking&&!document.querySelector("dialog[open]"))setPicking(false)});
 }
 document.documentElement.classList.add('js');
 apply();route();updateArrows();document.fonts.ready.then(updateArrows);
