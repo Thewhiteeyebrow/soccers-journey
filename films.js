@@ -9,7 +9,7 @@ const FILMS = JSON.parse(fs.readFileSync(path.join(ROOT, "films", "films.json"),
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const mmss = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
 const url = f => "/films/" + f.slug + "/";
-const PERSON = { "@type": "Person", "@id": SITE + "/about.html#jeremiah-white-iii", name: "Jeremiah White III", jobTitle: "Managing Director, White Sports Ventures", description: "Former professional soccer player who played in seven countries and earned a cap for the United States. Creator of the Five Functions model of youth soccer.", url: SITE + "/about.html", sameAs: ["https://www.instagram.com/jeremiahwhiteiii/"] };
+const PERSON = { "@type": "Person", "@id": SITE + "/about#jeremiah-white-iii", name: "Jeremiah White III", jobTitle: "Managing Director, White Sports Ventures", description: "Former professional soccer player who played in seven countries and earned a cap for the United States. Creator of the Five Functions model of youth soccer.", url: SITE + "/about", sameAs: ["https://www.instagram.com/jeremiahwhiteiii/"] };
 const ORG = { "@type": "Organization", name: "White Sports Ventures", url: "https://whitesportsventures.com" };
 const WEBSITE = { "@type": "WebSite", name: SITE_NAME, url: SITE + "/" };
 
@@ -155,7 +155,7 @@ ${others.length?`<section class="sj-width library"><div class="catalog-bar"><h2>
     fs.writeFileSync(path.join(ROOT,"films",f.slug,"index.html"),html);
   }
   const desc="Browse films about American soccer, by Jeremiah White III. Watch the films, jump to chapters, and read the transcripts.";
-  const hub = head({title:"Film Library | "+SITE_NAME,ogTitle:"The films of Soccer’s Journey",desc,path:"/films/",poster:feature.poster,pw:feature.pw,ph:feature.ph,alt:"A still from "+feature.title,
+  const hub = head({title:"Films: three short films about American youth soccer | "+SITE_NAME,ogTitle:"The films of Soccer’s Journey",desc,path:"/films/",poster:feature.poster,pw:feature.pw,ph:feature.ph,alt:"A still from "+feature.title,
     ld:[{"@type":"CollectionPage","@id":SITE+"/films/",url:SITE+"/films/",name:"Films about American soccer",description:desc,inLanguage:"en",isPartOf:WEBSITE,author:{"@id":PERSON["@id"]},mainEntity:{"@type":"ItemList",numberOfItems:ordered.length,itemListElement:ordered.map((f,i)=>({"@type":"ListItem",position:i+1,url:SITE+url(f),name:f.title}))}},PERSON,crumbs([[SITE_NAME,"/"],["Films","/films/"]])] })+
 `<section class="feature" aria-labelledby="feature-heading">
   <img src="${still(feature)}" fetchpriority="high" alt="">

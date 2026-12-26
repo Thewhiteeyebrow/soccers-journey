@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8"><script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rate where you've been | Soccer's Journey</title>
+<title>Rate a soccer club, facility, league or tournament | Soccer's Journey</title>
 <meta name="description" content="Adults rate the clubs, facilities, leagues and tournaments they have been to. Places only, never people. Tap-only scores, shown once a place has 20 ratings.">
-<link rel="canonical" href="https://soccersjourney.com/rate.html">
+<link rel="canonical" href="https://soccersjourney.com/ratings">
 <link rel="icon" type="image/svg+xml" href="/assets/home/ball.svg">
 <link rel="stylesheet" href="/assets/journey/site.css">
 <style>
@@ -49,11 +49,11 @@ select,input[type=text]{width:100%;font:500 16px/1.2 var(--font);padding:11px 12
   <div class="sj-width">
     <a href="/" class="sj-logo"><img src="/assets/home/ball.svg" width="42" height="48" alt=""><span>Soccer’s <em>Journey</em></span></a>
     <button class="sj-menu" type="button" hidden aria-label="Open menu" aria-controls="sj-links" aria-expanded="false"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h22M3 14h22M3 21h22"/><path d="M5 5l18 18M5 23 23 5"/></svg></button>
-    <nav id="sj-links" aria-label="Main"><a href="/">Home</a><a href="/films/">Films</a><a href="/map.html">Player Map</a><a href="/museum/">History Museum</a><a href="/forum.html">Forum</a><a href="/passport.html">Passport</a><a href="/about.html">About</a></nav>
+    <nav id="sj-links" aria-label="Main"><a href="/">Home</a><a href="/films/">Films</a><a href="/player-map">Player Map</a><a href="/museum/">History Museum</a><a href="/forum">Forum</a><a href="/passport">Passport</a><a href="/about">About</a></nav>
   </div>
 </header>
 <main>
-  <a href="/passport.html" style="font-size:13.5px">← Your passport</a>
+  <a href="/passport" style="font-size:13.5px">← Your passport</a>
   <div class="eye" style="margin-top:16px">Soccer's Journey · Ratings</div>
   <h1>Rate where you've been.</h1>
   <p class="ed">Clubs, facilities, leagues and tournaments, rated by the adults who were there.</p>
@@ -127,7 +127,7 @@ function open(p){ place = p; kind = p.kind; renderKinds(); scores = [0,0,0,0]; r
   $("#pScore").innerHTML = p.shown ? `<div class="big">${Number(p.overall).toFixed(1)} <span style="font-size:18px">of 5</span></div><p class="note" style="margin:4px 0 12px">From ${p.n} ratings.</p>` + KINDS[p.kind][1].map((q,i) => `<div class="bar"><span>${q}</span><i><u style="width:${p.avg[i]*20}%"></u></i><b>${Number(p.avg[i]).toFixed(1)}</b></div>`).join("") + `<div class="names"><b>Rated by:</b> ${p.names.map(esc).join(", ")}</div>`
     : `<h3>${p.fresh ? "Not on the list yet" : "Not enough ratings yet"}</h3><p style="margin:6px 0 0">${p.n} of ${p.need} ratings. The score and the names behind it appear at ${p.need}.</p>`;
   $("#place").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start" }); }
-async function ppLine(){ const p = pp(); const k = await keys(); if(!p || !p.num){ $("#ppline").innerHTML = `You need a passport to rate. <a href="map.html#passport">Put yourself on the map</a> and one is issued, no email, no account.`; $("#send").disabled = true; return; } if(!k){ $("#ppline").textContent = "This browser cannot sign with your passport. Open the map in an up-to-date browser."; $("#send").disabled = true; return; } $("#ppline").textContent = "Signed by the passport on this device. Your passport number is never shown."; }
+async function ppLine(){ const p = pp(); const k = await keys(); if(!p || !p.num){ $("#ppline").innerHTML = `You need a passport to rate. <a href="/player-map#passport">Put yourself on the map</a> and one is issued, no email, no account.`; $("#send").disabled = true; return; } if(!k){ $("#ppline").textContent = "This browser cannot sign with your passport. Open the map in an up-to-date browser."; $("#send").disabled = true; return; } $("#ppline").textContent = "Signed by the passport on this device. Your passport number is never shown."; }
 $("#name").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(search, 300); });
 $("#state").addEventListener("change", search);
 $("#rate").onsubmit = async e => {
@@ -145,6 +145,6 @@ $("#rate").onsubmit = async e => {
 };
 renderKinds(); renderQs(); ppLine();
 </script>
-<footer class="sj-foot"><div class="sj-width"><span>Based on the <a href="/about.html">Five Functions</a> model by Jeremiah&nbsp;White&nbsp;III.</span><span><a href="/privacy.html">Privacy</a> &nbsp; &nbsp; © 2026 White Sports Ventures</span></div></footer>
+<footer class="sj-foot"><div class="sj-width"><span>Based on the <a href="/about">Five Functions</a> model by Jeremiah&nbsp;White&nbsp;III.</span><span><a href="/privacy">Privacy</a> &nbsp; &nbsp; © 2026 White Sports Ventures</span></div></footer>
 </body>
 </html>

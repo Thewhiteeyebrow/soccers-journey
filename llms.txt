@@ -13,8 +13,15 @@ The site's central idea is the Five Functions model. Youth soccer is usually dra
 
 ## The map
 
-- [The player's journey map](https://soccersjourney.com/map.html): an explorable map of the Five Functions, with the decisions families face at each handoff, the evidence level for each claim, and a question box.
-- [About the map and the model](https://soccersjourney.com/about.html): who built it, how the model works and how evidence is graded.
+- [The player's journey map](https://soccersjourney.com/player-map): an explorable map of the Five Functions, with the decisions families face at each handoff, the evidence level for each claim, and a question box.
+- [About the map and the model](https://soccersjourney.com/about): who built it, how the model works and how evidence is graded.
+
+## Community and records
+
+- [The Crossroads forum](https://soccersjourney.com/forum): stories from families about the five ways a player stops (not picked, injury, money, geography, burnout) and what they did next. Stories only; every post passes an automatic check before it appears.
+- [The Passport](https://soccersjourney.com/passport): a record kept by the player of where they have been, which can be saved to a phone as a picture.
+- [Rate where you've been](https://soccersjourney.com/ratings): adults rate clubs, facilities, leagues and tournaments on four tap-only questions. Places only, never people. A score appears once a place has 20 ratings.
+- [Privacy](https://soccersjourney.com/privacy): what the site stores and what it never asks for.
 
 ## The museum
 
