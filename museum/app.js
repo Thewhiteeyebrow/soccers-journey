@@ -186,7 +186,7 @@ const normalize = s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g
 const searchIndex = new Map(EV.map(e=>[e.id,normalize([yr(e),e.t,e.d,window.MORE?.[e.id]?.[0], ...e.tags,...e.th.map(k=>THREADS[k]),TRACKS[e.tr]].join(" "))]));
 let decadeFilter=0, terms=[], limit=9, timeline=false, result=[], reading=false;
 const browsePath=()=>PD[decadeFilter]?.[0]||"/museum/";
-const browseTitle=()=>PD[decadeFilter]?.[1]||"History Museum · Soccer’s Journey";
+const browseTitle=()=>PD[decadeFilter]?.[1]||HOME_TITLE;
 const reduce=matchMedia("(prefers-reduced-motion: reduce)");
 const scrollMode=()=>reduce.matches?"instant":"smooth";
 function item(e){
