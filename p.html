@@ -60,10 +60,10 @@ async function verify(pub, alg, sig, msg){ try{ const raw = unb64(pub), s = unb6
 function claim(kind, ref, N){ const t = (N[ref] || {}).t || ref; return kind === "handoff" ? `${t}: it happened` : kind === "crossroads" ? `Stood at ${t}` : kind === "checkin" ? `Season check-in at ${t}` : kind === "journey" ? `Journey drawn at ${t}` : t; }
 function trail(pts){
   const W = 1000, H = 720; const c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
-  const img = new Image(); img.src = "img/board.webp";
-  img.onload = () => { x.drawImage(img, 0, 0, 3300, 2380, 0, 0, W, H); x.fillStyle = "rgba(13,17,32,.45)"; x.fillRect(0,0,W,H); const sx = W/3300, sy = H/2380;
-    if(pts.length > 1){ x.strokeStyle = "#e2b94f"; x.lineWidth = 3; x.setLineDash([2,9]); x.lineCap = "round"; x.beginPath(); pts.forEach((p,i) => { const px = p[0]*sx, py = p[1]*sy; if(!i) x.moveTo(px,py); else { const q = pts[i-1]; x.quadraticCurveTo((q[0]*sx+px)/2, (q[1]*sy+py)/2 - Math.abs(px-q[0]*sx)*0.12, px, py); } }); x.stroke(); x.setLineDash([]); }
-    pts.forEach(p => { x.fillStyle = "#0d1120"; x.strokeStyle = "#e2b94f"; x.lineWidth = 2.5; x.beginPath(); x.arc(p[0]*sx, p[1]*sy, 7, 0, Math.PI*2); x.fill(); x.stroke(); }); };
+  const img = new Image(); img.src = "/assets/journey/board.webp";
+  img.onload = () => { x.drawImage(img, 0, 0, 3300, 2380, 0, 0, W, H); x.fillStyle = "rgba(255,251,241,.28)"; x.fillRect(0,0,W,H); const sx = W/3300, sy = H/2380;
+    if(pts.length > 1){ x.strokeStyle = "#0f5943"; x.lineWidth = 3.5; x.setLineDash([2,9]); x.lineCap = "round"; x.beginPath(); pts.forEach((p,i) => { const px = p[0]*sx, py = p[1]*sy; if(!i) x.moveTo(px,py); else { const q = pts[i-1]; x.quadraticCurveTo((q[0]*sx+px)/2, (q[1]*sy+py)/2 - Math.abs(px-q[0]*sx)*0.12, px, py); } }); x.stroke(); x.setLineDash([]); }
+    pts.forEach(p => { x.fillStyle = "#f6b637"; x.strokeStyle = "#112f29"; x.lineWidth = 2.5; x.beginPath(); x.arc(p[0]*sx, p[1]*sy, 7, 0, Math.PI*2); x.fill(); x.stroke(); }); };
   const w = document.createElement("div"); w.className = "trail"; w.appendChild(c); return w;
 }
 (async () => {

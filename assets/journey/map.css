@@ -204,3 +204,16 @@ body.lite:not(.phone) #board{display:block}
  #place .plbtns button,#place .pchips button,#place .ppb{font-size:.8rem;padding:7px 10px}
  #place .ptop{padding-bottom:25px}
 }
+
+/* share box and journey box: light backdrop and cream card, matching the site */
+body.paper #journey,body.paper #share{background:rgba(17,47,41,.4);backdrop-filter:blur(6px)}
+body.paper .sbox{background:var(--cream);border:1px solid #cbd3c9;box-shadow:0 12px 40px #112f292e;color:var(--forest)}
+body.paper .sbox img{width:auto;max-width:100%;margin:14px auto;background:none;border:1px solid #deded0;border-radius:16px}
+body.paper #sharefmt{background:#eceadb}
+body.paper #sharefmt button{color:#495b52}
+body.paper #sharefmt button.on{background:#0f5943;color:#fff}
+body.paper .srow .btn{background:#fff;color:#112f29;border:1px solid #c9cdbd;border-radius:100px;font-weight:700;font-size:14px;padding:11px 14px;min-height:44px;backdrop-filter:none}
+body.paper .srow .btn:hover{border-color:#0f5943}
+body.paper .srow .btn.primary{background:#0f5943;color:#fff;border-color:#0f5943}
+body.paper #share .tiny{color:#495b52}
+body.paper #card .btn.primary,body.paper #mine .btn.primary,body.paper .slide .btn.primary{background:#0f5943;color:#fff;border-color:#0f5943}

@@ -43,7 +43,7 @@
 :root body .fun :is(th,td){border-bottom-color:#deded0}
 :root body .cover{background:linear-gradient(160deg,#fff7e0,#fdeec4);border-color:#f0cf7c}
 :root body .ic{background:#eef5ee;color:#0f5943;border-color:#cfe0d2}
-:root body .trail{background:#112f29;border-color:#deded0}
+:root body .trail{background:#eef5ee;border-color:#deded0}
 :root body :is(a,button,input,textarea,summary):focus-visible{outline:3px solid #1f6feb;outline-offset:3px}
 :root body main>footer,:root body>footer:not(.sj-foot){color:#56665f;border-top-color:#deded0}
 :root body .paperToggle{display:none}
