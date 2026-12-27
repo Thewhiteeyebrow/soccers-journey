@@ -163,7 +163,7 @@ ${others.length?`<section class="sj-width library"><div class="catalog-bar"><h2>
     fs.writeFileSync(path.join(ROOT,"films",f.slug,"index.html"),html);
   }
   const desc="Browse films about American soccer, by Jeremiah White III. Watch the films, jump to chapters, and read the transcripts.";
-  const hub = head({title:"Films: three short films about American youth soccer | "+SITE_NAME,ogTitle:"The films of Soccer’s Journey",desc,path:"/films/",poster:feature.poster,pw:feature.pw,ph:feature.ph,alt:"A still from "+feature.title,
+  const hub = head({title:"Films: "+(["one","two","three","four","five","six","seven","eight","nine","ten"][ordered.length-1]||ordered.length)+" short films about American youth soccer | "+SITE_NAME,ogTitle:"The films of Soccer’s Journey",desc,path:"/films/",poster:feature.poster,pw:feature.pw,ph:feature.ph,alt:"A still from "+feature.title,
     ld:[{"@type":"CollectionPage","@id":SITE+"/films/",url:SITE+"/films/",name:"Films about American soccer",description:desc,inLanguage:"en",isPartOf:WEBSITE,author:{"@id":PERSON["@id"]},mainEntity:{"@type":"ItemList",numberOfItems:ordered.length,itemListElement:ordered.map((f,i)=>({"@type":"ListItem",position:i+1,url:SITE+url(f),name:f.title}))}},PERSON,crumbs([[SITE_NAME,"/"],["Films","/films/"]])] })+
 `<section class="feature" aria-labelledby="feature-heading">
   <img src="${still(feature)}" fetchpriority="high" alt="">
