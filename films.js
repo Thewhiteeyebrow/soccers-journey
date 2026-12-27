@@ -9,7 +9,7 @@ const FILMS = JSON.parse(fs.readFileSync(path.join(ROOT, "films", "films.json"),
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const mmss = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
 const url = f => "/films/" + f.slug + "/";
-const PERSON = { "@type": "Person", "@id": SITE + "/about#jeremiah-white-iii", name: "Jeremiah White III", jobTitle: "Managing Director, White Sports Ventures", description: "Former professional soccer player who played in seven countries and earned a cap for the United States. Creator of the Five Functions model of youth soccer.", url: SITE + "/about", sameAs: ["https://www.instagram.com/jeremiahwhiteiii/"] };
+const PERSON = { "@type": "Person", "@id": SITE + "/about#jeremiah-white-iii", name: "Jeremiah White III", jobTitle: "Managing Director, White Sports Ventures", description: "Former professional soccer player who played in seven countries and earned a cap for the United States. Creator of the Five Functions model of youth soccer.", url: SITE + "/about", sameAs: ["https://www.instagram.com/jeremiahwhiteiii/", "https://jeremiahwhiteiii.com", "https://jeremiahwhitesoccer.com"] };
 const ORG = { "@type": "Organization", name: "White Sports Ventures", url: "https://whitesportsventures.com" };
 const WEBSITE = { "@type": "WebSite", name: SITE_NAME, url: SITE + "/" };
 

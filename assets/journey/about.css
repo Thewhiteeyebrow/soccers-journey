@@ -43,6 +43,7 @@
 .founder h2{font-size:clamp(3rem,4.6vw,5.3rem);margin-top:22px}
 .founder a,.questions a{font-weight:640;text-underline-offset:.19em}
 .founder a:hover{color:#ffe69d}
+.founder-links{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
 .founder .bio p:first-child{font:490 clamp(1.35rem,1.75vw,1.9rem)/1.4 var(--display);letter-spacing:-.015em;color:var(--cream)}
 .questions ul{display:grid;gap:10px;padding:0;list-style:none;margin:20px 0 0}
 .questions li{display:flex;align-items:baseline;gap:12px}
