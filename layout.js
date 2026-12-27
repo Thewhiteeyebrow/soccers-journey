@@ -13,5 +13,7 @@ const head = `<script>document.documentElement.classList.add("js")</script>
 <link rel="preload" as="font" href="/assets/home/fonts/dm-sans.woff2" type="font/woff2" crossorigin>
 <link rel="icon" type="image/svg+xml" href="/assets/home/ball.svg">
 <link rel="stylesheet" href="/assets/journey/site.css">
-<script defer src="/assets/journey/site.js"></script>`;
+<script defer src="/assets/journey/site.js"></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.va("beforeSend",function(e){try{var u=new URL(e.url);u.search="";u.hash="";e.url=u.toString()}catch(x){}return e})</script>
+<script defer src="/_vercel/insights/script.js"></script>`;
 module.exports={head,header,footer};
