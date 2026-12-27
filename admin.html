@@ -171,7 +171,10 @@ async function loadCounts(){ try{ const j = await api("counts", { days: 30 });
   const exn = {}; try{ Object.keys(window.PT || {}).forEach(k => exn[k] = String(window.PT[k][1]).replace(/ \| Soccer.s Journey$/, "")); }catch(e){}
   const SH = [["post_made","Museum post made"],["post_shared","Museum post: Share tapped"],["post_saved","Museum post: pictures saved"],["post_caption","Museum post: caption copied"],["card_made","Film picture made"],["card_shared","Film picture: Share tapped"],["card_saved","Film picture: saved"],["card_caption","Film picture: caption copied"],["link_fb","Facebook link"],["link_li","LinkedIn link"],["link_x","X link"],["link_email","Email link"],["link_copy","Film link copied"],["link_native","Film link: Share tapped"],["jcard_shared","Journey card: Share tapped"],["jcard_saved","Journey card: saved"],["jcard_copy","Journey card: link copied"]];
   const shares = `<div><table class="fun"><tr><th>Sharing</th><th>visits</th></tr>` + SH.map(r => `<tr><td>${r[1]}</td><td>${g(r[0])}</td></tr>`).join("") + `</table></div>`;
-  $("#tops").innerHTML = top("ex:", exn, "Exhibits") + top("pl:", places, "Places on the map") + shares;
+  const FILMS = [["film","Pyramid, field, everyone"],["film2","A circle, not a pyramid"],["film3","A sport you grow old in"],["film4","The terrible truth about coaching"]];
+  const FK = SH.filter(r => /^(card|link)_/.test(r[0]));
+  const byFilm = `<div><table class="fun"><tr><th>Sharing by film</th>` + FILMS.map(f => `<th>${f[1]}</th>`).join("") + `</tr>` + FK.map(r => `<tr><td>${r[1]}</td>` + FILMS.map(f => `<td>${g("sh:" + f[0] + ":" + r[0])}</td>`).join("") + `</tr>`).join("") + `</table><p class="note">Counted per film from Dec 27, 2026. Earlier film shares are only in the site-wide table.</p></div>`;
+  $("#tops").innerHTML = top("ex:", exn, "Exhibits") + top("pl:", places, "Places on the map") + shares + byFilm;
   const L = g("landed"), pct = n => L ? Math.round(100*n/L) + "%" : "";
   let h = `<table class="fun"><tr><th></th>${EV.map(e => `<th>${e}</th>`).join("")}</tr><tr><td><b>30 days</b></td>${EV.map(e => `<td><b>${g(e)}</b> <span class="muted">${e === "landed" ? "" : pct(g(e))}</span></td>`).join("")}</tr>`;
   for(const d of Object.keys(days).sort().reverse().slice(0,14)) h += `<tr><td>${esc(d)}</td>${EV.map(e => `<td>${days[d][e]||0}</td>`).join("")}</tr>`;

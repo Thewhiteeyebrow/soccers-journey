@@ -95,6 +95,9 @@
 <script src="/assets/journey/sharepost.js"></script>
 <script>
 (function(){
+  /* Shares are counted twice: once for the whole site, once for this film. */
+  var one = document.querySelector("video[data-ev]"), base = window.sjHit;
+  if(one && base) window.sjHit = function(e){ base(e); if(/^(card|link)_/.test(e)) base("sh:" + one.getAttribute("data-ev") + ":" + e); };
   document.querySelectorAll("video[data-ev]").forEach(function(v){ var e = v.getAttribute("data-ev");
     v.addEventListener("play", function(){ window.sjHit?.(e + "_play"); });
     v.addEventListener("timeupdate", function(){ if(v.duration && v.currentTime >= v.duration - 5) window.sjHit?.(e + "_done"); }); });
