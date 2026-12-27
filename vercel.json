@@ -36,14 +36,14 @@
   ],
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "www.soccersjourney.com"
         }
       ],
-      "destination": "https://soccersjourney.com/:path*",
+      "destination": "https://soccersjourney.com/$1",
       "permanent": true
     },
     {
