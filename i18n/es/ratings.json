@@ -1,0 +1,140 @@
+{
+ "text": {
+  "Rate a soccer club, facility, league or tournament | Soccer's Journey": "Califica un club, una instalación, una liga o un torneo de fútbol | Soccer's Journey",
+  "Adults rate the clubs, facilities, leagues and tournaments they have been to. Places only, never people. Tap-only scores, shown once a place has 20 ratings.": "Los adultos califican los clubes, instalaciones, ligas y torneos donde han estado. Solo lugares, nunca personas. Puntajes con un toque, que se muestran cuando un lugar tiene 20 calificaciones.",
+  "← Your passport": "← Tu pasaporte",
+  "Soccer's Journey · Ratings": "Soccer's Journey · Calificaciones",
+  "Rate where you've been.": "Califica dónde has estado.",
+  "Clubs, facilities, leagues and tournaments, rated by the adults who were there.": "Clubes, instalaciones, ligas y torneos, calificados por los adultos que estuvieron ahí.",
+  "How this works": "Cómo funciona",
+  "Places only. Never a person, and never a single team.": "Solo lugares. Nunca una persona y nunca un equipo en particular.",
+  "Adults only. Players under 18 do not rate.": "Solo adultos. Los jugadores menores de 18 años no califican.",
+  "Your full name is shown with the place once its score is public. No comments, taps only.": "Tu nombre completo se muestra junto al lugar cuando su puntaje es público. Sin comentarios, solo toques.",
+  "One rating per passport per place. You can change yours.": "Una calificación por pasaporte y por lugar. Puedes cambiar la tuya.",
+  "Nothing is shown for a place until it has 20 ratings.": "No se muestra nada de un lugar hasta que tiene 20 calificaciones.",
+  "Find a place": "Busca un lugar",
+  "Kind of place": "Tipo de lugar",
+  "Name of the place": "Nombre del lugar",
+  "Start typing its name": "Empieza a escribir su nombre",
+  "State": "Estado",
+  "Pick": "Elige",
+  "Your rating": "Tu calificación",
+  "Your full name (shown publicly)": "Tu nombre completo (se muestra públicamente)",
+  "I am 18 or older, I have been to this place, and I am rating the place, not a person.": "Tengo 18 años o más, he estado en este lugar y estoy calificando el lugar, no a una persona.",
+  "Save my rating": "Guardar mi calificación"
+ },
+ "js": [
+  [
+   "[\"Club\", [\"Coaching\", \"What you get for the cost\", \"Communication with families\", \"How players are treated\"]]",
+   "[\"Club\", [\"Entrenamiento\", \"Lo que recibes por lo que pagas\", \"Comunicación con las familias\", \"Cómo se trata a los jugadores\"]]"
+  ],
+  [
+   "[\"Facility\", [\"Field quality\", \"Safety\", \"Access and parking\", \"What you get for the cost\"]]",
+   "[\"Instalación\", [\"Calidad de la cancha\", \"Seguridad\", \"Acceso y estacionamiento\", \"Lo que recibes por lo que pagas\"]]"
+  ],
+  [
+   "[\"League\", [\"Organization\", \"Scheduling\", \"Fair, even games\", \"What you get for the cost\"]]",
+   "[\"Liga\", [\"Organización\", \"Calendario\", \"Partidos justos y parejos\", \"Lo que recibes por lo que pagas\"]]"
+  ],
+  [
+   "[\"Tournament\", [\"Organization\", \"Fields\", \"Schedule and travel\", \"What you get for the cost\"]]",
+   "[\"Torneo\", [\"Organización\", \"Canchas\", \"Horarios y viajes\", \"Lo que recibes por lo que pagas\"]]"
+  ],
+  [
+   "aria-label=\"${n} of 5\"",
+   "aria-label=\"${n} de 5\""
+  ],
+  [
+   "<span>Poor</span><span>Excellent</span>",
+   "<span>Malo</span><span>Excelente</span>"
+  ],
+  [
+   "The list did not load. ",
+   "La lista no cargó. "
+  ],
+  [
+   "${p.n} rating${p.n===1?\"\":\"s\"}",
+   "${p.n} ${p.n===1?\"calificación\":\"calificaciones\"}"
+  ],
+  [
+   "Add “${esc(q)}” as a new ${KINDS[kind][0].toLowerCase()}",
+   "Agregar “${esc(q)}” como ${kind===\"club\"||kind===\"tournament\"?\"nuevo\":\"nueva\"} ${KINDS[kind][0].toLowerCase()}"
+  ],
+  [
+   "\"pick a state first\"",
+   "\"elige un estado primero\""
+  ],
+  [
+   "That place did not load. ",
+   "Ese lugar no cargó. "
+  ],
+  [
+   "<span style=\"font-size:18px\">of 5</span>",
+   "<span style=\"font-size:18px\">de 5</span>"
+  ],
+  [
+   "From ${p.n} ratings.",
+   "De ${p.n} calificaciones."
+  ],
+  [
+   "<b>Rated by:</b>",
+   "<b>Calificado por:</b>"
+  ],
+  [
+   "\"Not on the list yet\" : \"Not enough ratings yet\"",
+   "\"Todavía no está en la lista\" : \"Todavía no hay suficientes calificaciones\""
+  ],
+  [
+   "${p.n} of ${p.need} ratings. The score and the names behind it appear at ${p.need}.",
+   "${p.n} de ${p.need} calificaciones. El puntaje y los nombres que lo respaldan aparecen al llegar a ${p.need}."
+  ],
+  [
+   "You need a passport to rate. <a href=\"/player-map#passport\">Put yourself on the map</a> and one is issued, no email, no account.",
+   "Necesitas un pasaporte para calificar. <a href=\"/es/player-map#passport\">Ponte en el mapa</a> y se te emite uno, sin correo y sin cuenta."
+  ],
+  [
+   "This browser cannot sign with your passport. Open the map in an up-to-date browser.",
+   "Este navegador no puede firmar con tu pasaporte. Abre el mapa en un navegador actualizado."
+  ],
+  [
+   "Signed by the passport on this device. Your passport number is never shown.",
+   "Firmado con el pasaporte de este dispositivo. Tu número de pasaporte nunca se muestra."
+  ],
+  [
+   "Pick a place first.",
+   "Elige un lugar primero."
+  ],
+  [
+   "Tap a score for all four.",
+   "Toca un puntaje en las cuatro."
+  ],
+  [
+   "Enter your first and last name.",
+   "Escribe tu nombre y apellido."
+  ],
+  [
+   "Tick the box to confirm you are 18 or older.",
+   "Marca la casilla para confirmar que tienes 18 años o más."
+  ],
+  [
+   "Checking the names…",
+   "Revisando los nombres…"
+  ],
+  [
+   "Saved. Thank you.",
+   "Guardado. Gracias."
+  ],
+  [
+   "Saved. You can change it any time.",
+   "Guardado. Puedes cambiarla cuando quieras."
+  ],
+  [
+   "That is enough for today. Come back tomorrow.",
+   "Ya es suficiente por hoy. Vuelve mañana."
+  ],
+  [
+   "\"It did not go through. \"",
+   "\"No se envió. \""
+  ]
+ ]
+}

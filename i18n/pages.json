@@ -1,0 +1,52 @@
+[
+ {
+  "src": "index.html",
+  "url": "/",
+  "tr": [
+   "index.json"
+  ]
+ },
+ {
+  "src": "about.html",
+  "url": "/about",
+  "tr": [
+   "about.json"
+  ]
+ },
+ {
+  "src": "privacy.html",
+  "url": "/privacy",
+  "tr": [
+   "privacy.json"
+  ]
+ },
+ {
+  "src": "forum.html",
+  "url": "/forum",
+  "tr": [
+   "forum.json"
+  ]
+ },
+ {
+  "src": "ratings.html",
+  "url": "/ratings",
+  "tr": [
+   "ratings.json"
+  ]
+ },
+ {
+  "src": "films/index.html",
+  "url": "/films/",
+  "tr": [
+   "films.json"
+  ]
+ },
+ {
+  "src": "films/pyramid-field-everyone/index.html",
+  "url": "/films/pyramid-field-everyone/",
+  "tr": [
+   "films.json",
+   "film1.json"
+  ]
+ }
+]

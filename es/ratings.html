@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Califica un club, una instalación, una liga o un torneo de fútbol | Soccer's Journey</title>
+<meta name="description" content="Los adultos califican los clubes, instalaciones, ligas y torneos donde han estado. Solo lugares, nunca personas. Puntajes con un toque, que se muestran cuando un lugar tiene 20 calificaciones.">
+<link rel="canonical" href="https://soccersjourney.com/es/ratings">
+<link rel="icon" type="image/svg+xml" href="/assets/home/ball.svg">
+<link rel="stylesheet" href="/assets/journey/site.css">
+<style>
+*{box-sizing:border-box}body{margin:0}
+main{max-width:760px;margin:0 auto;padding:28px 18px 80px}
+h1,h2,h3{margin:0}h1{font-size:36px;line-height:1.05;margin:14px 0 6px}h2{font-size:24px;margin:30px 0 8px}h3{font-size:19px}
+p,li{line-height:1.55;font-size:15.5px}
+.eye{font:600 11px/1 var(--font);letter-spacing:.14em;text-transform:uppercase}
+.ed{font-family:var(--head);font-style:italic;font-size:15px;margin:0}
+.rules{border:1px solid;border-radius:12px;padding:14px 16px;margin:18px 0}.rules b{font-family:var(--head);font-size:17px;display:block;margin-bottom:4px}.rules ul{margin:0;padding-left:18px}
+.cell{border:1px solid;border-radius:12px;padding:16px;margin-top:12px}
+.pick{display:grid;grid-template-columns:1fr 110px;gap:10px}
+label{display:block;font-size:13px;font-weight:650;margin:12px 0 5px}
+select,input[type=text]{width:100%;font:500 16px/1.2 var(--font);padding:11px 12px;border:1px solid;border-radius:8px;min-height:46px}
+.kinds{display:flex;gap:8px;flex-wrap:wrap}
+.kinds button,.sug button{font:650 14px/1 var(--font);border:1px solid #c9cdbd;background:#fff;color:#112f29;border-radius:100px;padding:10px 15px;min-height:44px;cursor:pointer}
+.kinds button[aria-pressed=true]{background:#0f5943;color:#fff;border-color:#0f5943}
+.sug{display:grid;gap:6px;margin-top:8px}.sug button{border-radius:10px;text-align:left;display:flex;justify-content:space-between;gap:10px;align-items:center}.sug span{font-weight:500;color:#56665f;font-size:12.5px}
+.q{padding:12px 0;border-top:1px solid #deded0}.q:first-of-type{border-top:0}.q b{display:block;font-size:15.5px}.q small{color:#56665f;font-size:12.5px}
+.dots{display:flex;gap:8px;margin-top:8px}
+.dots button{width:48px;height:48px;border-radius:50%;border:1px solid #c9cdbd;background:#fff;color:#112f29;font:700 16px/1 var(--font);cursor:pointer}
+.dots button[aria-pressed=true]{background:#f6b637;border-color:#d99a12}
+.ends{display:flex;justify-content:space-between;max-width:272px;font-size:11.5px;color:#56665f;margin-top:4px}
+.bar{display:grid;grid-template-columns:150px 1fr 34px;gap:10px;align-items:center;font-size:14px;margin:8px 0}.bar i{display:block;height:10px;border-radius:10px;background:#eceadb;overflow:hidden}.bar i u{display:block;height:100%;background:#0f5943;border-radius:10px}
+.big{font-family:var(--head);font-size:44px;line-height:1}
+.names{font-size:13px;color:#56665f;line-height:1.6;margin-top:10px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;margin-top:14px;font-weight:500}.check input{width:22px;height:22px;margin:0;flex:0 0 22px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.btn{display:inline-flex;align-items:center;cursor:pointer;text-decoration:none}.btn[disabled]{opacity:.5;cursor:default}
+.note{font-size:13px;line-height:1.5}
+[hidden]{display:none!important}
+@media (max-width:560px){h1{font-size:30px}.bar{grid-template-columns:120px 1fr 30px}.dots button{width:44px;height:44px}}
+</style>
+<link rel="stylesheet" href="/assets/journey/pages.css">
+<script defer src="/assets/journey/site.es.js"></script>
+<link rel="preload" as="font" href="/assets/home/fonts/fraunces.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="/assets/home/fonts/dm-sans.woff2" type="font/woff2" crossorigin>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.va("beforeSend",function(e){try{var u=new URL(e.url);u.search="";u.hash="";e.url=u.toString()}catch(x){}return e})</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<link rel="alternate" hreflang="en" href="https://soccersjourney.com/ratings">
+<link rel="alternate" hreflang="es" href="https://soccersjourney.com/es/ratings">
+<link rel="alternate" hreflang="x-default" href="https://soccersjourney.com/ratings">
+</head>
+<body>
+<header class="sj-head">
+  <div class="sj-width">
+    <a href="/es/" class="sj-logo"><img src="/assets/home/ball.svg" width="42" height="48" alt=""><span>Soccer’s <em>Journey</em></span></a>
+    <button class="sj-menu" type="button" hidden aria-label="Abrir menú" aria-controls="sj-links" aria-expanded="false"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h22M3 14h22M3 21h22"/><path d="M5 5l18 18M5 23 23 5"/></svg></button>
+    <nav id="sj-links" aria-label="Principal"><a href="/es/">Inicio</a><a href="/es/films/">Películas</a><a href="/player-map">Mapa del jugador</a><a href="/museum/">Museo de Historia</a><a href="/es/forum">Foro</a><a href="/passport">Pasaporte</a><a href="/es/about">Acerca de</a><a class="lang" href="/ratings" lang="en" hreflang="en">English</a></nav>
+  </div>
+</header>
+<main>
+  <a href="/passport" style="font-size:13.5px">← Tu pasaporte</a>
+  <div class="eye" style="margin-top:16px">Soccer's Journey · Calificaciones</div>
+  <h1>Califica dónde has estado.</h1>
+  <p class="ed">Clubes, instalaciones, ligas y torneos, calificados por los adultos que estuvieron ahí.</p>
+
+  <div class="rules"><b>Cómo funciona</b>
+    <ul>
+      <li>Solo lugares. Nunca una persona y nunca un equipo en particular.</li>
+      <li>Solo adultos. Los jugadores menores de 18 años no califican.</li>
+      <li>Tu nombre completo se muestra junto al lugar cuando su puntaje es público. Sin comentarios, solo toques.</li>
+      <li>Una calificación por pasaporte y por lugar. Puedes cambiar la tuya.</li>
+      <li>No se muestra nada de un lugar hasta que tiene 20 calificaciones.</li>
+    </ul>
+  </div>
+
+  <h2>Busca un lugar</h2>
+  <div class="kinds" id="kinds" role="group" aria-label="Tipo de lugar"></div>
+  <div class="pick">
+    <div><label for="name">Nombre del lugar</label><input type="text" id="name" maxlength="80" autocomplete="off" placeholder="Empieza a escribir su nombre"></div>
+    <div><label for="state">Estado</label><select id="state"><option value="">Elige</option><option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option><option>CO</option><option>CT</option><option>DE</option><option>DC</option><option>FL</option><option>GA</option><option>HI</option><option>ID</option><option>IL</option><option>IN</option><option>IA</option><option>KS</option><option>KY</option><option>LA</option><option>ME</option><option>MD</option><option>MA</option><option>MI</option><option>MN</option><option>MS</option><option>MO</option><option>MT</option><option>NE</option><option>NV</option><option>NH</option><option>NJ</option><option>NM</option><option>NY</option><option>NC</option><option>ND</option><option>OH</option><option>OK</option><option>OR</option><option>PA</option><option>RI</option><option>SC</option><option>SD</option><option>TN</option><option>TX</option><option>UT</option><option>VT</option><option>VA</option><option>WA</option><option>WV</option><option>WI</option><option>WY</option></select></div>
+  </div>
+  <div class="sug" id="sug" aria-live="polite"></div>
+
+  <section id="place" hidden>
+    <h2 id="pName"></h2>
+    <p class="ed" id="pMeta"></p>
+    <div class="cell" id="pScore"></div>
+
+    <h2>Tu calificación</h2>
+    <form class="cell" id="rate">
+      <div id="qs"></div>
+      <label for="rater">Tu nombre completo (se muestra públicamente)</label>
+      <input type="text" id="rater" maxlength="60" autocomplete="name">
+      <label class="check"><input type="checkbox" id="adult"> <span>Tengo 18 años o más, he estado en este lugar y estoy calificando el lugar, no a una persona.</span></label>
+      <div class="row"><button class="btn primary" id="send" type="submit">Guardar mi calificación</button></div>
+      <p class="note" id="status" role="status"></p>
+      <p class="note" id="ppline"></p>
+    </form>
+  </section>
+</main>
+<script>
+const SJ = { url: "https://jacakuicfwclkvjzxdgh.supabase.co" };
+const KINDS = {
+  club:       ["Club", ["Entrenamiento", "Lo que recibes por lo que pagas", "Comunicación con las familias", "Cómo se trata a los jugadores"]],
+  facility:   ["Instalación", ["Calidad de la cancha", "Seguridad", "Acceso y estacionamiento", "Lo que recibes por lo que pagas"]],
+  league:     ["Liga", ["Organización", "Calendario", "Partidos justos y parejos", "Lo que recibes por lo que pagas"]],
+  tournament: ["Torneo", ["Organización", "Canchas", "Horarios y viajes", "Lo que recibes por lo que pagas"]]
+};
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let kind = "club", place = null, scores = [0,0,0,0], timer = null;
+/* ----- the passport on this device, used only to sign ----- */
+const enc = new TextEncoder(); const PK8 = Uint8Array.from([0x30,0x2e,0x02,0x01,0x00,0x30,0x05,0x06,0x03,0x2b,0x65,0x70,0x04,0x22,0x04,0x20]);
+const b64 = u8 => btoa(String.fromCharCode(...new Uint8Array(u8))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const unhex = h => Uint8Array.from(h.match(/.{2}/g).map(x => parseInt(x,16)));
+async function sha(s){ const d = await crypto.subtle.digest("SHA-256", enc.encode(s)); return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2,"0")).join(""); }
+function pp(){ try{ return JSON.parse(localStorage.getItem("sj.pp")) || null; }catch(e){ return null; } }
+async function keys(){ const p = pp(); if(!p || !p.num) return null; try{ if(p.alg === "ed25519" && p.seed){ const pk8 = new Uint8Array(48); pk8.set(PK8); pk8.set(unhex(p.seed), 16); return { priv: await crypto.subtle.importKey("pkcs8", pk8, { name:"Ed25519" }, false, ["sign"]), alg:"ed25519", num: p.num }; } if(p.alg === "p256" && p.jwk) return { priv: await crypto.subtle.importKey("jwk", p.jwk, { name:"ECDSA", namedCurve:"P-256" }, false, ["sign"]), alg:"p256", num: p.num }; }catch(e){} return null; }
+async function sign(msg){ const k = await keys(); if(!k) return null; return { number: k.num, sig: b64(k.alg === "ed25519" ? await crypto.subtle.sign({ name:"Ed25519" }, k.priv, enc.encode(msg)) : await crypto.subtle.sign({ name:"ECDSA", hash:"SHA-256" }, k.priv, enc.encode(msg))) }; }
+async function call(fn, body){ const r = await fetch(SJ.url + "/functions/v1/sj-rate", { method:"POST", headers:{ "content-type":"application/json" }, body: JSON.stringify({ fn, body }) }); const j = await r.json().catch(() => ({})); if(!r.ok) throw Object.assign(new Error(j.error || r.status), { why: j.why, status: r.status }); return j; }
+function renderKinds(){ $("#kinds").innerHTML = Object.entries(KINDS).map(([k,[t]]) => `<button type="button" data-k="${k}" aria-pressed="${k===kind}">${t}</button>`).join(""); document.querySelectorAll("#kinds button").forEach(b => b.onclick = () => { kind = b.dataset.k; place = null; $("#place").hidden = true; renderKinds(); search(); }); }
+function renderQs(){ $("#qs").innerHTML = KINDS[kind][1].map((q,i) => `<div class="q"><b id="q${i}">${q}</b><div class="dots" role="group" aria-labelledby="q${i}">${[1,2,3,4,5].map(n => `<button type="button" data-q="${i}" data-n="${n}" aria-pressed="${scores[i]===n}" aria-label="${n} de 5">${n}</button>`).join("")}</div><div class="ends"><span>Malo</span><span>Excelente</span></div></div>`).join("");
+  document.querySelectorAll("#qs button").forEach(b => b.onclick = () => { scores[+b.dataset.q] = +b.dataset.n; renderQs(); }); }
+async function search(){ const q = $("#name").value.trim(), st = $("#state").value, box = $("#sug"); if(q.length < 2){ box.innerHTML = ""; return; }
+  let list = []; try{ list = await call("search", { q, kind, state: st }); }catch(e){ box.innerHTML = `<p class="note bad">La lista no cargó. ${esc(e.message)}</p>`; return; }
+  const exact = list.some(p => p.name.toLowerCase() === q.toLowerCase() && (!st || p.state === st));
+  box.innerHTML = list.map(p => `<button type="button" data-id="${p.id}"><b>${esc(p.name)}</b><span>${esc(p.state)} · ${p.n} ${p.n===1?"calificación":"calificaciones"}</span></button>`).join("") + (exact ? "" : `<button type="button" data-new="1"><b>Agregar “${esc(q)}” como ${kind==="club"||kind==="tournament"?"nuevo":"nueva"} ${KINDS[kind][0].toLowerCase()}</b><span>${st ? esc(st) : "elige un estado primero"}</span></button>`);
+  box.querySelectorAll("button").forEach(b => b.onclick = () => { if(b.dataset.new){ if(!$("#state").value){ $("#state").focus(); return; } open({ id:null, kind, name:q, state:$("#state").value, n:0, need:20, shown:false, fresh:true }); } else pick(+b.dataset.id); }); }
+async function pick(id){ try{ open(await call("get", { id })); }catch(e){ $("#sug").innerHTML = `<p class="note bad">Ese lugar no cargó. ${esc(e.message)}</p>`; } }
+function open(p){ place = p; kind = p.kind; renderKinds(); scores = [0,0,0,0]; renderQs(); $("#sug").innerHTML = ""; $("#place").hidden = false; $("#status").textContent = "";
+  $("#pName").textContent = p.name; $("#pMeta").textContent = `${KINDS[p.kind][0]} · ${p.state}`;
+  $("#pScore").innerHTML = p.shown ? `<div class="big">${Number(p.overall).toFixed(1)} <span style="font-size:18px">de 5</span></div><p class="note" style="margin:4px 0 12px">De ${p.n} calificaciones.</p>` + KINDS[p.kind][1].map((q,i) => `<div class="bar"><span>${q}</span><i><u style="width:${p.avg[i]*20}%"></u></i><b>${Number(p.avg[i]).toFixed(1)}</b></div>`).join("") + `<div class="names"><b>Calificado por:</b> ${p.names.map(esc).join(", ")}</div>`
+    : `<h3>${p.fresh ? "Todavía no está en la lista" : "Todavía no hay suficientes calificaciones"}</h3><p style="margin:6px 0 0">${p.n} de ${p.need} calificaciones. El puntaje y los nombres que lo respaldan aparecen al llegar a ${p.need}.</p>`;
+  $("#place").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start" }); }
+async function ppLine(){ const p = pp(); const k = await keys(); if(!p || !p.num){ $("#ppline").innerHTML = `Necesitas un pasaporte para calificar. <a href="/es/player-map#passport">Ponte en el mapa</a> y se te emite uno, sin correo y sin cuenta.`; $("#send").disabled = true; return; } if(!k){ $("#ppline").textContent = "Este navegador no puede firmar con tu pasaporte. Abre el mapa en un navegador actualizado."; $("#send").disabled = true; return; } $("#ppline").textContent = "Firmado con el pasaporte de este dispositivo. Tu número de pasaporte nunca se muestra."; }
+$("#name").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(search, 300); });
+$("#state").addEventListener("change", search);
+$("#rate").onsubmit = async e => {
+  e.preventDefault(); const st = $("#status"); st.className = "note bad"; const rater = $("#rater").value.replace(/\s+/g," ").trim();
+  if(!place){ st.textContent = "Elige un lugar primero."; return; }
+  if(scores.some(x => !x)){ st.textContent = "Toca un puntaje en las cuatro."; return; }
+  if(rater.split(" ").length < 2){ st.textContent = "Escribe tu nombre y apellido."; return; }
+  if(!$("#adult").checked){ st.textContent = "Marca la casilla para confirmar que tienes 18 años o más."; return; }
+  $("#send").disabled = true; st.className = "note"; st.textContent = "Revisando los nombres…";
+  try{ const ts = Date.now(); const h = await sha([place.kind, place.state, place.name, rater, scores.join(",")].join("|")); const s = await sign(`rate|${ts}|${h}`); if(!s) throw new Error("no passport");
+    const out = await call("rate", { kind: place.kind, state: place.state, name: place.name, rater_name: rater, q: scores, adult: true, ts, number: s.number, sig: s.sig });
+    st.className = "note good"; st.textContent = "Guardado. Gracias."; const keep = scores.slice(); await pick(out.id); scores = keep; renderQs(); st.className = "note good"; st.textContent = "Guardado. Puedes cambiarla cuando quieras.";
+  }catch(e){ st.className = "note bad"; st.textContent = e.why || (e.status === 429 ? "Ya es suficiente por hoy. Vuelve mañana." : "No se envió. " + e.message); }
+  finally{ $("#send").disabled = false; }
+};
+renderKinds(); renderQs(); ppLine();
+</script>
+<footer class="sj-foot"><div class="sj-width"><span>Basado en el modelo de las <a href="/es/about">Cinco Funciones</a> de Jeremiah&nbsp;White&nbsp;III.</span><span><a href="/es/privacy">Privacidad</a> &nbsp; &nbsp; © 2026 White Sports Ventures</span></div></footer>
+</body>
+</html>

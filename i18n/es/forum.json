@@ -1,0 +1,113 @@
+{
+ "text": {
+  "The Crossroads forum: when the field says no | Soccer's Journey": "El foro The Crossroads: cuando la cancha dice que no | Soccer's Journey",
+  "The Crossroads: where families talk about the five ways a player stops, and the roads out. Part of Soccer's Journey.": "The Crossroads: donde las familias hablan de las cinco maneras en que un jugador se detiene y de los caminos para salir. Parte de Soccer's Journey.",
+  "The Crossroads · When the field says no": "The Crossroads · Cuando la cancha dice que no",
+  "Five ways a player stops. Roads out of each.": "Cinco maneras en que un jugador se detiene. Caminos para salir de cada una.",
+  "A forum for families. Share what happened and what you did next. Signed by your passport, checked before it is posted.": "Un foro para familias. Cuenta qué pasó y qué hiciste después. Firmado con tu pasaporte y revisado antes de publicarse.",
+  "Stories only. Kids read this.": "Solo historias. Esto lo leen niños.",
+  "No foul language. No racism or slurs. No attacks or blame on any person, club or group. No names, no clubs, no schools, no towns with ages, no links, no contact details. Say \"my club\" and \"our coach\". Every post is checked by an AI filter against these rules before it appears, and a post that breaks them is refused. Anything that slips through can be removed. You need a passport to post; you do not need one to read.": "Sin groserías. Sin racismo ni insultos. Sin ataques ni culpas contra ninguna persona, club o grupo. Sin nombres, sin clubes, sin escuelas, sin ciudades con edades, sin enlaces, sin datos de contacto. Di \"mi club\" y \"nuestro entrenador\". Un filtro de IA revisa cada publicación contra estas reglas antes de que aparezca, y la que las rompe se rechaza. Lo que se cuele se puede retirar. Necesitas un pasaporte para publicar; no lo necesitas para leer.",
+  "Write": "Escribe",
+  "What happened, and what you did next. No names, no clubs, no links.": "Qué pasó y qué hiciste después. Sin nombres, sin clubes, sin enlaces.",
+  "Post to this road": "Publicar en este camino",
+  "Cancel reply": "Cancelar respuesta"
+ },
+ "js": [
+  [
+   "\"Not Picked\", \"The no. A tryout, a list, a name not on it.\", \"My kid got cut. What did your family do next?\"",
+   "\"No fue elegido\", \"El no. Una prueba, una lista, un nombre que no está.\", \"Mi hijo quedó fuera. ¿Qué hizo tu familia después?\""
+  ],
+  [
+   "\"Injury\", \"The body says stop before the player does.\", \"Who has been through the return, and what did it actually look like?\"",
+   "\"Lesión\", \"El cuerpo dice basta antes que el jugador.\", \"¿Quién ha pasado por el regreso y cómo fue en realidad?\""
+  ],
+  [
+   "\"Money Runs Out\", \"The bank account says no.\", \"The invoice went up again. How are families deciding what to keep?\"",
+   "\"Se acaba el dinero\", \"La cuenta del banco dice que no.\", \"La cuota volvió a subir. ¿Cómo deciden las familias con qué quedarse?\""
+  ],
+  [
+   "\"Geography\", \"The nearest road is too far.\", \"The nearest decent club is an hour away. Is that normal, and what do people do?\"",
+   "\"Distancia\", \"El camino más cercano queda demasiado lejos.\", \"El club decente más cercano está a una hora. ¿Es normal? ¿Qué hace la gente?\""
+  ],
+  [
+   "\"Burnout\", \"The wanting runs out.\", \"They don't want to go to training anymore. Push or pause?\"",
+   "\"Agotamiento\", \"Se acaban las ganas.\", \"Ya no quiere ir a entrenar. ¿Insistir o hacer una pausa?\""
+  ],
+  [
+   "\"an email address\"",
+   "\"un correo electrónico\""
+  ],
+  [
+   "\"a phone number\"",
+   "\"un número de teléfono\""
+  ],
+  [
+   "\"a link\"",
+   "\"un enlace\""
+  ],
+  [
+   "\"a social handle\"",
+   "\"un usuario de redes sociales\""
+  ],
+  [
+   "\"a pointer off the map\"",
+   "\"una invitación a salir del mapa\""
+  ],
+  [
+   "Reading the road…",
+   "Leyendo el camino…"
+  ],
+  [
+   "No posts on this road yet. Yours would be the first.",
+   "Todavía no hay publicaciones en este camino. La tuya sería la primera."
+  ],
+  [
+   "The road did not load. ",
+   "El camino no cargó. "
+  ],
+  [
+   "\"Replying to \"",
+   "\"Respondiendo a \""
+  ],
+  [
+   ">Reply</button>",
+   ">Responder</button>"
+  ],
+  [
+   "You need a passport to post. <a href=\"/player-map#passport\">Put yourself on the map</a> and one is issued, no email, no account.",
+   "Necesitas un pasaporte para publicar. <a href=\"/es/player-map#passport\">Ponte en el mapa</a> y se te emite uno, sin correo y sin cuenta."
+  ],
+  [
+   "This browser cannot sign with your passport. Open the map in an up-to-date browser.",
+   "Este navegador no puede firmar con tu pasaporte. Abre el mapa en un navegador actualizado."
+  ],
+  [
+   "Posting as ${p.num.slice(0,4)}… Your passport number is never shown; readers see a short code.",
+   "Publicas como ${p.num.slice(0,4)}… Tu número de pasaporte nunca se muestra; los lectores ven un código corto."
+  ],
+  [
+   "Write something first.",
+   "Escribe algo primero."
+  ],
+  [
+   "Keep it on the map. This has ${why}. Take it out and try again.",
+   "Que se quede en el mapa. Esto tiene ${why}. Quítalo e inténtalo de nuevo."
+  ],
+  [
+   "Reading your post…",
+   "Leyendo tu publicación…"
+  ],
+  [
+   "Posted. It is on the road now.",
+   "Publicado. Ya está en el camino."
+  ],
+  [
+   "That is enough posts for today. Come back tomorrow.",
+   "Ya son suficientes publicaciones por hoy. Vuelve mañana."
+  ],
+  [
+   "\"It did not go through. \"",
+   "\"No se envió. \""
+  ]
+ ]
+}

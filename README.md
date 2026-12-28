@@ -8,3 +8,15 @@ Static site for soccersjourney.com. One page, no build step.
 Deploys to Vercel automatically on push to `main`.
 
 Live at https://soccersjourney.com
+
+## Spanish edition (/es/)
+
+Spanish pages are built from the English pages plus a translation file per page:
+
+    node build.js && python3 i18n/build_es.py
+
+- `i18n/pages.json` lists the pages that have a Spanish copy. A page not listed there keeps its English address in Spanish menus.
+- `i18n/es/common.json` holds shared words (menu, footer, the Five Functions) and the scripts that need Spanish copies. `i18n/es/<page>.json` holds each page's words (`text`) and the lines inside its scripts (`js`).
+- The builder stops with a list if any visible English is left on a Spanish page, so a change to an English page shows up as a missing translation.
+- It also adds the English/Español switch and the hreflang tags to the English pages, and the Spanish addresses to sitemap.xml.
+- Never edit files under `es/` by hand; they are overwritten.
