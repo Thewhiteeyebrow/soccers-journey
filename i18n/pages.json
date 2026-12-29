@@ -21,13 +21,6 @@
   ]
  },
  {
-  "src": "forum.html",
-  "url": "/forum",
-  "tr": [
-   "forum.json"
-  ]
- },
- {
   "src": "ratings.html",
   "url": "/ratings",
   "tr": [
