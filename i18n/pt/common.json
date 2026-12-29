@@ -1,0 +1,255 @@
+{
+ "text": {
+  "Soccer’s Journey home": "Início do Soccer’s Journey",
+  "Open menu": "Abrir menu",
+  "Close menu": "Fechar menu",
+  "Main": "Principal",
+  "Home": "Início",
+  "Films": "Filmes",
+  "Player Map": "Mapa do jogador",
+  "History Museum": "Museu de História",
+  "Forum": "Fórum",
+  "Passport": "Passaporte",
+  "About": "Sobre",
+  "Based on the": "Baseado no modelo das",
+  "Five Functions": "Cinco Funções",
+  "model by Jeremiah&nbsp;White&nbsp;III.": "de Jeremiah&nbsp;White&nbsp;III.",
+  "Privacy": "Privacidade",
+  "© 2026 White Sports Ventures": "© 2026 White Sports Ventures",
+  "&nbsp; &nbsp; © 2026 White Sports Ventures": "&nbsp; &nbsp; © 2026 White Sports Ventures",
+  "and": "e",
+  ", or": ", ou",
+  "Play": "Jogar",
+  "Test": "Testar",
+  "Learn": "Aprender",
+  "Choose": "Escolher",
+  "Pathway": "Caminho",
+  "Recreation": "Recreação",
+  "Competition": "Competição",
+  "Development": "Desenvolvimento",
+  "Selection": "Seleção",
+  "Opportunity": "Oportunidade",
+  "Pyramid, field, everyone": "Pirâmide, campo, todos",
+  "A circle, not a pyramid": "Um círculo, não uma pirâmide",
+  "A sport you grow old in": "Um esporte em que se envelhece",
+  "The Terrible Truth About Coaching": "A terrível verdade sobre ser treinador",
+  "I’ve been inside private equity. Now it’s in youth soccer.": "Estive dentro do private equity. Agora ele está no futebol juvenil.",
+  "Explore the map": "Explore o mapa",
+  "Open the map": "Abra o mapa",
+  "Open the Player Map": "Abra o Mapa do jogador",
+  "All films": "Todos os filmes",
+  "Watch": "Assistir"
+ },
+ "js": [],
+ "keep": [
+  "Soccer’s",
+  "Journey",
+  "Soccer’s Journey",
+  "Soccer's Journey",
+  "Jeremiah",
+  "White III",
+  "Jeremiah White III",
+  "White Sports Ventures",
+  "WSV Labs",
+  "The Athlete’s War",
+  "The Book of Reflections",
+  "jeremiahwhiteiii.com ↗",
+  "jeremiahwhitesoccer.com ↗",
+  "@JeremiahWhiteIII ↗",
+  "&nbsp;",
+  "jeremiah@whitesportventures.com",
+  "whitesportventures.com",
+  "Español",
+  "English",
+  "Instagram",
+  "Facebook",
+  "LinkedIn",
+  "X",
+  "AL",
+  "AK",
+  "AZ",
+  "AR",
+  "CA",
+  "CO",
+  "CT",
+  "DE",
+  "DC",
+  "FL",
+  "GA",
+  "HI",
+  "ID",
+  "IL",
+  "IN",
+  "IA",
+  "KS",
+  "KY",
+  "LA",
+  "ME",
+  "MD",
+  "MA",
+  "MI",
+  "MN",
+  "MS",
+  "MO",
+  "MT",
+  "NE",
+  "NV",
+  "NH",
+  "NJ",
+  "NM",
+  "NY",
+  "NC",
+  "ND",
+  "OH",
+  "OK",
+  "OR",
+  "PA",
+  "RI",
+  "SC",
+  "SD",
+  "TN",
+  "TX",
+  "UT",
+  "VT",
+  "VA",
+  "WA",
+  "WV",
+  "WI",
+  "WY",
+  "soccersjourney.com",
+  "Português",
+  "Français"
+ ],
+ "scripts": {
+  "/assets/journey/site.js": "/assets/journey/site.es.js",
+  "/assets/home/home.js": "/assets/home/home.es.js",
+  "/assets/journey/films-ui.js": "/assets/journey/films-ui.es.js",
+  "/assets/journey/sharepost.js": "/assets/journey/sharepost.es.js"
+ },
+ "script_text": {
+  "/assets/journey/site.js": [
+   [
+    "'Close menu' : 'Open menu'",
+    "'Fechar menu' : 'Abrir menu'"
+   ]
+  ],
+  "/assets/home/home.js": [
+   [
+    "\"Close menu\" : \"Open menu\"",
+    "\"Fechar menu\" : \"Abrir menu\""
+   ]
+  ],
+  "/assets/journey/films-ui.js": [
+   [
+    "This film could not load. The transcript is available below.",
+    "Não foi possível carregar este filme. A transcrição está disponível abaixo."
+   ]
+  ],
+  "/assets/journey/sharepost.js": [
+   [
+    "\"HISTORY MUSEUM\", \"Read it with its sources: soccersjourney.com/museum\"",
+    "\"MUSEU DE HISTÓRIA\", \"Leia com as fontes: soccersjourney.com/museum\""
+   ],
+   [
+    "(i + 1) + \" of \" + n",
+    "(i + 1) + \" de \" + n"
+   ],
+   [
+    "\"Source: \" + it.source",
+    "\"Fonte: \" + it.source"
+   ],
+   [
+    "\"FILM\", \"Watch free: \" + f.short",
+    "\"FILME\", \"Assista grátis: \" + f.short"
+   ],
+   [
+    "\"A FILM BY JEREMIAH WHITE III\"",
+    "\"UM FILME DE JEREMIAH WHITE III\""
+   ],
+   [
+    "aria-label=\"Close\"",
+    "aria-label=\"Fechar\""
+   ],
+   [
+    "aria-label=\"Picture size\"",
+    "aria-label=\"Tamanho da imagem\""
+   ],
+   [
+    ">Post 4:5<",
+    ">Post 4:5<"
+   ],
+   [
+    ">Story 9:16<",
+    ">Story 9:16<"
+   ],
+   [
+    "aria-label=\"Your pictures\"",
+    "aria-label=\"Suas imagens\""
+   ],
+   [
+    "Caption, ready to paste",
+    "Legenda pronta para colar"
+   ],
+   [
+    "hidden>Share</button>",
+    "hidden>Compartilhar</button>"
+   ],
+   [
+    ">Copy caption<",
+    ">Copiar legenda<"
+   ],
+   [
+    ">Facebook link<",
+    ">Link para o Facebook<"
+   ],
+   [
+    ">LinkedIn link<",
+    ">Link para o LinkedIn<"
+   ],
+   [
+    "Made on your device. Nothing is uploaded. Instagram does not take captions from other apps, so the caption is copied for you to paste.",
+    "Feito no seu aparelho. Nada é enviado. O Instagram não aceita legendas de outros aplicativos, então a legenda é copiada para você colar."
+   ],
+   [
+    "\"Caption copied.\" : \"Select the caption and copy it.\"",
+    "\"Legenda copiada.\" : \"Selecione a legenda e copie.\""
+   ],
+   [
+    "files.length + \" pictures saved\" : \"Picture saved\"",
+    "files.length + \" imagens salvas\" : \"Imagem salva\""
+   ],
+   [
+    "\" and the caption is copied.\"",
+    "\" e a legenda foi copiada.\""
+   ],
+   [
+    "\"Shared. The caption is copied, paste it into your post.\"",
+    "\"Compartilhado. A legenda foi copiada; cole no seu post.\""
+   ],
+   [
+    "\"The caption is copied. Tap Share again, or save the pictures.\"",
+    "\"A legenda foi copiada. Toque em Compartilhar de novo ou salve as imagens.\""
+   ],
+   [
+    "\"Picture \" + (i + 1)",
+    "\"Imagem \" + (i + 1)"
+   ],
+   [
+    "\"Save \" + o.count + \" pictures\" : \"Save picture\"",
+    "\"Salvar \" + o.count + \" imagens\" : \"Salvar imagem\""
+   ],
+   [
+    "\"Your post: \" + items.length + \" exhibits\" : \"Your post\"",
+    "\"Seu post: \" + items.length + \" peças\" : \"Seu post\""
+   ],
+   [
+    "\"Picture for Instagram\"",
+    "\"Imagem para o Instagram\""
+   ],
+   [
+    "\"Film card: \" + f.title",
+    "\"Cartão do filme: \" + f.title"
+   ]
+  ]
+ }
+}

@@ -302,7 +302,7 @@ html{background:#fffbf1}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 .masthead{view-transition-name:sj-head}
 
-/* The Spanish headline runs longer than the English one */
-html[lang="es"] h1 { font-size: clamp(3.7rem, 5.9vw, 6.15rem); }
-@media (max-width: 960px) { html[lang="es"] h1 { font-size: 6.3vw; } }
-@media (max-width: 640px) { html[lang="es"] h1 { font-size: clamp(2.5rem, 12vw, 3.8rem); } }
+/* Translated headlines run longer than the English one */
+html:not([lang="en"]) h1 { font-size: clamp(3.7rem, 5.9vw, 6.15rem); }
+@media (max-width: 960px) { html:not([lang="en"]) h1 { font-size: 6.3vw; } }
+@media (max-width: 640px) { html:not([lang="en"]) h1 { font-size: clamp(2.5rem, 12vw, 3.8rem); } }

@@ -9,11 +9,11 @@ Deploys to Vercel automatically on push to `main`.
 
 Live at https://soccersjourney.com
 
-## Spanish edition (/es/)
+## Translated editions (/es/, /pt/, /fr/)
 
 Spanish pages are built from the English pages plus a translation file per page:
 
-    node build.js && python3 i18n/build_es.py
+    node build.js && python3 i18n/build_lang.py
 
 - `i18n/pages.json` lists the pages that have a Spanish copy. A page not listed there keeps its English address in Spanish menus.
 - `i18n/es/common.json` holds shared words (menu, footer, the Five Functions) and the scripts that need Spanish copies. `i18n/es/<page>.json` holds each page's words (`text`) and the lines inside its scripts (`js`).

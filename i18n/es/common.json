@@ -74,7 +74,9 @@
   "WV",
   "WI",
   "WY",
-  "soccersjourney.com"
+  "soccersjourney.com",
+  "Português",
+  "Français"
  ],
  "scripts": {
   "/assets/journey/site.js": "/assets/journey/site.es.js",

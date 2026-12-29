@@ -1,0 +1,255 @@
+{
+ "text": {
+  "Soccer’s Journey home": "Accueil de Soccer’s Journey",
+  "Open menu": "Ouvrir le menu",
+  "Close menu": "Fermer le menu",
+  "Main": "Principal",
+  "Home": "Accueil",
+  "Films": "Films",
+  "Player Map": "Carte du joueur",
+  "History Museum": "Musée d’histoire",
+  "Forum": "Forum",
+  "Passport": "Passeport",
+  "About": "À propos",
+  "Based on the": "D’après le modèle des",
+  "Five Functions": "Cinq Fonctions",
+  "model by Jeremiah&nbsp;White&nbsp;III.": "de Jeremiah&nbsp;White&nbsp;III.",
+  "Privacy": "Confidentialité",
+  "© 2026 White Sports Ventures": "© 2026 White Sports Ventures",
+  "&nbsp; &nbsp; © 2026 White Sports Ventures": "&nbsp; &nbsp; © 2026 White Sports Ventures",
+  "and": "et",
+  ", or": ", ou",
+  "Play": "Jouer",
+  "Test": "Tester",
+  "Learn": "Apprendre",
+  "Choose": "Choisir",
+  "Pathway": "Parcours",
+  "Recreation": "Loisir",
+  "Competition": "Compétition",
+  "Development": "Développement",
+  "Selection": "Sélection",
+  "Opportunity": "Opportunité",
+  "Pyramid, field, everyone": "Pyramide, terrain, tout le monde",
+  "A circle, not a pyramid": "Un cercle, pas une pyramide",
+  "A sport you grow old in": "Un sport dans lequel on vieillit",
+  "The Terrible Truth About Coaching": "La terrible vérité sur le métier d’entraîneur",
+  "I’ve been inside private equity. Now it’s in youth soccer.": "J’ai vu le capital-investissement de l’intérieur. Il est maintenant dans le soccer des jeunes.",
+  "Explore the map": "Explorez la carte",
+  "Open the map": "Ouvrez la carte",
+  "Open the Player Map": "Ouvrez la Carte du joueur",
+  "All films": "Tous les films",
+  "Watch": "Regarder"
+ },
+ "js": [],
+ "keep": [
+  "Soccer’s",
+  "Journey",
+  "Soccer’s Journey",
+  "Soccer's Journey",
+  "Jeremiah",
+  "White III",
+  "Jeremiah White III",
+  "White Sports Ventures",
+  "WSV Labs",
+  "The Athlete’s War",
+  "The Book of Reflections",
+  "jeremiahwhiteiii.com ↗",
+  "jeremiahwhitesoccer.com ↗",
+  "@JeremiahWhiteIII ↗",
+  "&nbsp;",
+  "jeremiah@whitesportventures.com",
+  "whitesportventures.com",
+  "Español",
+  "English",
+  "Instagram",
+  "Facebook",
+  "LinkedIn",
+  "X",
+  "AL",
+  "AK",
+  "AZ",
+  "AR",
+  "CA",
+  "CO",
+  "CT",
+  "DE",
+  "DC",
+  "FL",
+  "GA",
+  "HI",
+  "ID",
+  "IL",
+  "IN",
+  "IA",
+  "KS",
+  "KY",
+  "LA",
+  "ME",
+  "MD",
+  "MA",
+  "MI",
+  "MN",
+  "MS",
+  "MO",
+  "MT",
+  "NE",
+  "NV",
+  "NH",
+  "NJ",
+  "NM",
+  "NY",
+  "NC",
+  "ND",
+  "OH",
+  "OK",
+  "OR",
+  "PA",
+  "RI",
+  "SC",
+  "SD",
+  "TN",
+  "TX",
+  "UT",
+  "VT",
+  "VA",
+  "WA",
+  "WV",
+  "WI",
+  "WY",
+  "soccersjourney.com",
+  "Português",
+  "Français"
+ ],
+ "scripts": {
+  "/assets/journey/site.js": "/assets/journey/site.es.js",
+  "/assets/home/home.js": "/assets/home/home.es.js",
+  "/assets/journey/films-ui.js": "/assets/journey/films-ui.es.js",
+  "/assets/journey/sharepost.js": "/assets/journey/sharepost.es.js"
+ },
+ "script_text": {
+  "/assets/journey/site.js": [
+   [
+    "'Close menu' : 'Open menu'",
+    "'Fermer le menu' : 'Ouvrir le menu'"
+   ]
+  ],
+  "/assets/home/home.js": [
+   [
+    "\"Close menu\" : \"Open menu\"",
+    "\"Fermer le menu\" : \"Ouvrir le menu\""
+   ]
+  ],
+  "/assets/journey/films-ui.js": [
+   [
+    "This film could not load. The transcript is available below.",
+    "Impossible de charger ce film. La transcription est disponible ci-dessous."
+   ]
+  ],
+  "/assets/journey/sharepost.js": [
+   [
+    "\"HISTORY MUSEUM\", \"Read it with its sources: soccersjourney.com/museum\"",
+    "\"MUSÉE D’HISTOIRE\", \"À lire avec ses sources : soccersjourney.com/museum\""
+   ],
+   [
+    "(i + 1) + \" of \" + n",
+    "(i + 1) + \" sur \" + n"
+   ],
+   [
+    "\"Source: \" + it.source",
+    "\"Source : \" + it.source"
+   ],
+   [
+    "\"FILM\", \"Watch free: \" + f.short",
+    "\"FILM\", \"À voir gratuitement : \" + f.short"
+   ],
+   [
+    "\"A FILM BY JEREMIAH WHITE III\"",
+    "\"UN FILM DE JEREMIAH WHITE III\""
+   ],
+   [
+    "aria-label=\"Close\"",
+    "aria-label=\"Fermer\""
+   ],
+   [
+    "aria-label=\"Picture size\"",
+    "aria-label=\"Format de l’image\""
+   ],
+   [
+    ">Post 4:5<",
+    ">Publication 4:5<"
+   ],
+   [
+    ">Story 9:16<",
+    ">Story 9:16<"
+   ],
+   [
+    "aria-label=\"Your pictures\"",
+    "aria-label=\"Vos images\""
+   ],
+   [
+    "Caption, ready to paste",
+    "Légende prête à coller"
+   ],
+   [
+    "hidden>Share</button>",
+    "hidden>Partager</button>"
+   ],
+   [
+    ">Copy caption<",
+    ">Copier la légende<"
+   ],
+   [
+    ">Facebook link<",
+    ">Lien pour Facebook<"
+   ],
+   [
+    ">LinkedIn link<",
+    ">Lien pour LinkedIn<"
+   ],
+   [
+    "Made on your device. Nothing is uploaded. Instagram does not take captions from other apps, so the caption is copied for you to paste.",
+    "Créé sur votre appareil. Rien n’est envoyé. Instagram n’accepte pas les légendes venant d’autres applications ; la légende est donc copiée pour que vous la colliez."
+   ],
+   [
+    "\"Caption copied.\" : \"Select the caption and copy it.\"",
+    "\"Légende copiée.\" : \"Sélectionnez la légende et copiez-la.\""
+   ],
+   [
+    "files.length + \" pictures saved\" : \"Picture saved\"",
+    "files.length + \" images enregistrées\" : \"Image enregistrée\""
+   ],
+   [
+    "\" and the caption is copied.\"",
+    "\" et la légende est copiée.\""
+   ],
+   [
+    "\"Shared. The caption is copied, paste it into your post.\"",
+    "\"Partagé. La légende est copiée ; collez-la dans votre publication.\""
+   ],
+   [
+    "\"The caption is copied. Tap Share again, or save the pictures.\"",
+    "\"La légende est copiée. Touchez Partager de nouveau ou enregistrez les images.\""
+   ],
+   [
+    "\"Picture \" + (i + 1)",
+    "\"Image \" + (i + 1)"
+   ],
+   [
+    "\"Save \" + o.count + \" pictures\" : \"Save picture\"",
+    "\"Enregistrer \" + o.count + \" images\" : \"Enregistrer l’image\""
+   ],
+   [
+    "\"Your post: \" + items.length + \" exhibits\" : \"Your post\"",
+    "\"Votre publication : \" + items.length + \" pièces\" : \"Votre publication\""
+   ],
+   [
+    "\"Picture for Instagram\"",
+    "\"Image pour Instagram\""
+   ],
+   [
+    "\"Film card: \" + f.title",
+    "\"Carte du film : \" + f.title"
+   ]
+  ]
+ }
+}
