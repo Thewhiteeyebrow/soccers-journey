@@ -7,3 +7,12 @@ museum/slugs.json
 db
 functions
 test
+scripts
+eslint.config.js
+.prettierrc.json
+node_modules
+package-lock.json
+.github
+.gitignore
+AGENTS.md
+CLAUDE.md

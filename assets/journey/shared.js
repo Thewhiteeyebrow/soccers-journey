@@ -14,7 +14,7 @@ const $ = selector => document.querySelector(selector);
 const esc = text =>
   String(text == null ? "" : text).replace(
     /[&<>"]/g,
-    c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])
+    c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
   );
 
 /* ----- the passport on this device, used only to sign ----- */
@@ -22,8 +22,7 @@ const SJ_ENCODER = new TextEncoder();
 
 /* The fixed 16-byte header that turns a 32-byte Ed25519 seed into a PKCS#8 private key. */
 const SJ_PKCS8_ED25519_HEADER = Uint8Array.from([
-  0x30, 0x2e, 0x02, 0x01, 0x00, 0x30, 0x05, 0x06,
-  0x03, 0x2b, 0x65, 0x70, 0x04, 0x22, 0x04, 0x20
+  0x30, 0x2e, 0x02, 0x01, 0x00, 0x30, 0x05, 0x06, 0x03, 0x2b, 0x65, 0x70, 0x04, 0x22, 0x04, 0x20,
 ]);
 
 /* Bytes to URL-safe base64 with no padding. */
@@ -68,9 +67,9 @@ async function keys() {
       return { priv, alg: "ed25519", num: passport.num };
     }
     if (passport.alg === "p256" && passport.jwk) {
-      const priv = await crypto.subtle.importKey(
-        "jwk", passport.jwk, { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]
-      );
+      const priv = await crypto.subtle.importKey("jwk", passport.jwk, { name: "ECDSA", namedCurve: "P-256" }, false, [
+        "sign",
+      ]);
       return { priv, alg: "p256", num: passport.num };
     }
   } catch (e) {}

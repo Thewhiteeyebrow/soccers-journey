@@ -4,6 +4,16 @@
   "description": "soccersjourney.com: a static site. The museum's decade and exhibit pages are generated from museum/data*.js.",
   "scripts": {
     "build": "node build.js",
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js",
+    "lint": "eslint .",
+    "size": "node scripts/size-flag.js",
+    "format:check": "prettier --check assets/journey/shared.js scripts test eslint.config.js",
+    "check": "npm run lint && npm run size && npm run format:check && npm test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3"
   }
 }

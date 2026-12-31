@@ -17,7 +17,13 @@ const EXPORTS = "\n;({ SJ, $, esc, sha, pp, keys, sign });";
 function browser(passport) {
   const store = { "sj.pp": passport ? JSON.stringify(passport) : null };
   return vm.createContext({
-    crypto: webcrypto, TextEncoder, Uint8Array, btoa, JSON, String, parseInt,
+    crypto: webcrypto,
+    TextEncoder,
+    Uint8Array,
+    btoa,
+    JSON,
+    String,
+    parseInt,
     localStorage: { getItem: k => store[k] ?? null },
     document: { querySelector: s => "found " + s },
   });
@@ -35,8 +41,19 @@ test("an Ed25519 passport signs, and the signature verifies", async () => {
   const pkcs8 = Buffer.concat([Buffer.from("302e020100300506032b657004220420", "hex"), Buffer.from(SEED, "hex")]);
   const priv = await webcrypto.subtle.importKey("pkcs8", pkcs8, { name: "Ed25519" }, true, ["sign"]);
   const jwk = await webcrypto.subtle.exportKey("jwk", priv);
-  const pub = await webcrypto.subtle.importKey("jwk", { kty: jwk.kty, crv: jwk.crv, x: jwk.x }, { name: "Ed25519" }, false, ["verify"]);
-  const ok = await webcrypto.subtle.verify({ name: "Ed25519" }, pub, fromB64Url(out.sig), new TextEncoder().encode("forum|post|notpicked||1|abc"));
+  const pub = await webcrypto.subtle.importKey(
+    "jwk",
+    { kty: jwk.kty, crv: jwk.crv, x: jwk.x },
+    { name: "Ed25519" },
+    false,
+    ["verify"],
+  );
+  const ok = await webcrypto.subtle.verify(
+    { name: "Ed25519" },
+    pub,
+    fromB64Url(out.sig),
+    new TextEncoder().encode("forum|post|notpicked||1|abc"),
+  );
   assert.equal(ok, true);
   assert.doesNotMatch(out.sig, /[+/=]/);
 });
@@ -46,7 +63,12 @@ test("a P-256 passport signs, and the signature verifies", async () => {
   const jwk = await webcrypto.subtle.exportKey("jwk", pair.privateKey);
   const api = load(SHARED, { num: "SJ-TEST-0002", alg: "p256", jwk });
   const out = await api.sign("count|read|1");
-  const ok = await webcrypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, pair.publicKey, fromB64Url(out.sig), new TextEncoder().encode("count|read|1"));
+  const ok = await webcrypto.subtle.verify(
+    { name: "ECDSA", hash: "SHA-256" },
+    pair.publicKey,
+    fromB64Url(out.sig),
+    new TextEncoder().encode("count|read|1"),
+  );
   assert.equal(ok, true);
 });
 
@@ -66,9 +88,16 @@ test("esc and sha behave as the pages expect", async () => {
 
 test("the shared code signs exactly as the code it replaced (Ed25519 is deterministic)", async t => {
   let old;
-  try { old = execSync("git show 3f44635:forum.html", { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }); }
-  catch (e) { return t.skip("commit 3f44635 is not in this checkout"); }
-  const lines = old.split("\n").filter(l => /^(const enc = |const b64 = |const unhex = |function pp\(|async function keys\(|async function sign\()/.test(l));
+  try {
+    old = execSync("git show 3f44635:forum.html", { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+  } catch (e) {
+    return t.skip("commit 3f44635 is not in this checkout");
+  }
+  const lines = old
+    .split("\n")
+    .filter(l =>
+      /^(const enc = |const b64 = |const unhex = |function pp\(|async function keys\(|async function sign\()/.test(l),
+    );
   assert.equal(lines.length, 6);
   const before = await vm.runInContext(lines.join("\n") + "\n;sign", browser(ED_PASSPORT))("forum|mod|held||42");
   const after = await load(SHARED, ED_PASSPORT).sign("forum|mod|held||42");
