@@ -10,9 +10,9 @@ const ROOT = path.join(__dirname, "..");
 
 // file: [ceiling in lines, reason it stays whole for now]
 const ALLOWED = {
-  "player-map.html": [
-    3600,
-    "The whole Player Map in one file. Due to be split into markup, styles and scripts (clean-up step 4).",
+  "src/player-map/js/11-traffic.js": [
+    540,
+    "The traffic layer: one self-contained block with no inner sections yet. Split when it is next worked on.",
   ],
   "american-soccer-in-numbers.html": [420, "One self-contained animation page."],
   "museum/app.js": [370, "The museum app. Just over the flag; split when it next grows."],
