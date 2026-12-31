@@ -15,9 +15,13 @@ Run `npm run check`. It runs the linter, the file-size flag, the format check an
 5. Machines run the checks. Add a test in `test/` for any logic you add or fix.
 6. These rules live here. If a rule changes, change this file in the same commit.
 
+## The Player Map
+
+`player-map.html` holds markup only. Its script and styles live as small files in `src/player-map/js/` and `src/player-map/css/`, joined in file-name order by `npm run build:map` into `assets/journey/player-map.js` and `assets/journey/player-map.css`. Edit the small files, run `npm run build:map`, and commit both. The parts share names and run as one script, so a new file's place in the order matters.
+
 ## Do not edit generated files
 
-`es/`, `fr/`, `pt/`, `assets/journey/sharepost.*.js`, the museum decade and exhibit folders, `films/*/index.html`, `sitemap.xml` and `robots.txt` are written by `node build.js`, `node films.js` and `python3 i18n/build_lang.py`. Change the source and rebuild.
+`assets/journey/player-map.js` and `assets/journey/player-map.css` are written by `npm run build:map`. `es/`, `fr/`, `pt/`, `assets/journey/sharepost.*.js`, the museum decade and exhibit folders, `films/*/index.html`, `sitemap.xml` and `robots.txt` are written by `node build.js`, `node films.js` and `python3 i18n/build_lang.py`. Change the source and rebuild.
 
 ## Deploys
 

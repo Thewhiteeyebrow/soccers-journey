@@ -1,0 +1,25 @@
+/* ---------- paper: white reading panels ---------- */
+body.paper #card,body.paper #mine,body.paper .slides,body.paper #journey .jbox{--ink:#15192b;--muted:#5b6278;--line:rgba(0,0,0,.12);--glass:rgba(255,255,255,.9);--glass2:#fff;background:#fbfaf6;color:#15192b;border-color:rgba(0,0,0,.1);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+body.paper #card h2,body.paper #mine h3,body.paper .slide h2,body.paper #card b,body.paper #mine b,body.paper .ppitem:hover b,body.paper #card .stat b,body.paper #mine .stat b{color:#15192b}
+body.paper #card .x,body.paper #mine .x{background:rgba(0,0,0,.06);color:#15192b}
+body.paper #card .sec h4{color:#5b6278}
+body.paper #card p,body.paper #mine p,body.paper .slide p,body.paper #card li{color:#2a2f45}
+body.paper .ppb,body.paper #card .btn,body.paper #mine .btn,body.paper .slide .btn{background:#fff;color:#15192b;border-color:rgba(0,0,0,.2)}
+body.paper .ppb.ghost{border-color:transparent;color:#5b6278}
+body.paper #card .btn.primary,body.paper #mine .btn.primary,body.paper .slide .btn.primary{background:#15192b;color:#fff;border-color:#15192b}
+body.paper .ppsec .ppq{background:rgba(226,185,79,.08);border-color:rgba(180,140,40,.45)}
+body.paper .ppcover{background:#f1efe7;border-color:rgba(180,140,40,.45)}
+body.paper .ppst{background:#fff;border-color:rgba(0,0,0,.18);color:#8a6a10}.body.paper .ppst.self{color:#15192b}
+body.paper .ppnum,body.paper .ppcrest{color:#8a6a10;border-color:rgba(180,140,40,.5)}
+body.paper .pped{color:#5b6278}
+body.paper .ppg{color:#5b6278;border-color:rgba(0,0,0,.15)}body.paper .ppg.email{color:#8a6a10;border-color:rgba(180,140,40,.5)}body.paper .ppg.person{color:#2f7a35;border-color:rgba(47,122,53,.5)}
+body.paper #mine .tok{background:#fff;border-color:rgba(0,0,0,.12);color:#15192b}
+body.paper #card .roads button{background:#fff;color:#15192b;border-color:rgba(0,0,0,.15)}
+body.paper #card .kind,body.paper #card .short,body.paper #card .crumb{color:#5b6278}
+body.paper .slides .follow{background:rgba(0,0,0,.05);color:#2a2f45;border-color:rgba(0,0,0,.1)}body.paper .slides .follow a{color:#15192b}body.paper .slides .copy{color:#5b6278}
+body.paper .slides .dots i{background:rgba(0,0,0,.18)}body.paper .slides .dots i.on{background:#15192b}
+body.paper .slides .btn{background:#fff;color:#15192b;border-color:rgba(0,0,0,.2)}body.paper .slides .btn.primary{background:#15192b;color:#fff;border-color:#15192b}
+body.paper .slides,body.paper .slides label,body.paper .slides button{color:#15192b}body.paper .slides .muted,body.paper .slides small{color:#5b6278}
+body.paper .slide .art{background:#ece9df}
+body.paper #card .earn b{color:#15192b}
+

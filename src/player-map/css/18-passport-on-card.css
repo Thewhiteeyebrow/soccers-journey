@@ -1,0 +1,13 @@
+/* ---------- passport on the card ---------- */
+#card .pass{border:1px solid rgba(226,185,79,.4);border-radius:8px;padding:12px 14px;background:rgba(226,185,79,.05)}
+#card .pass .pt{font-family:var(--head);font-size:15px;color:#fff;margin-bottom:4px}
+#card .pass .pn{font:600 13px/1 var(--font);letter-spacing:.12em;color:#fff}
+#card .pass .pm{font-size:12.5px;color:var(--muted);margin:4px 0 8px}
+#card .pass .pq{font-family:var(--head);font-style:italic;font-size:14.5px;color:#f1f3ff;margin:6px 0 8px}
+#card .pass .pbtns{display:flex;gap:6px;flex-wrap:wrap}
+#card .pass .pbtns button,#card .pass a.pb{border:1px solid rgba(255,255,255,.18);background:rgba(9,12,26,.9);color:#dfe5ff;border-radius:6px;padding:8px 11px;font:600 11.5px/1 var(--font);letter-spacing:.05em;text-transform:uppercase;cursor:pointer;text-decoration:none}
+#card .pass .pbtns button.on,#card .pass .pbtns button.primary{background:#fff;color:#0b1020;border-color:#fff}
+#card .pass .pbtns button:disabled{opacity:.5;cursor:default}
+#card .pass .stamped{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#e2b94f}
+
+

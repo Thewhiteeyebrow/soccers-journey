@@ -16,3 +16,4 @@ package-lock.json
 .gitignore
 AGENTS.md
 CLAUDE.md
+src

@@ -1,0 +1,23 @@
+/* ---------- Your Map panel ---------- */
+#mine{position:fixed;left:14px;bottom:64px;width:360px;max-height:calc(100vh - var(--hud) - 90px);z-index:21;border-radius:20px;border:1px solid rgba(255,255,255,.12);
+  background:linear-gradient(180deg, rgba(18,24,52,.95), rgba(11,15,34,.98));backdrop-filter:blur(16px);box-shadow:0 30px 80px rgba(0,0,0,.6);display:flex;flex-direction:column;overflow:hidden;
+  transform:translateY(16px) scale(.98);opacity:0;pointer-events:none;transition:all .35s cubic-bezier(.2,.8,.2,1)}
+#mine.open{transform:none;opacity:1;pointer-events:auto}
+#mine .top{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 6px}
+#mine h3{margin:0;font-size:18px;font-weight:700;letter-spacing:-.01em}
+#mine .body{padding:6px 16px 16px;overflow-y:auto;scrollbar-width:thin}
+#mine .stat{font-size:13px;color:var(--muted);margin-bottom:12px}
+#mine .stat b{color:#fff;font-size:15px}
+#mine .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:14px}
+#mine .tok{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.03);font-size:12.5px;font-weight:500;color:var(--muted);border:1px solid transparent;cursor:pointer}
+#mine .tok .coin{width:22px;height:22px;border-radius:50%;background:#1b2244;border:1.5px solid #3a4270;flex:none;display:grid;place-items:center;color:#6d7390}
+#mine .tok .coin svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#mine .tok.on{color:#fff;border-color:rgba(255,179,71,.3);background:rgba(255,179,71,.07)}
+#mine .tok.on .coin{background:var(--beyond);border-color:#ffe2b0;color:#0b1020}
+#mine h4{margin:8px 0 6px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+#mine .path{display:flex;flex-wrap:wrap;gap:5px}
+#mine .path span{font-size:12px;padding:5px 9px;border-radius:999px;background:color-mix(in srgb, var(--c) 14%, transparent);border:1px solid color-mix(in srgb, var(--c) 35%, transparent);cursor:pointer}
+#mine .path .arrow{color:var(--muted);padding:5px 2px;background:none;border:0;cursor:default}
+#mine .row{display:flex;gap:8px;margin-top:12px}
+#mine .row .btn{flex:1;justify-content:center;font-size:12.5px}
+

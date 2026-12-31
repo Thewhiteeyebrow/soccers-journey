@@ -1,0 +1,46 @@
+/* ---------- SEASON CHECK-IN ---------- */
+#roads path.road.season{opacity:1;stroke:#e2b94f;stroke-width:5.5;stroke-dasharray:none}
+body.lite #roads path.road.season{filter:none}
+.seasons{display:flex;flex-direction:column;gap:0;margin:6px 0 2px;position:relative}
+.seasons .sn{display:grid;grid-template-columns:18px 1fr;gap:10px;align-items:start;padding:0 0 12px;position:relative}
+.seasons .sn:before{content:"";position:absolute;left:8px;top:18px;bottom:-2px;width:2px;background:rgba(255,255,255,.12)}
+.seasons .sn:last-child:before{display:none}
+.seasons .sn i{width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.08);border:2px solid var(--c);display:grid;place-items:center;font:700 9px/1 var(--font);color:#fff;margin-top:1px}
+.seasons .sn:last-child i{background:var(--c);box-shadow:0 0 12px var(--c)}
+.seasons .sn b{display:block;font-size:14px;color:#fff;font-weight:600}
+.seasons .sn span{font-size:12.5px;color:var(--muted)}
+.jfrom .gq{margin:0 0 12px;padding:10px 12px;border-left:3px solid var(--c, #fff);background:rgba(255,255,255,.04);border-radius:0 10px 10px 0}
+.jfrom .gq i{display:block;font-style:normal;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.jfrom .gq b{font-size:17px;line-height:1.25;color:#fff}
+.jfrom .gq em{display:block;font-style:italic;font-size:14px;color:#fff;margin-bottom:8px;opacity:.85}
+.jfrom .gq .sub{display:block;margin-top:5px;font-size:13px;color:#dde2f5;line-height:1.45}
+.jfrom .gq .money{display:block;margin-top:9px;padding-top:8px;border-top:1px solid rgba(255,255,255,.08);font-size:12.5px;color:#ffd9a0;line-height:1.45}
+.jfrom .gq small{display:block;margin-top:7px;font-size:12px;color:#aab4d8;line-height:1.4}
+.jfrom .fl{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:9px 11px;margin:6px 0;border-radius:12px;border:1px solid rgba(255,236,180,.22);background:rgba(255,236,180,.05);color:inherit;font:inherit;cursor:pointer}
+.jfrom .fl:hover{border-color:rgba(255,236,180,.5)}
+.jfrom .fl .lvl{flex:0 0 auto;margin-top:1px}
+.jfrom .fl span{font-size:13px;line-height:1.4;color:#e4e9fb}
+.jfrom .fl span b{color:#fff}
+.jfrom .fl.fact{border-color:rgba(150,205,255,.25);background:rgba(150,205,255,.05)}
+.jfrom .roadsum{font-size:12px;color:var(--muted);margin:8px 0 0;line-height:1.4}
+.jfrom .roadsum b{color:#fff}
+.jfrom .askh{margin:12px 0 6px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9ccfff;font-weight:600}
+.jfrom .chips{display:flex;flex-wrap:wrap;gap:6px}
+.jfrom .chips button{border:1px solid rgba(150,205,255,.28);background:rgba(10,14,32,.5);color:#dbe4ff;border-radius:999px;padding:6px 11px;font:500 12px/1.25 var(--font);cursor:pointer;text-align:left}
+.jfrom .chips button:hover{border-color:rgba(150,205,255,.7);color:#fff}
+.waysin{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0 6px}
+.waysin .btn{font-size:13px}
+.nudge{margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(255,211,77,.07);border:1px solid rgba(255,211,77,.3)}
+.nudge h4{margin:0 0 6px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#ffd9a0;font-weight:600}
+.nudge p{font-size:13px;margin:0 0 8px;color:#dde2f5}
+.nudge form{display:flex;gap:6px}
+.nudge input{flex:1;min-width:0;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:9px 12px;color:#fff;font:500 14px/1.2 var(--font);outline:0}
+.nudge input:focus{border-color:rgba(255,211,77,.6)}
+.nudge button{border:0;border-radius:10px;background:#ffd34d;color:#0b1020;font:700 13px/1 var(--font);padding:9px 14px;cursor:pointer}
+.nudge .fine{font-size:11.5px;color:var(--muted);margin:8px 0 0}
+.nudge.done p{color:#bfffd2}
+#journey.checkin .jbox{box-shadow:0 0 0 1px rgba(255,211,77,.4), 0 30px 80px rgba(0,0,0,.6)}
+#journey .jlast{font-size:13px;color:var(--muted);margin:-6px 0 12px}
+#journey .jlast b{color:#ffd34d;font-weight:600}
+#toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%) translateY(20px);z-index:40;padding:12px 18px;border-radius:14px;background:rgba(10,14,32,.92);border:1px solid rgba(255,211,77,.5);color:#fff;font-size:14px;max-width:min(520px,calc(100vw - 28px));opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;backdrop-filter:blur(10px)}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}

@@ -8,7 +8,8 @@
     "lint": "eslint .",
     "size": "node scripts/size-flag.js",
     "format:check": "prettier --check assets/journey/shared.js scripts test eslint.config.js",
-    "check": "npm run lint && npm run size && npm run format:check && npm test"
+    "check": "npm run lint && npm run size && npm run format:check && npm test",
+    "build:map": "node scripts/build-map.js"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

@@ -27,6 +27,8 @@ const SKIP = [
   /^films\/[^/]+\/index\.html$/,
   /^films\/index\.html$/,
   /^museum\/index\.html$/,
+  /^assets\/journey\/player-map\.(js|css)$/, // built by scripts/build-map.js
+
   /^node_modules\//,
   /package-lock\.json$/,
 ];

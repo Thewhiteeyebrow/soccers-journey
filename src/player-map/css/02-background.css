@@ -1,0 +1,8 @@
+/* ---------- background ---------- */
+#bg{position:fixed;inset:0;z-index:0;
+  background:
+    radial-gradient(1100px 600px at 50% 115%, rgba(63,208,255,.10), transparent 60%),
+    radial-gradient(800px 500px at 8% -10%, rgba(228,92,255,.10), transparent 60%),
+    radial-gradient(800px 500px at 96% -5%, rgba(255,138,61,.08), transparent 60%),
+    linear-gradient(180deg,#070b18 0%,#0a1026 55%,#070b18 100%);}
+

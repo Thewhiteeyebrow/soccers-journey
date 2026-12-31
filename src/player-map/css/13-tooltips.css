@@ -1,0 +1,9 @@
+/* ---------- tooltips ---------- */
+#tip{position:fixed;z-index:60;pointer-events:none;padding:7px 11px;border-radius:10px;background:rgba(10,14,34,.96);border:1px solid rgba(255,255,255,.16);color:#fff;font-size:12.5px;font-weight:500;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
+#tip.on{opacity:1;transform:none}
+#tip::after{content:"";position:absolute;width:8px;height:8px;background:inherit;border:inherit;border-right:0;border-bottom:0;transform:rotate(45deg)}
+#tip.below::after{top:-5px;left:50%;margin-left:-4px}
+#tip.above::after{bottom:-5px;left:50%;margin-left:-4px;transform:rotate(225deg)}
+#tip.left::after{right:-5px;top:50%;margin-top:-4px;transform:rotate(135deg)}
+@media (hover:none){#tip{display:none}}
+

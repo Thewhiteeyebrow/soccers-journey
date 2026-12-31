@@ -1,0 +1,16 @@
+/* ---------- mobile ---------- */
+@media (max-width:760px){.brand b{font-size:15.5px;white-space:nowrap}}
+@media (max-width:760px){
+  :root{--hud:56px;--card-w:100vw}
+  .brand span{display:none}
+  #card{left:0;right:0;top:auto;bottom:0;width:auto;height:min(66vh, 560px);border-radius:22px 22px 0 0;transform:translateY(calc(100% + 20px))}
+  #card.open{transform:none}
+  #card h2{font-size:23px}
+  #mine{left:8px;right:8px;width:auto;bottom:60px}
+  #carry{left:8px;bottom:8px}
+  #viewtools{right:8px;bottom:8px}
+  #hint{display:none}
+  .sign .board-t{font-size:36px}
+  .node .label{font-size:29px}
+}
+

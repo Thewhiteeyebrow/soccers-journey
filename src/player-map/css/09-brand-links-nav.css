@@ -1,0 +1,63 @@
+/* ---------- v3: brand, links, lens bar, bottom nav, credits ---------- */
+.brand b .sub{font-weight:500;color:var(--muted);margin-left:6px}
+.brand .attr{font-size:11.5px;color:var(--muted)}
+.links{display:flex;gap:4px;margin-left:auto}
+.links a{color:var(--muted);text-decoration:none;font-size:12.5px;font-weight:500;padding:6px 10px;border-radius:999px;transition:color .15s,background .15s}
+.links a:hover{color:#fff;background:rgba(255,255,255,.06)}
+#lens{position:fixed;left:50%;top:calc(var(--hud) + 6px);transform:translateX(-50%);z-index:11;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 16px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.14);background:var(--glass2);backdrop-filter:blur(12px);box-shadow:0 16px 40px -10px rgba(0,0,0,.7);transition:box-shadow .3s,border-color .3s}
+#lens .lbl{font-size:12.5px;color:var(--muted);font-weight:500;white-space:nowrap}
+#lens .seg{border:0;background:rgba(255,255,255,.05);border-radius:999px;padding:3px}
+#lens .seg button{padding:8px 16px;font-size:13.5px;font-weight:600;border-radius:999px;color:var(--muted)}
+#lens .seg button.on{background:#fff;color:#0b1020;box-shadow:0 4px 14px rgba(255,255,255,.25)}
+#lens.attn{border-color:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.12), 0 16px 40px -10px rgba(0,0,0,.7)}
+#regions{position:fixed;left:400px;right:72px;bottom:40px;z-index:9;width:auto;padding:4px 6px;transition:right .5s cubic-bezier(.2,.8,.2,1);}
+body.cardopen #regions{right:432px;}
+#regions.x{border-radius:999px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(10px)}
+#credits{position:fixed;left:0;right:0;bottom:0;height:28px;z-index:8;display:flex;align-items:center;justify-content:center;font-size:11.5px;color:var(--muted);background:linear-gradient(0deg, rgba(7,11,24,.95), rgba(7,11,24,.6));border-top:1px solid rgba(255,255,255,.05);pointer-events:none}
+#credits a{color:var(--muted);text-decoration:none;pointer-events:auto;margin:0 4px}
+#credits a:hover{color:#fff}
+#carry{bottom:40px}
+#viewtools{bottom:40px}
+#hint{bottom:94px}
+#card .povsec{padding:14px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+#card .povsec h4{color:#fff;font-size:12px}
+#card .lenslink{margin-top:10px;border:0;background:transparent;color:var(--muted);font-size:12.5px;font-weight:500;padding:0;text-decoration:underline;text-underline-offset:3px}
+#card .lenslink:hover{color:#fff}
+#card .povtext.swap{animation:swap .35s ease}
+@keyframes swap{from{opacity:.2;transform:translateY(3px)}to{opacity:1;transform:none}}
+.slide .devicenote{margin-top:12px;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.slide .devicenote::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--learn);box-shadow:0 0 8px var(--learn);flex:none}
+.slide .credits{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.slide .credits a{color:#fff;text-decoration:none}
+@media (max-width:760px){
+  .brand .attr,.brand b .sub,.links{display:none}
+  #lens{left:8px;right:8px;transform:none;padding:4px;justify-content:space-between;top:calc(var(--hud) + 4px)}
+  #lens .lbl{display:none}
+  #lens .seg{flex:1;display:flex}
+  #lens .seg button{flex:1;padding:9px 4px;font-size:13px}
+  #regions{display:flex;left:8px;right:60px;bottom:60px}
+  body.cardopen #regions{right:60px}
+  #credits{display:none}
+  #carry{bottom:8px}
+  #viewtools{bottom:8px}
+  #card{height:min(62vh, 540px)}
+}
+
+@media (max-width:760px){
+  #hud{background:linear-gradient(180deg, rgba(7,11,24,.97), rgba(7,11,24,.85) 70%, rgba(7,11,24,0))}
+}
+/* landscape phones and very short windows */
+@media (max-height:520px) and (min-width:761px){
+  :root{--hud:48px;--card-w:360px}
+  .brand .attr,.links{display:none}
+  .brand b{font-size:15px}
+  #lens{left:14px;transform:none;top:calc(var(--hud) + 4px);padding:4px 4px 4px 12px}
+  #lens .seg button{padding:6px 12px;font-size:12.5px}
+  #card{top:calc(var(--hud) + 6px);bottom:8px;right:8px}
+  #regions{display:none}
+  #credits{display:none}
+  #carry,#viewtools{bottom:8px}
+  #hint{display:none}
+}
+

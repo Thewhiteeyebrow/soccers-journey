@@ -1,0 +1,20 @@
+:root{
+  --tilt:52deg; --zoom:0.62; --px:0px; --py:0px;
+  --bg:#0d1120; --ink:#f3f5fb; --muted:#9aa3c4; --line:rgba(255,255,255,.12);
+  --glass:rgba(16,22,48,.72); --glass2:rgba(16,22,48,.9);
+  /* pigment, not light */
+  --play:#86b36f; --test:#d9894a; --learn:#6a9fd4; --choose:#b483c9; --path:#e2b94f;
+  --college:#8f98d2; --adult:#63b39d; --work:#d4737c; --lens:#a79bd1; --beyond:#dba35f; --break:#c9606c; --field:#ffffff;
+  --hud:60px; --card-w:400px;
+  --font:"IBM Plex Sans", "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  --head:"Fraunces", "Iowan Old Style", Georgia, serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;touch-action:pan-x pan-y;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
+/* authored voice: the serif carries headlines, place names and the handoff questions; the sans carries everything you read small or tap */
+h2,.brand b,#intro h2,.node .label,.node.fn .puck,.node.bridge .puck,.sign .board-t,.gq b,.gq em,#jq{font-family:var(--head);font-variation-settings:"SOFT" 50,"WONK" 0;font-style:normal}
+.node .label{font-weight:700}
+.node.fn .puck small,.node.bridge .puck small{font-family:var(--font)}
+button{font-family:inherit;color:inherit;cursor:pointer}
+body.no-select, body.no-select *{user-select:none;-webkit-user-select:none}
+

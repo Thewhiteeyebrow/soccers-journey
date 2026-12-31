@@ -1,0 +1,11 @@
+/* ---------- counter ---------- */
+.counter{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:9px 14px 9px 12px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:13.5px;color:#dfe3f7}
+.counter[hidden]{display:none}
+.counter b{font-weight:700;color:#fff;font-variant-numeric:tabular-nums;font-size:15px}
+.counter i{width:8px;height:8px;border-radius:50%;background:var(--path);animation:cpulse 2s ease-out infinite}
+@keyframes cpulse{0%{box-shadow:0 0 0 0 rgba(255,211,77,.6)}100%{box-shadow:0 0 0 10px rgba(255,211,77,0)}}
+.counter small{color:var(--muted)}
+#credits .cnt{color:#fff;font-weight:600;margin:0 4px}
+#credits .cnt[hidden]{display:none}
+#credits .cnt b{font-variant-numeric:tabular-nums}
+

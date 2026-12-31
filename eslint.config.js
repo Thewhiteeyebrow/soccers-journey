@@ -7,6 +7,7 @@ module.exports = [
   {
     ignores: [
       "node_modules/**",
+      "src/player-map/**", // pieces of one script: the joined file assets/journey/player-map.js is linted instead
       "assets/journey/sharepost.*.js", // written by i18n/build_lang.py
       "museum/data*.js",
       "museum/paths.js",
@@ -46,5 +47,25 @@ module.exports = [
         { caughtErrors: "none", argsIgnorePattern: "^_", varsIgnorePattern: "^(SJ|\\$|esc|sha|pp|keys|sign)$" },
       ],
     },
+  },
+  {
+    // The Player Map script hands these names to itself through window.
+    files: ["assets/journey/player-map.js"],
+    languageOptions: {
+      globals: Object.fromEntries(
+        [
+          "sjAskNow",
+          "sjAskAbout",
+          "drawSeasonTrails",
+          "openCheckin",
+          "fmtRate",
+          "sjPassport",
+          "sjDecision",
+          "sjPlace",
+          "EV",
+        ].map(n => [n, "writable"]),
+      ),
+    },
+    rules: { "no-unused-vars": "off", "no-redeclare": "off" },
   },
 ];

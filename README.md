@@ -26,3 +26,9 @@ Spanish pages are built from the English pages plus a translation file per page:
 `assets/journey/shared.js` holds the code every signing page needs: the server address, the passport signing code, and the small page helpers (`$`, `esc`, `sha`). The forum, moderation, ratings and admin pages load it before their own script. Change signing there and nowhere else; do not paste it back into a page.
 
 `npm run check` runs everything: the linter, the file-size flag, the format check and the tests (`npm test` runs the tests alone). GitHub runs it on every push. The rules for editing this repo are in AGENTS.md. The tests in `test/` prove that both kinds of passport sign correctly, that the shared code signs exactly as the code it replaced, and that no page redefines a shared name. Run it before every deploy. The `test/` folder is not deployed.
+
+## The Player Map's files (since the December 31 split)
+
+`player-map.html` is now markup only, about 195 lines. The script and styles that used to sit inside it live in `src/player-map/js/` (17 files, by job: content, engine, avatar, journey, traffic, season check-in, phone renderer, passport, decisions and so on) and `src/player-map/css/` (21 files). `npm run build:map` joins them, unchanged and in file-name order, into `assets/journey/player-map.js` and `assets/journey/player-map.css`, which the page loads. The `src/` folder is not deployed.
+
+At the split, the built script was byte-for-byte the text the page ran before, and the built stylesheet byte-for-byte the old style block. One thing differs: the five script blocks now run as one script, so nothing can run in between them.
