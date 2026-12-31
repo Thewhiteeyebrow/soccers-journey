@@ -20,3 +20,9 @@ Spanish pages are built from the English pages plus a translation file per page:
 - The builder stops with a list if any visible English is left on a Spanish page, so a change to an English page shows up as a missing translation.
 - It also adds the English/Español switch and the hreflang tags to the English pages, and the Spanish addresses to sitemap.xml.
 - Never edit files under `es/` by hand; they are overwritten.
+
+## Shared code and tests
+
+`assets/journey/shared.js` holds the code every signing page needs: the server address, the passport signing code, and the small page helpers (`$`, `esc`, `sha`). The forum, moderation, ratings and admin pages load it before their own script. Change signing there and nowhere else; do not paste it back into a page.
+
+`npm test` runs the checks in `test/`. They prove that both kinds of passport sign correctly, that the shared code signs exactly as the code it replaced, and that no page redefines a shared name. Run it before every deploy. The `test/` folder is not deployed.

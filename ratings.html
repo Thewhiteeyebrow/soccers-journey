@@ -98,25 +98,15 @@ select,input[type=text]{width:100%;font:500 16px/1.2 var(--font);padding:11px 12
     </form>
   </section>
 </main>
+<script src="/assets/journey/shared.js"></script>
 <script>
-const SJ = { url: "https://jacakuicfwclkvjzxdgh.supabase.co" };
 const KINDS = {
   club:       ["Club", ["Coaching", "What you get for the cost", "Communication with families", "How players are treated"]],
   facility:   ["Facility", ["Field quality", "Safety", "Access and parking", "What you get for the cost"]],
   league:     ["League", ["Organization", "Scheduling", "Fair, even games", "What you get for the cost"]],
   tournament: ["Tournament", ["Organization", "Fields", "Schedule and travel", "What you get for the cost"]]
 };
-const $ = s => document.querySelector(s);
-const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let kind = "club", place = null, scores = [0,0,0,0], timer = null;
-/* ----- the passport on this device, used only to sign ----- */
-const enc = new TextEncoder(); const PK8 = Uint8Array.from([0x30,0x2e,0x02,0x01,0x00,0x30,0x05,0x06,0x03,0x2b,0x65,0x70,0x04,0x22,0x04,0x20]);
-const b64 = u8 => btoa(String.fromCharCode(...new Uint8Array(u8))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-const unhex = h => Uint8Array.from(h.match(/.{2}/g).map(x => parseInt(x,16)));
-async function sha(s){ const d = await crypto.subtle.digest("SHA-256", enc.encode(s)); return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2,"0")).join(""); }
-function pp(){ try{ return JSON.parse(localStorage.getItem("sj.pp")) || null; }catch(e){ return null; } }
-async function keys(){ const p = pp(); if(!p || !p.num) return null; try{ if(p.alg === "ed25519" && p.seed){ const pk8 = new Uint8Array(48); pk8.set(PK8); pk8.set(unhex(p.seed), 16); return { priv: await crypto.subtle.importKey("pkcs8", pk8, { name:"Ed25519" }, false, ["sign"]), alg:"ed25519", num: p.num }; } if(p.alg === "p256" && p.jwk) return { priv: await crypto.subtle.importKey("jwk", p.jwk, { name:"ECDSA", namedCurve:"P-256" }, false, ["sign"]), alg:"p256", num: p.num }; }catch(e){} return null; }
-async function sign(msg){ const k = await keys(); if(!k) return null; return { number: k.num, sig: b64(k.alg === "ed25519" ? await crypto.subtle.sign({ name:"Ed25519" }, k.priv, enc.encode(msg)) : await crypto.subtle.sign({ name:"ECDSA", hash:"SHA-256" }, k.priv, enc.encode(msg))) }; }
 async function call(fn, body){ const r = await fetch(SJ.url + "/functions/v1/sj-rate", { method:"POST", headers:{ "content-type":"application/json" }, body: JSON.stringify({ fn, body }) }); const j = await r.json().catch(() => ({})); if(!r.ok) throw Object.assign(new Error(j.error || r.status), { why: j.why, status: r.status }); return j; }
 function renderKinds(){ $("#kinds").innerHTML = Object.entries(KINDS).map(([k,[t]]) => `<button type="button" data-k="${k}" aria-pressed="${k===kind}">${t}</button>`).join(""); document.querySelectorAll("#kinds button").forEach(b => b.onclick = () => { kind = b.dataset.k; place = null; $("#place").hidden = true; renderKinds(); search(); }); }
 function renderQs(){ $("#qs").innerHTML = KINDS[kind][1].map((q,i) => `<div class="q"><b id="q${i}">${q}</b><div class="dots" role="group" aria-labelledby="q${i}">${[1,2,3,4,5].map(n => `<button type="button" data-q="${i}" data-n="${n}" aria-pressed="${scores[i]===n}" aria-label="${n} of 5">${n}</button>`).join("")}</div><div class="ends"><span>Poor</span><span>Excellent</span></div></div>`).join("");

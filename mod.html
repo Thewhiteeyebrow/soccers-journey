@@ -48,15 +48,8 @@ p{line-height:1.5;font-size:14.5px}.muted{color:var(--muted)}
   <p class="muted">Visits counted once per device per visit. No names, no IPs, no devices stored. Returned = this device saw the map before, at least six hours earlier.</p>
   <div id="funnel"></div>
 </main>
+<script src="/assets/journey/shared.js"></script>
 <script>
-const SJ = { url: "https://jacakuicfwclkvjzxdgh.supabase.co" };
-const $ = s => document.querySelector(s); const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const enc = new TextEncoder(); const PK8 = Uint8Array.from([0x30,0x2e,0x02,0x01,0x00,0x30,0x05,0x06,0x03,0x2b,0x65,0x70,0x04,0x22,0x04,0x20]);
-const b64 = u8 => btoa(String.fromCharCode(...new Uint8Array(u8))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-const unhex = h => Uint8Array.from(h.match(/.{2}/g).map(x => parseInt(x,16)));
-function pp(){ try{ return JSON.parse(localStorage.getItem("sj.pp")) || null; }catch(e){ return null; } }
-async function keys(){ const p = pp(); if(!p || !p.num) return null; try{ if(p.alg === "ed25519" && p.seed){ const pk8 = new Uint8Array(48); pk8.set(PK8); pk8.set(unhex(p.seed), 16); return { priv: await crypto.subtle.importKey("pkcs8", pk8, { name:"Ed25519" }, false, ["sign"]), alg:"ed25519", num: p.num }; } if(p.alg === "p256" && p.jwk) return { priv: await crypto.subtle.importKey("jwk", p.jwk, { name:"ECDSA", namedCurve:"P-256" }, false, ["sign"]), alg:"p256", num: p.num }; }catch(e){} return null; }
-async function sign(msg){ const k = await keys(); if(!k) return null; return { number: k.num, sig: b64(k.alg === "ed25519" ? await crypto.subtle.sign({ name:"Ed25519" }, k.priv, enc.encode(msg)) : await crypto.subtle.sign({ name:"ECDSA", hash:"SHA-256" }, k.priv, enc.encode(msg))) }; }
 async function mod(action, id, reason){ const ts = Date.now(); const s = await sign(`forum|mod|${action}|${id||""}|${ts}`); if(!s) throw new Error("no passport on this device");
   const r = await fetch(SJ.url + "/functions/v1/sj-forum", { method:"POST", headers:{ "content-type":"application/json" }, body: JSON.stringify({ fn:"mod", body:{ action, id: id||"", ts, number: s.number, sig: s.sig, reason: reason||"" } }) }); const j = await r.json().catch(() => ({})); if(!r.ok) throw new Error(j.error || r.status); return j; }
 const T = { notpicked:"Not Picked", injury:"Injury", money:"Money Runs Out", geo:"Geography", burnout:"Burnout" };

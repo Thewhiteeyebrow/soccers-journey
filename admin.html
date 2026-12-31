@@ -110,10 +110,10 @@ details{margin-top:18px;max-width:560px}summary{cursor:pointer;font-weight:600;f
   </section>
 </main>
 <script src="museum/paths.js"></script>
+<script src="/assets/journey/shared.js"></script>
 <script>
 "use strict";
-const SB = "https://jacakuicfwclkvjzxdgh.supabase.co", KEY = "sb_publishable_j-qqGPVLKBlPYZVxPHTucw_0uNvuT3z";   // public key: it identifies the project and grants nothing by itself
-const $ = s => document.querySelector(s); const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const SB = SJ.url, KEY = "sb_publishable_j-qqGPVLKBlPYZVxPHTucw_0uNvuT3z";   // public key: it identifies the project and grants nothing by itself
 const say = (id, t, ok) => { const e = $(id); e.textContent = t || ""; e.classList.toggle("ok", !!ok); };
 let S = null; try{ S = JSON.parse(sessionStorage.getItem("sj.admin")) || null; }catch(e){}
 const keep = () => { try{ S ? sessionStorage.setItem("sj.admin", JSON.stringify(S)) : sessionStorage.removeItem("sj.admin"); }catch(e){} };
@@ -140,12 +140,6 @@ $("#f-in").addEventListener("submit", async e => { e.preventDefault(); say("#m-i
 $("#out").addEventListener("click", signOut);
 
 /* ----- first-time setup and reset: signed by the admin passport on this device ----- */
-const enc = new TextEncoder(); const PK8 = Uint8Array.from([0x30,0x2e,0x02,0x01,0x00,0x30,0x05,0x06,0x03,0x2b,0x65,0x70,0x04,0x22,0x04,0x20]);
-const b64 = u8 => btoa(String.fromCharCode(...new Uint8Array(u8))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-const unhex = h => Uint8Array.from(h.match(/.{2}/g).map(x => parseInt(x,16)));
-function pp(){ try{ return JSON.parse(localStorage.getItem("sj.pp")) || null; }catch(e){ return null; } }
-async function keys(){ const p = pp(); if(!p || !p.num) return null; try{ if(p.alg === "ed25519" && p.seed){ const pk8 = new Uint8Array(48); pk8.set(PK8); pk8.set(unhex(p.seed), 16); return { priv: await crypto.subtle.importKey("pkcs8", pk8, { name:"Ed25519" }, false, ["sign"]), alg:"ed25519", num: p.num }; } if(p.alg === "p256" && p.jwk) return { priv: await crypto.subtle.importKey("jwk", p.jwk, { name:"ECDSA", namedCurve:"P-256" }, false, ["sign"]), alg:"p256", num: p.num }; }catch(e){} return null; }
-async function sign(msg){ const k = await keys(); if(!k) return null; return { number: k.num, sig: b64(k.alg === "ed25519" ? await crypto.subtle.sign({ name:"Ed25519" }, k.priv, enc.encode(msg)) : await crypto.subtle.sign({ name:"ECDSA", hash:"SHA-256" }, k.priv, enc.encode(msg))) }; }
 $("#f-setup").addEventListener("submit", async e => { e.preventDefault(); say("#m-su", ""); const email = $("#su-email").value.trim().toLowerCase(), pw = $("#su-pw").value;
   if(pw !== $("#su-pw2").value) return say("#m-su", "The two passwords are not the same.");
   if(pw.length < 12) return say("#m-su", "Use 12 characters or more.");

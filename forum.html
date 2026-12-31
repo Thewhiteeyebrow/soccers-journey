@@ -75,8 +75,8 @@ footer{text-align:center;font-size:11.5px;color:var(--muted);padding:20px;border
     <p class="note" style="margin:10px 0 0" id="ppline"></p>
   </form>
 </main>
+<script src="/assets/journey/shared.js"></script>
 <script>
-const SJ = { url: "https://jacakuicfwclkvjzxdgh.supabase.co" };
 const THREADS = {
   notpicked: ["Not Picked", "The no. A tryout, a list, a name not on it.", "My kid got cut. What did your family do next?"],
   injury:    ["Injury", "The body says stop before the player does.", "Who has been through the return, and what did it actually look like?"],
@@ -84,17 +84,7 @@ const THREADS = {
   geo:       ["Geography", "The nearest road is too far.", "The nearest decent club is an hour away. Is that normal, and what do people do?"],
   burnout:   ["Burnout", "The wanting runs out.", "They don't want to go to training anymore. Push or pause?"]
 };
-const $ = s => document.querySelector(s);
-const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let cur = (location.hash || "#notpicked").slice(1); if(!THREADS[cur]) cur = "notpicked"; let replyTo = null;
-/* ----- the passport on this device, used only to sign ----- */
-const enc = new TextEncoder(); const PK8 = Uint8Array.from([0x30,0x2e,0x02,0x01,0x00,0x30,0x05,0x06,0x03,0x2b,0x65,0x70,0x04,0x22,0x04,0x20]);
-const b64 = u8 => btoa(String.fromCharCode(...new Uint8Array(u8))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-const unhex = h => Uint8Array.from(h.match(/.{2}/g).map(x => parseInt(x,16)));
-async function sha(s){ const d = await crypto.subtle.digest("SHA-256", enc.encode(s)); return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2,"0")).join(""); }
-function pp(){ try{ return JSON.parse(localStorage.getItem("sj.pp")) || null; }catch(e){ return null; } }
-async function keys(){ const p = pp(); if(!p || !p.num) return null; try{ if(p.alg === "ed25519" && p.seed){ const pk8 = new Uint8Array(48); pk8.set(PK8); pk8.set(unhex(p.seed), 16); return { priv: await crypto.subtle.importKey("pkcs8", pk8, { name:"Ed25519" }, false, ["sign"]), alg:"ed25519", num: p.num }; } if(p.alg === "p256" && p.jwk) return { priv: await crypto.subtle.importKey("jwk", p.jwk, { name:"ECDSA", namedCurve:"P-256" }, false, ["sign"]), alg:"p256", num: p.num }; }catch(e){} return null; }
-async function sign(msg){ const k = await keys(); if(!k) return null; return { number: k.num, sig: b64(k.alg === "ed25519" ? await crypto.subtle.sign({ name:"Ed25519" }, k.priv, enc.encode(msg)) : await crypto.subtle.sign({ name:"ECDSA", hash:"SHA-256" }, k.priv, enc.encode(msg))) }; }
 async function call(fn, body){ const r = await fetch(SJ.url + "/functions/v1/sj-forum", { method:"POST", headers:{ "content-type":"application/json" }, body: JSON.stringify({ fn, body }) }); const j = await r.json().catch(() => ({})); if(!r.ok) throw Object.assign(new Error(j.error || r.status), { why: j.why, status: r.status }); return j; }
 /* ----- the same pattern check as the server, so the message comes back instantly ----- */
 const PATTERNS = [[/[\w.+-]+@[\w-]+\.[\w.-]+/i,"an email address"],[/(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}\b/,"a phone number"],[/\b(?:https?:\/\/|www\.)\S+|\b[\w-]+\.(?:com|net|org|io|app|co|us|info|me)\b/i,"a link"],[/(?:^|\s)@[\w.]{2,}/,"a social handle"],[/\b(?:dm|pm|text|call|message|email|whatsapp|snap|venmo|cashapp|zelle)\s+me\b|\bfind\s+(?:me|us)\s+on\b|\bmy\s+(?:insta|instagram|tiktok|snap|facebook|fb|discord|telegram)\b/i,"a pointer off the map"]];
